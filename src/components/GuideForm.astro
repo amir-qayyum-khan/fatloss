@@ -20,6 +20,7 @@ const groups = [['best', 'Best fit'], ['careful', 'Careful'], ['avoid', 'Avoid']
     <label>Height (cm), optional <input type="number" name="height" min="50" max="250" inputmode="decimal" /></label>
     <label>Weight (kg), optional <input type="number" name="weight" min="10" max="400" inputmode="decimal" /></label>
     <p id="bmi" hidden></p>
+    <p id="kid-note" hidden>Under 18, so results are shown for a child.</p>
   </fieldset>
   <fieldset>
     <legend>3. Health conditions</legend>
@@ -70,15 +71,20 @@ const groups = [['best', 'Best fit'], ['careful', 'Careful'], ['avoid', 'Avoid']
   const results = document.querySelector('#guide-results')!;
   const bmiEl = document.querySelector<HTMLElement>('#bmi')!;
   const errEl = document.querySelector<HTMLElement>('#guide-error')!;
+  const kidNote = document.querySelector<HTMLElement>('#kid-note')!;
+  const ageEl = form.querySelector<HTMLInputElement>('[name="age"]')!;
   const preg = form.querySelector<HTMLElement>('[data-condition="pregnancy"]');
   const num = (v: FormDataEntryValue | null) => (v === null || v === '' ? null : Number(v));
   let methods: GuideMethod[] | null = null;
 
   function profile(): Profile {
     const f = new FormData(form);
+    const age = num(f.get('age'));
+    const picked = f.get('sex') as Profile['sex'];
     return {
-      sex: f.get('sex') as Profile['sex'],
-      age: num(f.get('age')),
+      // Anyone under 18 gets the child rules, whatever they picked.
+      sex: age !== null && age < 18 ? 'child' : picked,
+      age,
       heightCm: num(f.get('height')),
       weightKg: num(f.get('weight')),
       conditions: f.getAll('condition') as string[],
@@ -90,8 +96,11 @@ const groups = [['best', 'Best fit'], ['careful', 'Careful'], ['avoid', 'Avoid']
   // Pregnancy only applies to women; clear it when hidden so it can't affect results.
   function sync() {
     const p = profile();
+    const picked = form.querySelector<HTMLInputElement>('[name="sex"]:checked')!.value;
+    ageEl.required = picked === 'child'; // child rules need an age
+    kidNote.hidden = !(picked !== 'child' && p.sex === 'child');
     if (preg) {
-      preg.hidden = p.sex !== 'woman';
+      preg.hidden = picked !== 'woman';
       if (preg.hidden) preg.querySelector('input')!.checked = false;
     }
     const b = bmi(p.heightCm, p.weightKg);
@@ -127,7 +136,8 @@ const groups = [['best', 'Best fit'], ['careful', 'Careful'], ['avoid', 'Avoid']
     }
   }
 
-  form.addEventListener('input', sync);
+  // Refresh shown results when an answer changes after a first submit.
+  form.addEventListener('input', () => { sync(); if (methods && form.checkValidity()) show(); });
   form.addEventListener('submit', (e) => { e.preventDefault(); show(); });
   sync();
 </script>
