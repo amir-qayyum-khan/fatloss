@@ -1,0 +1,41 @@
+---
+import type { Fit } from '../lib/schema';
+import { FIT_LABELS } from '../lib/format';
+
+export interface FitRow { label: string; href?: string; fit: Fit; text: string; source?: string }
+interface Props { rows: FitRow[] }
+const { rows } = Astro.props;
+const icon = { best: '✓', careful: '!', avoid: '✕' };
+---
+<ul class="fits">
+  {rows.map((r) => (
+    <li class={r.fit}>
+      <div class="head">
+        <span class="who">{r.href ? <a href={r.href}>{r.label}</a> : r.label}</span>
+        <span class="pill"><span aria-hidden="true">{icon[r.fit]}</span> {FIT_LABELS[r.fit]}</span>
+      </div>
+      <p>
+        {r.text}
+        {r.source && <> <a class="src" href={r.source} rel="noopener">Source</a></>}
+      </p>
+    </li>
+  ))}
+</ul>
+<style>
+  .fits { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
+  li {
+    background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--c);
+    border-radius: var(--radius); padding: 0.7rem 0.9rem;
+  }
+  .best { --c: var(--fit-best); }
+  .careful { --c: var(--fit-careful); }
+  .avoid { --c: var(--fit-avoid); }
+  .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.25rem 0.75rem; }
+  .who { font-weight: 600; }
+  .pill {
+    font-size: 0.82rem; font-weight: 600; color: var(--c); padding: 0.05rem 0.55rem; border-radius: 999px;
+    background: color-mix(in srgb, var(--c) 12%, transparent);
+  }
+  p { margin: 0.3rem 0 0; color: var(--text-muted); }
+  .src { font-size: 0.9rem; white-space: nowrap; }
+</style>

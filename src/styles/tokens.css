@@ -1,6 +1,7 @@
 :root {
   --bg: #fafaf7;
   --surface: #ffffff;
+  --surface-2: #f0f3ef;
   --text: #1c2421;
   --text-muted: #4a5651;
   --border: #d9ded9;
@@ -12,12 +13,14 @@
   --fit-avoid: #b3261e;
   --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --radius: 10px;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 4px 16px rgb(0 0 0 / 0.05);
   --maxw: 44rem;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #121714;
     --surface: #1b221e;
+    --surface-2: #242d28;
     --text: #e8ede9;
     --text-muted: #aab6af;
     --border: #33403a;

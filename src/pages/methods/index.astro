@@ -1,0 +1,154 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import MethodCard from '../../components/MethodCard.astro';
+import { CATEGORY_LABELS, statusLabel } from '../../lib/format';
+import { priceBand } from '../../lib/guide';
+
+const methods = (await getCollection('methods')).sort((a, b) => a.data.name.localeCompare(b.data.name));
+const conditions = (await getCollection('conditions')).sort((a, b) => a.data.name.localeCompare(b.data.name));
+
+const avoidKeys = (m: (typeof methods)[number]['data']) => [
+  ...(['women', 'men', 'kids'] as const).filter((k) => m.audience[k].fit === 'avoid'),
+  ...Object.entries(m.conditions).filter(([, c]) => c.fit === 'avoid').map(([slug]) => slug),
+].join(' ');
+
+type Opt = [value: string, label: string];
+const groups: { name: string; legend: string; hint?: string; type?: 'radio'; options: Opt[] }[] = [
+  { name: 'category', legend: 'Type', options: Object.entries(CATEGORY_LABELS) },
+  { name: 'for', legend: 'Suitable for', hint: 'Hides methods to avoid', options: [['women', 'Women'], ['men', 'Men'], ['kids', 'Kids']] },
+  { name: 'condition', legend: 'I have', hint: 'Hides methods to avoid', options: conditions.map((c) => [c.id, c.data.name]) },
+  { name: 'band', legend: 'Cost', options: [['$', '$ Low'], ['$$', '$$ Medium'], ['$$$', '$$$ High']] },
+  { name: 'safety', legend: 'Safety', type: 'radio', options: [['0', 'Any'], ['3', '3+'], ['4', '4+'], ['5', '5 only']] },
+  {
+    name: 'status', legend: 'Approval',
+    options: [['Approved', 'Approved'], ['In trials', 'In trials'], ['Experimental', 'Experimental'], ['Not approved', 'Not approved'], ['N/A', 'No approval needed']],
+  },
+];
+---
+<Base title="All weight-loss methods" description="Compare weight-loss methods by results, safety, cost and approval. Filter by who you are and your health conditions.">
+  <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+  <h1>All methods</h1>
+  <p class="intro">Every method uses the same plain layout: what it does, how well it works, what it costs and who should avoid it.</p>
+
+  <div id="search" class="search" role="search"></div>
+
+  <details id="filter-box" class="filters" hidden>
+  <summary>Filter methods</summary>
+  <form id="filters" aria-label="Filter methods">
+    {groups.map((g) => (
+      <fieldset>
+        <legend>{g.legend}{g.hint && <span class="hint"> · {g.hint}</span>}</legend>
+        <div class="chips">
+          {g.options.map(([value, label], i) => (
+            <label class="chip">
+              <input type={g.type ?? 'checkbox'} name={g.name} value={value} checked={g.type === 'radio' && i === 0} />
+              <span>{label}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    ))}
+    <div class="bar">
+      <p id="count" aria-live="polite">{methods.length} methods</p>
+      <button type="reset">Clear filters</button>
+    </div>
+  </form>
+  </details>
+
+  <ul id="grid" class="grid">
+    {methods.map(({ id, data }) => (
+      <li
+        data-category={data.category}
+        data-band={priceBand(data.price)}
+        data-safety={data.safety.score}
+        data-status={statusLabel(data.status).label}
+        data-avoid={avoidKeys(data)}
+      >
+        <MethodCard method={data} slug={id} />
+      </li>
+    ))}
+  </ul>
+  <p id="empty" class="empty" hidden>No methods match these filters. Try removing one.</p>
+</Base>
+
+<script is:inline src="/pagefind/pagefind-ui.js"></script>
+<script is:inline>
+  if (window.PagefindUI) new PagefindUI({ element: '#search', showSubResults: false, showImages: false, resetStyles: false });
+
+  const form = document.getElementById('filters');
+  const items = [...document.querySelectorAll('#grid > li')];
+  const count = document.getElementById('count');
+  const empty = document.getElementById('empty');
+  const box = document.getElementById('filter-box');
+  box.hidden = false;
+  // Open on wide screens; on phones keep results above the fold.
+  box.open = matchMedia('(min-width: 40rem)').matches;
+
+  function apply() {
+    const fd = new FormData(form);
+    const any = (name) => fd.getAll(name);
+    const cats = any('category'), bands = any('band'), statuses = any('status');
+    const avoid = [...any('for'), ...any('condition')];
+    const minSafety = Number(fd.get('safety') || 0);
+    let shown = 0;
+    for (const li of items) {
+      const d = li.dataset;
+      const avoidList = d.avoid.split(' ');
+      const ok = (!cats.length || cats.includes(d.category))
+        && (!bands.length || bands.includes(d.band))
+        && (!statuses.length || statuses.includes(d.status))
+        && Number(d.safety) >= minSafety
+        && !avoid.some((k) => avoidList.includes(k));
+      li.hidden = !ok;
+      if (ok) shown++;
+    }
+    count.textContent = `${shown} of ${items.length} methods`;
+    empty.hidden = shown > 0;
+  }
+  form.addEventListener('change', apply);
+  form.addEventListener('reset', () => setTimeout(apply));
+</script>
+
+<style>
+  .intro { color: var(--text-muted); font-size: 1.1rem; margin-top: 0; }
+  .search { margin: 1.25rem 0; }
+  /* Pagefind sets its own defaults on .pagefind-ui, so override there. */
+  .search :global(.pagefind-ui) {
+    --pagefind-ui-primary: var(--accent);
+    --pagefind-ui-text: var(--text);
+    --pagefind-ui-background: var(--surface);
+    --pagefind-ui-border: var(--border);
+    --pagefind-ui-tag: var(--surface-2);
+    --pagefind-ui-border-radius: var(--radius);
+    --pagefind-ui-font: var(--font);
+  }
+  .filters { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.75rem 1rem; margin-bottom: 1.25rem; }
+  summary { cursor: pointer; font-weight: 600; padding: 0.25rem 0; min-height: 2.25rem; display: flex; align-items: center; }
+  details[open] summary { margin-bottom: 0.6rem; }
+  fieldset { border: 0; padding: 0; margin: 0 0 0.85rem; min-width: 0; }
+  legend { font-weight: 600; font-size: 0.95rem; padding: 0; margin-bottom: 0.35rem; }
+  .hint { font-weight: 400; color: var(--text-muted); font-size: 0.85rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .chip { position: relative; cursor: pointer; }
+  /* Real input stays focusable and readable by screen readers; the span is the visible chip. */
+  .chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .chip span {
+    display: inline-flex; align-items: center; padding: 0.35rem 0.8rem; border: 1px solid var(--border); border-radius: 999px;
+    background: var(--bg); font-size: 0.92rem; line-height: 1.3; min-height: 2.25rem;
+  }
+  .chip:hover span { border-color: var(--accent); }
+  .chip input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+  .chip input:checked + span::before { content: '✓ '; white-space: pre; }
+  .chip input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; border-top: 1px solid var(--border); padding-top: 0.6rem; }
+  .bar p { margin: 0; font-weight: 600; }
+  button {
+    font: inherit; font-size: 0.92rem; padding: 0.4rem 0.9rem; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--border); background: var(--surface); color: var(--link);
+  }
+  button:hover { border-color: var(--accent); }
+  .grid { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
+  @media (min-width: 40rem) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .empty { text-align: center; color: var(--text-muted); padding: 2rem 0; }
+</style>

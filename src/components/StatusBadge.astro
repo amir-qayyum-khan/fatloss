@@ -1,0 +1,26 @@
+---
+import type { Method } from '../lib/schema';
+import { statusLabel } from '../lib/format';
+
+interface Props { status: Method['status']; showDetail?: boolean }
+const { status, showDetail = false } = Astro.props;
+const { label, detail } = statusLabel(status);
+const tone = { Approved: 'best', 'In trials': 'careful', Experimental: 'careful', 'Not approved': 'avoid', 'N/A': 'none' }[label];
+---
+<span class="status">
+  <span class={`badge ${tone}`} title={showDetail ? undefined : detail}>{label === 'N/A' ? 'No approval needed' : label}</span>
+  {showDetail && <span class="detail">{detail}</span>}
+</span>
+<style>
+  .status { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.6rem; }
+  .badge {
+    display: inline-block; padding: 0.1rem 0.6rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600;
+    color: var(--c); background: color-mix(in srgb, var(--c) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--c) 35%, transparent);
+  }
+  .best { --c: var(--fit-best); }
+  .careful { --c: var(--fit-careful); }
+  .avoid { --c: var(--fit-avoid); }
+  .none { --c: var(--text-muted); }
+  .detail { font-size: 0.85rem; color: var(--text-muted); }
+</style>

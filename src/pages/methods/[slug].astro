@@ -1,0 +1,176 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+import StatStrip from '../../components/StatStrip.astro';
+import Media from '../../components/Media.astro';
+import FitTable, { type FitRow } from '../../components/FitTable.astro';
+import { CATEGORY_LABELS, formatPrice, monthLabel } from '../../lib/format';
+import { priceBand } from '../../lib/guide';
+
+export async function getStaticPaths() {
+  const methods = await getCollection('methods');
+  return methods.map((m) => ({ params: { slug: m.id }, props: { method: m.data } }));
+}
+
+const { method: m } = Astro.props;
+const conditions = new Map((await getCollection('conditions')).map((c) => [c.id, c.data.name]));
+const methods = new Map((await getCollection('methods')).map((x) => [x.id, x.data.name]));
+
+const { women, men, kids } = m.audience;
+const audienceRows: FitRow[] = [
+  { label: 'Women', fit: women.fit, text: women.note },
+  { label: 'Men', fit: men.fit, text: men.note },
+  { label: kids.minAge !== undefined ? `Kids (ages ${kids.minAge}+)` : 'Kids', fit: kids.fit, text: kids.note },
+];
+const order = { avoid: 0, careful: 1, best: 2 };
+const conditionRows: FitRow[] = Object.entries(m.conditions)
+  .map(([slug, c]) => ({
+    label: conditions.get(slug) ?? slug, href: `/conditions/${slug}/`, fit: c.fit, text: c.reason, source: c.source,
+  }))
+  .sort((a, b) => order[a.fit] - order[b.fit] || a.label.localeCompare(b.label));
+const compare = m.compare.filter((slug) => methods.has(slug));
+const sentiment = { positive: 'Mostly positive', mixed: 'Mixed', negative: 'Mostly negative' }[m.reviews.sentiment];
+---
+<Base title={`${m.name}: how it works, results, cost and risks`} description={m.summary} image={m.media.image?.src}>
+  <article data-pagefind-body>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/methods/">All methods</a></nav>
+
+    <header class="hero">
+      <p class="eyebrow">{CATEGORY_LABELS[m.category]}{m.isNew && <span class="new"> · New</span>}</p>
+      <h1>{m.name}</h1>
+      {m.aka.length > 0 && <p class="aka">Also known as {m.aka.join(', ')}</p>}
+      <StatusBadge status={m.status} showDetail />
+      <p class="lead">{m.summary}</p>
+    </header>
+
+    <StatStrip method={m} />
+    <p class="note">
+      <strong>Typical results:</strong> {m.effect.range}.{' '}
+      <strong>Safety {m.safety.score}/5:</strong> {m.safety.reason} <a href={m.safety.source} rel="noopener">Source</a>
+    </p>
+
+    <Media media={m.media} name={m.name} />
+
+    <section>
+      <h2>How it works</h2>
+      <ol class="steps">{m.howItWorks.map((line) => <li>{line}</li>)}</ol>
+    </section>
+
+    <section>
+      <h2>Best for</h2>
+      <FitTable rows={audienceRows} />
+    </section>
+
+    <section>
+      <h2>Price range</h2>
+      <p class="price"><span>{formatPrice(m.price)}</span> <span class="band" title="Cost band">{priceBand(m.price)}</span></p>
+      <p>{m.price.drivers}</p>
+      <p class="fine">Approximate prices in US dollars. Costs differ by country and insurance.</p>
+    </section>
+
+    <section>
+      <h2>Reviews &amp; feedback</h2>
+      <p>Overall: <strong>{sentiment}</strong></p>
+      <div class="reviews">
+        <div>
+          <h3><span aria-hidden="true">👍</span> Likes</h3>
+          <ul>{m.reviews.likes.map((t) => <li>{t}</li>)}</ul>
+        </div>
+        <div>
+          <h3><span aria-hidden="true">👎</span> Complaints</h3>
+          <ul>{m.reviews.complaints.map((t) => <li>{t}</li>)}</ul>
+        </div>
+      </div>
+      <p class="fine">
+        Sources: {m.reviews.sources.map((s, i) => <>{i > 0 && ', '}<a href={s.url} rel="noopener">{s.title}</a></>)}
+      </p>
+    </section>
+
+    <section class="callout cautions" aria-labelledby="cautions">
+      <h2 id="cautions"><span aria-hidden="true">⚠</span> Cautions</h2>
+      <ul>{m.cautions.map((t) => <li>{t}</li>)}</ul>
+    </section>
+
+    <section>
+      <h2>Side effects</h2>
+      <h3>Common</h3>
+      {m.sideEffects.common.length ? <ul class="tags">{m.sideEffects.common.map((t) => <li>{t}</li>)}</ul> : <p>None commonly reported.</p>}
+      <h3 class="serious-h">Rare but serious</h3>
+      {m.sideEffects.serious.length
+        ? <ul class="tags serious">{m.sideEffects.serious.map((t) => <li>{t}</li>)}</ul>
+        : <p>None known.</p>}
+    </section>
+
+    <section>
+      <h2>Health conditions</h2>
+      {conditionRows.length ? <FitTable rows={conditionRows} /> : <p>No condition-specific advice yet.</p>}
+    </section>
+
+    <section>
+      <h2>Research</h2>
+      <ul class="research">
+        {m.research.map((r) => (
+          <li>
+            <a href={r.url} rel="noopener">{r.title}</a> <span class="year">({r.year})</span>
+            <p>{r.finding}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section>
+      <h2>Compare with</h2>
+      {compare.length
+        ? <ul class="compare">{compare.map((slug) => <li><a href={`/methods/${slug}/`}>{methods.get(slug)}</a></li>)}</ul>
+        : <p><a href="/methods/">Browse all methods</a> to compare.</p>}
+    </section>
+
+    <p class="checked">Last checked: <time datetime={m.lastChecked}>{monthLabel(m.lastChecked)}</time></p>
+  </article>
+</Base>
+<style>
+  .crumbs { font-size: 0.95rem; }
+  .crumbs a::before { content: '← '; }
+  .hero { margin-top: 0.75rem; }
+  .eyebrow { margin: 0; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
+  .new { color: var(--accent); font-weight: 700; }
+  h1 { margin: 0.2rem 0 0.25rem; font-size: clamp(1.9rem, 6vw, 2.6rem); }
+  .aka { margin: 0 0 0.6rem; color: var(--text-muted); }
+  .lead { font-size: 1.15rem; margin: 1rem 0 0; }
+  .note { font-size: 0.95rem; color: var(--text-muted); }
+  section { margin-top: 2.25rem; }
+  h2 { font-size: 1.35rem; margin: 0 0 0.75rem; }
+  h3 { font-size: 1.05rem; margin: 1rem 0 0.4rem; }
+  .steps { padding-left: 1.4rem; }
+  .steps li { margin-bottom: 0.35rem; }
+  .price { font-size: 1.4rem; font-weight: 700; margin: 0; }
+  .band { font-size: 0.9rem; font-weight: 600; color: var(--text-muted); border: 1px solid var(--border); border-radius: 999px; padding: 0.05rem 0.5rem; vertical-align: middle; }
+  .fine { font-size: 0.9rem; color: var(--text-muted); }
+  .reviews { display: grid; gap: 0 1.5rem; }
+  .reviews h3 { margin-top: 0.5rem; }
+  .reviews ul { padding-left: 1.2rem; margin: 0; }
+  @media (min-width: 40rem) { .reviews { grid-template-columns: 1fr 1fr; } }
+  .callout {
+    --c: var(--fit-careful);
+    background: color-mix(in srgb, var(--c) 9%, var(--surface)); border: 1px solid color-mix(in srgb, var(--c) 40%, transparent);
+    border-radius: var(--radius); padding: 1rem 1.1rem;
+  }
+  .callout h2 { color: var(--c); }
+  .callout ul { margin: 0; padding-left: 1.2rem; }
+  .callout li { margin-bottom: 0.3rem; }
+  .tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tags li { background: var(--surface-2); border-radius: 999px; padding: 0.15rem 0.7rem; font-size: 0.95rem; }
+  .serious-h { color: var(--fit-avoid); }
+  .tags.serious li {
+    color: var(--fit-avoid); background: color-mix(in srgb, var(--fit-avoid) 10%, transparent);
+    border: 1px solid color-mix(in srgb, var(--fit-avoid) 35%, transparent); font-weight: 600;
+  }
+  .research { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.9rem; }
+  .research a { font-weight: 600; }
+  .research p { margin: 0.2rem 0 0; color: var(--text-muted); }
+  .year { color: var(--text-muted); }
+  .compare { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; }
+  .compare a { display: inline-block; padding: 0.35rem 0.8rem; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); text-decoration: none; }
+  .checked { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: 0.9rem; color: var(--text-muted); }
+</style>

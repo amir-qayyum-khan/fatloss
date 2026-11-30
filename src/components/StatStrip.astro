@@ -1,0 +1,53 @@
+---
+import type { Method } from '../lib/schema';
+import { formatPrice } from '../lib/format';
+
+interface Props { method: Method; compact?: boolean }
+const { method, compact = false } = Astro.props;
+const { effect, safety, price } = method;
+const loss = effect.avgLossPct === null ? 'Not measured' : `${effect.avgLossPct}%`;
+---
+<dl class:list={['strip', { compact }]}>
+  <div>
+    <dt>Average loss</dt>
+    <dd class="big">{loss}</dd>
+  </div>
+  <div>
+    <dt>Safety</dt>
+    <dd>
+      <span class="dots" role="img" aria-label={`${safety.score} out of 5`}>
+        {[1, 2, 3, 4, 5].map((i) => <span class:list={['dot', { on: i <= safety.score }]} />)}
+      </span>
+      <span class="score" aria-hidden="true">{safety.score}/5</span>
+    </dd>
+  </div>
+  <div>
+    <dt>Price</dt>
+    <dd>{formatPrice(price)}</dd>
+  </div>
+  {!compact && (
+    <div>
+      <dt>Time to results</dt>
+      <dd>{effect.timeframe}</dd>
+    </div>
+  )}
+</dl>
+<style>
+  .strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; margin: 1.25rem 0; }
+  .strip > div { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.75rem 0.9rem; }
+  dt { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
+  dd { margin: 0.15rem 0 0; font-weight: 600; line-height: 1.35; }
+  .big { font-size: 1.5rem; }
+  .dots { display: inline-flex; gap: 4px; vertical-align: middle; }
+  .dot { width: 0.7rem; height: 0.7rem; border-radius: 50%; border: 1.5px solid var(--accent); }
+  .dot.on { background: var(--accent); }
+  .score { margin-left: 0.4rem; color: var(--text-muted); font-size: 0.9rem; }
+  @media (min-width: 40rem) { .strip:not(.compact) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+  .compact { grid-template-columns: repeat(3, auto); justify-content: start; gap: 0.25rem 1.25rem; margin: 0.75rem 0 0; }
+  .compact > div { background: none; border: 0; padding: 0; }
+  .compact dt { font-size: 0.7rem; }
+  .compact dd { font-size: 0.92rem; }
+  .compact .big { font-size: 0.92rem; }
+  .compact .score { display: none; }
+</style>

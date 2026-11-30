@@ -1,0 +1,20 @@
+---
+interface Props { youtubeId: string; title: string }
+const { youtubeId, title } = Astro.props;
+---
+<figure class="video">
+  <iframe
+    src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(youtubeId)}`}
+    title={title}
+    loading="lazy"
+    allow="encrypted-media; picture-in-picture"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen
+  ></iframe>
+  <figcaption>{title}</figcaption>
+</figure>
+<style>
+  .video { margin: 0; }
+  iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: var(--radius); background: var(--surface-2); }
+  figcaption { font-size: 0.9rem; color: var(--text-muted); margin-top: 0.35rem; }
+</style>
