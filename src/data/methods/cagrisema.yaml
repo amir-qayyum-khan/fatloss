@@ -1,0 +1,94 @@
+name: CagriSema
+aka:
+- Cagrilintide plus semaglutide
+category: medication
+summary: An experimental weekly shot that pairs semaglutide with a second hormone (amylin). Trials show
+  about 20% weight loss. The FDA decision is expected soon.
+howItWorks:
+- Combines semaglutide (GLP-1) with cagrilintide, which copies amylin, another fullness hormone.
+- The two together reduce hunger more than semaglutide alone in trials.
+- Weight tends to come back after stopping.
+isNew: true
+status:
+  fda: trials
+  ema: trials
+  checked: 2026-11
+effect:
+  avgLossPct: 20.4
+  range: About 20% on average (22.7% in those who stayed on treatment), versus about 3% on placebo
+  timeframe: 68 weeks
+safety:
+  score: 3
+  reason: Mostly stomach side effects like other GLP-1 drugs. Not yet approved, so long-term safety is
+    less known.
+  source: https://pubmed.ncbi.nlm.nih.gov/40544433/
+price:
+  minUsd: 0
+  maxUsd: 0
+  unit: month
+  drivers: Not for sale yet. A US decision is expected around the end of 2026 and no price is announced.
+    Cagrilintide cannot legally be compounded, so online "copies" are not legitimate.
+audience:
+  women:
+    fit: careful
+    note: Not available yet. Same pregnancy cautions as semaglutide.
+  men:
+    fit: careful
+    note: Not available yet.
+  kids:
+    fit: avoid
+    note: Not studied in children or teens.
+conditions:
+  type-2-diabetes:
+    fit: careful
+    reason: A trial in adults with type 2 diabetes and obesity found about 14% weight loss and lower blood
+      sugar, but the drug is not approved.
+    source: https://pubmed.ncbi.nlm.nih.gov/40544432/
+  pregnancy:
+    fit: avoid
+    reason: Not tested in pregnancy; semaglutide is not for use in pregnancy.
+    source: https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/215256s000lbl.pdf
+  thyroid:
+    fit: careful
+    reason: Contains semaglutide, which is not for people with medullary thyroid cancer history.
+    source: https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/215256s000lbl.pdf
+reviews:
+  likes:
+  - Trial coverage points to weight loss near the best injections.
+  complaints:
+  - Not yet available.
+  - Nausea and other stomach side effects in trials.
+  - Mixed head-to-head results against tirzepatide.
+  sentiment: mixed
+  sources:
+  - title: 'CagriSema: trial results, side effects and approval status (Healthline)'
+    url: https://www.healthline.com/health/drugs/cagrisema-for-weight-loss
+cautions:
+- Not approved. Decision pending at the FDA.
+- Do not buy "CagriSema" online; cagrilintide cannot legally be compounded.
+- Same cautions as semaglutide once approved.
+sideEffects:
+  common:
+  - Nausea
+  - Diarrhea
+  - Vomiting
+  - Constipation
+  serious:
+  - Same risks as semaglutide, such as pancreatitis and gallbladder disease. Long-term data are limited.
+research:
+- title: Coadministered Cagrilintide and Semaglutide in Adults with Overweight or Obesity (REDEFINE 1)
+  year: 2025
+  finding: Weight fell about 20% over 68 weeks versus about 3% on placebo.
+  url: https://pubmed.ncbi.nlm.nih.gov/40544433/
+- title: Cagrilintide-Semaglutide in Adults with Overweight or Obesity and Type 2 Diabetes (REDEFINE 2)
+  year: 2025
+  finding: Adults with type 2 diabetes lost about 14% versus about 3% on placebo over 68 weeks.
+  url: https://pubmed.ncbi.nlm.nih.gov/40544432/
+media:
+  diagram: /diagrams/glp1.svg
+  videos: []
+compare:
+- semaglutide
+- tirzepatide
+- retatrutide
+lastChecked: 2026-11

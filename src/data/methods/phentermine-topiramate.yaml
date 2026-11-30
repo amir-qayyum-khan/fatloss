@@ -1,0 +1,116 @@
+name: Phentermine/topiramate
+aka:
+- Qsymia
+category: medication
+summary: A daily capsule that combines an appetite suppressant with a seizure and migraine medicine. About
+  8% to 10% weight loss in trials. Birth-defect risk limits use in women.
+howItWorks:
+- Phentermine lowers appetite by acting on the brain.
+- Topiramate makes you feel full and food less rewarding.
+- Weight tends to come back if you stop.
+isNew: false
+status:
+  fda: approved
+  ema: not-approved
+  checked: 2026-11
+effect:
+  avgLossPct: 9.8
+  range: About 8% to 10% depending on dose, versus 1.2% on placebo
+  timeframe: 56 weeks
+safety:
+  score: 2
+  reason: Topiramate can cause birth defects, and phentermine raises heart rate. Doctor supervision and
+    pregnancy testing are required.
+  source: https://www.accessdata.fda.gov/drugsatfda_docs/label/2012/022580s000lbl.pdf
+price:
+  minUsd: 20
+  maxUsd: 250
+  unit: month
+  drivers: Brand and generic components differ in cost. Insurance coverage varies. The combination is
+    not sold in the EU.
+audience:
+  women:
+    fit: careful
+    note: Risk of birth defects. A pregnancy test and effective birth control are required. Avoid if pregnant
+      or trying to conceive.
+  men:
+    fit: careful
+    note: Works for adults with obesity. Raises heart rate, so heart history matters.
+  kids:
+    fit: careful
+    minAge: 12
+    note: FDA-approved from age 12 for obesity. Specialist use only.
+conditions:
+  pregnancy:
+    fit: avoid
+    reason: Topiramate is linked to cleft lip and palate. Do not take it if pregnant.
+    source: https://www.accessdata.fda.gov/drugsatfda_docs/label/2012/022580s000lbl.pdf
+  high-blood-pressure:
+    fit: careful
+    reason: Phentermine can raise heart rate and blood pressure in some people. Needs monitoring.
+    source: https://www.accessdata.fda.gov/drugsatfda_docs/label/2012/022580s000lbl.pdf
+  heart-disease:
+    fit: avoid
+    reason: Not for people with recent or unstable heart disease because phentermine speeds the heart.
+    source: https://www.accessdata.fda.gov/drugsatfda_docs/label/2012/022580s000lbl.pdf
+  kidney-stones:
+    fit: avoid
+    reason: Topiramate raises the risk of kidney stones. Avoid if you have had them.
+    source: https://www.accessdata.fda.gov/drugsatfda_docs/label/2012/022580s000lbl.pdf
+  thyroid:
+    fit: careful
+    reason: Phentermine can worsen an overactive thyroid. Avoid with hyperthyroidism.
+    source: https://www.accessdata.fda.gov/drugsatfda_docs/label/2012/022580s000lbl.pdf
+  type-2-diabetes:
+    fit: careful
+    reason: Weight loss can help blood sugar, but diabetes medicines may need adjusting.
+    source: https://www.accessdata.fda.gov/drugsatfda_docs/label/2012/022580s000lbl.pdf
+reviews:
+  likes:
+  - Strong appetite control in many users.
+  - Taken as one daily capsule.
+  complaints:
+  - Tingling in hands and feet, dry mouth and trouble sleeping.
+  - '"Brain fog" and memory problems.'
+  - Weight returns after stopping.
+  sentiment: mixed
+  sources:
+  - title: Patient reviews of phentermine and topiramate (Drugs.com)
+    url: https://www.drugs.com/comments/phentermine-topiramate/qsymia.html
+cautions:
+- Prescription only, with a risk plan for women who could become pregnant.
+- Not approved in the EU; the EMA refused it over heart, brain and birth-defect concerns.
+- Not for people with glaucoma, an overactive thyroid or recent heart disease.
+- Stopping suddenly can trigger seizures; a doctor must taper it.
+sideEffects:
+  common:
+  - Tingling in hands or feet
+  - Dry mouth
+  - Constipation
+  - Trouble sleeping
+  - Altered taste
+  serious:
+  - Birth defects
+  - Faster heart rate
+  - Memory and attention problems
+  - Mood changes or suicidal thoughts
+  - Kidney stones
+  - Raised eye pressure
+research:
+- title: Effects of low-dose, controlled-release phentermine plus topiramate on weight and related conditions
+    (CONQUER)
+  year: 2011
+  finding: Adults lost about 8% to 10% over 56 weeks versus 1.2% on placebo.
+  url: https://pubmed.ncbi.nlm.nih.gov/21481449/
+- title: EMA grounds for refusal of marketing authorisation
+  year: 2013
+  finding: The EU drug regulator refused approval citing heart safety, brain effects, misuse and birth-defect
+    risks.
+  url: https://www.ema.europa.eu/en/documents/other/qsiva-epar-scientific-conclusions-and-grounds-refusal-marketing-authorisation-qsiva_en.pdf
+media:
+  videos: []
+compare:
+- naltrexone-bupropion
+- orlistat
+- semaglutide
+lastChecked: 2026-11

@@ -1,12 +1,15 @@
-# Seed fixture. Fully re-researched in a later task.
-name: Semaglutide (Wegovy)
-aka: [Wegovy, Ozempic, GLP-1 shot, oral Wegovy]
+name: Semaglutide injection
+aka:
+- Wegovy
+- Ozempic
+- GLP-1 shot
 category: medication
-summary: A prescription GLP-1 medicine, taken as a weekly shot or a daily pill, that cuts hunger. In trials most adults lost about 15% of their weight.
+summary: A prescription weekly shot that copies a gut hormone and cuts hunger. In trials most adults lost
+  about 15% of their weight, and it lowered heart risk.
 howItWorks:
-  - Copies GLP-1, a gut hormone that tells your brain you are full.
-  - Slows how fast your stomach empties, so you feel full for longer.
-  - Weight tends to come back if you stop taking it.
+- Copies GLP-1, a gut hormone that tells your brain you are full.
+- Slows how fast your stomach empties, so you feel full for longer.
+- Weight tends to come back if you stop taking it.
 isNew: false
 status:
   fda: approved
@@ -14,40 +17,48 @@ status:
   checked: 2026-11
 effect:
   avgLossPct: 14.9
-  range: Most trial adults lost 5–20%; about 1 in 3 lost 20% or more
+  range: Most trial adults lost 5% to 20%; about 1 in 3 lost 20% or more
   timeframe: 68 weeks
 safety:
   score: 3
-  reason: Stomach side effects are very common, and rare risks such as pancreatitis and gallbladder disease mean a doctor must prescribe and follow up.
+  reason: Stomach side effects are very common, and rare risks such as pancreatitis and gallbladder disease
+    mean a doctor must prescribe and follow up.
   source: https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/215256s000lbl.pdf
 price:
-  minUsd: 25
-  maxUsd: 1349
+  minUsd: 199
+  maxUsd: 1350
   unit: month
-  drivers: US list price is about $1,349 a month. Insurance savings cards, maker self-pay programs and the pill form cost far less. Prices differ a lot by country.
+  drivers: US list price is about $1,350 a month. Insurance, maker self-pay programs and country change
+    what you pay. Prices outside the US are often lower. Cheaper generic versions are appearing in some
+    countries.
 audience:
   women:
     fit: best
-    note: Works well for adults with obesity. Stop at least 2 months before trying to get pregnant.
+    note: Works well for adults with obesity. Stop well before trying to get pregnant (the label says
+      at least 2 months).
   men:
     fit: best
-    note: Works well for adults with obesity, and lowered heart attack and stroke risk in men and women with heart disease.
+    note: Works well for adults with obesity, and cut heart attack and stroke risk in men and women with
+      heart disease.
   kids:
     fit: careful
     minAge: 12
-    note: Only for teens 12 and up with obesity, led by a specialist, alongside family lifestyle support.
+    note: Approved from age 12 for obesity. Only with a specialist, alongside family lifestyle support.
 conditions:
   type-2-diabetes:
     fit: best
-    reason: Lowers blood sugar and weight. Guidelines list GLP-1 medicines as an option on top of metformin.
+    reason: Lowers blood sugar as well as weight. Guidelines list GLP-1 medicines as an option for type
+      2 diabetes.
     source: https://www.nice.org.uk/guidance/ng28
   type-1-diabetes:
     fit: careful
-    reason: Little studied in type 1 diabetes. Used with insulin, it can raise the risk of low blood sugar.
+    reason: Not approved for type 1 diabetes and little studied there. Used with insulin, it can raise
+      the risk of low blood sugar.
     source: https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/215256s000lbl.pdf
   gallstones:
     fit: careful
-    reason: Gallbladder problems, including gallstones, happened more often on semaglutide in trials.
+    reason: Gallbladder problems, including gallstones, happened more often on this class of medicine,
+      mostly with fast weight loss.
     source: https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/215256s000lbl.pdf
   kidney-stones:
     fit: careful
@@ -55,54 +66,89 @@ conditions:
     source: https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/215256s000lbl.pdf
   thyroid:
     fit: careful
-    reason: Avoid if you or a family member had medullary thyroid cancer or MEN 2. Other thyroid problems need a doctor's review.
+    reason: Avoid if you or a family member had medullary thyroid cancer or MEN 2. Other thyroid problems
+      need a doctor's review.
     source: https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/215256s000lbl.pdf
   heart-disease:
     fit: best
-    reason: In the SELECT trial it cut heart attacks, strokes and heart deaths by about 20% in people with heart disease and overweight.
+    reason: In the SELECT trial it cut heart attacks, strokes and heart deaths by about 20% in people
+      with heart disease and overweight.
     source: https://pubmed.ncbi.nlm.nih.gov/37952131/
   pregnancy:
     fit: avoid
-    reason: Not for use in pregnancy. Stop at least 2 months before a planned pregnancy.
+    reason: Not for use in pregnancy or when trying to conceive. Ask a doctor how long to stop before
+      pregnancy.
+    source: https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/215256s000lbl.pdf
+  high-blood-pressure:
+    fit: careful
+    reason: Blood pressure often falls as weight drops, so blood pressure medicines may need adjusting.
+      A doctor should watch this.
     source: https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/215256s000lbl.pdf
   joint-problems:
     fit: careful
-    reason: One trial in people with knee arthritis and obesity found less knee pain than placebo. More studies are needed.
+    reason: One trial in people with knee arthritis and obesity found less knee pain than placebo. More
+      studies are needed.
     source: https://pubmed.ncbi.nlm.nih.gov/39476339/
 reviews:
   likes:
-    - Hunger and food cravings drop a lot.
-    - Many users report large, steady weight loss.
+  - Hunger and food cravings drop a lot.
+  - Many people report large, steady weight loss.
+  - Some notice better blood sugar and blood pressure.
   complaints:
-    - Nausea, vomiting, reflux and constipation are common, especially when the dose goes up.
-    - High cost and insurance problems.
-    - Some people lose little or stall.
+  - Nausea, vomiting, reflux and constipation, especially as the dose goes up.
+  - Cost and insurance refusals.
+  - Some people lose little or stall, and most regain weight after stopping.
   sentiment: positive
   sources:
-    - title: Wegovy for weight loss reviews (Drugs.com)
-      url: https://www.drugs.com/comments/semaglutide/wegovy-for-obesity.html
+  - title: Patient reviews of semaglutide for obesity (Drugs.com)
+    url: https://www.drugs.com/comments/semaglutide/wegovy-for-obesity.html
 cautions:
-  - Prescription only. Needs a doctor's check before starting and regular follow-up.
-  - Not for people with a personal or family history of medullary thyroid cancer or MEN 2.
-  - Weight usually comes back after stopping.
-  - Not for use during pregnancy.
+- Prescription only. Needs a doctor check before starting and regular follow-up.
+- Not for anyone with a personal or family history of medullary thyroid cancer or MEN 2.
+- Weight usually comes back after stopping.
+- Not for use during pregnancy.
+- Compounded copies are not the same as the approved product. The FDA warns about dosing errors and unknown
+  quality.
 sideEffects:
-  common: [Nausea, Diarrhea, Vomiting, Constipation, Stomach pain, Headache, Tiredness]
-  serious: [Pancreatitis, Gallbladder disease, Kidney injury from dehydration, Low blood sugar with other diabetes medicines, Serious allergic reaction]
+  common:
+  - Nausea
+  - Diarrhea
+  - Vomiting
+  - Constipation
+  - Stomach pain
+  - Headache
+  - Tiredness
+  serious:
+  - Pancreatitis
+  - Gallbladder disease
+  - Kidney injury from dehydration
+  - Low blood sugar with other diabetes medicines
+  - Serious allergic reaction
+  - Possible thyroid tumors (seen in animals)
 research:
-  - title: Once-Weekly Semaglutide in Adults with Overweight or Obesity (STEP 1)
-    year: 2021
-    finding: Adults lost 14.9% of body weight on average over 68 weeks, compared with 2.4% on placebo.
-    url: https://pubmed.ncbi.nlm.nih.gov/33567185/
-  - title: Once-Weekly Semaglutide in Adolescents with Obesity (STEP TEENS)
-    year: 2022
-    finding: Teens aged 12 to 17 cut their BMI by 16.1% on average, while BMI rose slightly on placebo.
-    url: https://pubmed.ncbi.nlm.nih.gov/36322838/
-  - title: Weight regain after withdrawal of semaglutide (STEP 1 extension)
-    year: 2022
-    finding: One year after stopping, people had regained about two-thirds of the weight they lost.
-    url: https://pubmed.ncbi.nlm.nih.gov/35441470/
+- title: Once-Weekly Semaglutide in Adults with Overweight or Obesity (STEP 1)
+  year: 2021
+  finding: Adults lost 14.9% of body weight on average over 68 weeks, compared with 2.4% on placebo.
+  url: https://pubmed.ncbi.nlm.nih.gov/33567185/
+- title: Semaglutide and Cardiovascular Outcomes in Obesity without Diabetes (SELECT)
+  year: 2023
+  finding: Heart attacks, strokes and heart deaths fell by about 20% in people with heart disease and
+    overweight.
+  url: https://pubmed.ncbi.nlm.nih.gov/37952131/
+- title: Once-Weekly Semaglutide in Adolescents with Obesity (STEP TEENS)
+  year: 2022
+  finding: Teens aged 12 to 17 cut their BMI by 16.1% on average, while BMI rose slightly on placebo.
+  url: https://pubmed.ncbi.nlm.nih.gov/36322838/
+- title: Weight regain after withdrawal of semaglutide (STEP 1 extension)
+  year: 2022
+  finding: One year after stopping, people had regained about two-thirds of the weight they lost.
+  url: https://pubmed.ncbi.nlm.nih.gov/35441470/
 media:
+  diagram: /diagrams/glp1.svg
   videos: []
-compare: []
+compare:
+- oral-semaglutide
+- tirzepatide
+- liraglutide
+- cagrisema
 lastChecked: 2026-11

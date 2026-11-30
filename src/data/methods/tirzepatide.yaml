@@ -1,0 +1,146 @@
+name: Tirzepatide
+aka:
+- Zepbound
+- Mounjaro
+category: medication
+summary: A prescription weekly shot that copies two gut hormones. In trials adults lost about 15% to 21%
+  of their weight, among the best results for an approved drug.
+howItWorks:
+- Copies two gut hormones, GIP and GLP-1, that tell your brain you are full.
+- Slows stomach emptying and helps the pancreas release insulin when needed.
+- Weight tends to come back if you stop taking it.
+isNew: false
+status:
+  fda: approved
+  ema: approved
+  checked: 2026-11
+effect:
+  avgLossPct: 20.9
+  range: About 15% to 21% depending on dose (highest dose shown), versus 3% on placebo
+  timeframe: 72 weeks
+safety:
+  score: 3
+  reason: Stomach side effects are very common, and rare risks include pancreatitis and gallbladder disease.
+    A doctor must prescribe and follow up.
+  source: https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/217806s000lbl.pdf
+price:
+  minUsd: 150
+  maxUsd: 1100
+  unit: month
+  drivers: US list price is about $1,100 a month; maker self-pay programs are far lower. Dose, country,
+    insurance and whether you buy from a pharmacy or the maker change the price. UK private prices run
+    roughly $175 to $430, Germany $240 to $570.
+audience:
+  women:
+    fit: best
+    note: Works well for adults with obesity. Can make birth control pills work less well; ask a doctor
+      about backup methods. Not for pregnancy.
+  men:
+    fit: best
+    note: Works well for adults with obesity.
+  kids:
+    fit: careful
+    minAge: 12
+    note: A 2026 trial in teens aged 12 to 17 cut BMI by about 18%. Not the usual first choice; only with
+      a pediatric specialist.
+conditions:
+  type-2-diabetes:
+    fit: best
+    reason: Lowers blood sugar as well as weight. Guidelines list GLP-1 medicines as an option for type
+      2 diabetes.
+    source: https://www.nice.org.uk/guidance/ng28
+  type-1-diabetes:
+    fit: careful
+    reason: Not approved for type 1 diabetes and little studied there. Used with insulin, it can raise
+      the risk of low blood sugar.
+    source: https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/217806s000lbl.pdf
+  gallstones:
+    fit: careful
+    reason: Gallbladder problems, including gallstones, happened more often on this class of medicine,
+      mostly with fast weight loss.
+    source: https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/217806s000lbl.pdf
+  kidney-stones:
+    fit: careful
+    reason: Vomiting and diarrhea can dry you out, which can strain the kidneys. Drink plenty of fluids.
+    source: https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/217806s000lbl.pdf
+  thyroid:
+    fit: careful
+    reason: Avoid if you or a family member had medullary thyroid cancer or MEN 2. Other thyroid problems
+      need a doctor's review.
+    source: https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/217806s000lbl.pdf
+  heart-disease:
+    fit: careful
+    reason: Weight loss lowers heart risk factors, but no completed trial has shown fewer heart attacks
+      or strokes for this drug yet. A heart doctor should be involved.
+    source: https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/217806s000lbl.pdf
+  pregnancy:
+    fit: avoid
+    reason: Not for use in pregnancy or when trying to conceive. Ask a doctor how long to stop before
+      pregnancy.
+    source: https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/217806s000lbl.pdf
+  high-blood-pressure:
+    fit: careful
+    reason: Blood pressure often falls as weight drops, so blood pressure medicines may need adjusting.
+      A doctor should watch this.
+    source: https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/217806s000lbl.pdf
+  joint-problems:
+    fit: careful
+    reason: Weight loss eases joint load, but tirzepatide has no completed knee trial yet. Another drug
+      in this class has one.
+    source: https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/217806s000lbl.pdf
+  pcos:
+    fit: careful
+    reason: Weight loss helps PCOS symptoms, but this drug has little PCOS-specific study. It may lower
+      birth control pill effect.
+    source: https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/217806s000lbl.pdf
+reviews:
+  likes:
+  - Strong appetite control and large weight loss.
+  - Cravings and "food noise" quiet down.
+  complaints:
+  - Nausea, constipation and tiredness while the dose rises.
+  - Cost, supply gaps and insurance refusals.
+  - Weight returns when stopping.
+  sentiment: positive
+  sources:
+  - title: Patient reviews of tirzepatide for weight loss (Drugs.com)
+    url: https://www.drugs.com/comments/tirzepatide/zepbound.html
+cautions:
+- Prescription only.
+- Not for anyone with a personal or family history of medullary thyroid cancer or MEN 2.
+- Weight usually comes back after stopping.
+- May reduce how well birth control pills work.
+- Not for use during pregnancy.
+sideEffects:
+  common:
+  - Nausea
+  - Diarrhea
+  - Constipation
+  - Vomiting
+  - Stomach pain
+  - Reflux
+  serious:
+  - Pancreatitis
+  - Gallbladder disease
+  - Kidney injury from dehydration
+  - Low blood sugar with other diabetes medicines
+  - Serious allergic reaction
+  - Possible thyroid tumors (seen in animals)
+research:
+- title: Tirzepatide Once Weekly for the Treatment of Obesity (SURMOUNT-1)
+  year: 2022
+  finding: Adults lost 15% to 21% of body weight over 72 weeks, versus about 3% on placebo.
+  url: https://pubmed.ncbi.nlm.nih.gov/35658024/
+- title: Tirzepatide in Adolescents With Obesity (SURMOUNT-ADOLESCENTS)
+  year: 2026
+  finding: Teens aged 12 to 17 cut their BMI by 18.5% over 72 weeks, while BMI rose 0.5% on placebo.
+  url: https://pubmed.ncbi.nlm.nih.gov/43035096/
+media:
+  diagram: /diagrams/glp1.svg
+  videos: []
+compare:
+- semaglutide
+- retatrutide
+- orforglipron
+- cagrisema
+lastChecked: 2026-11

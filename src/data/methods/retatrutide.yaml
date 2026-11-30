@@ -1,0 +1,102 @@
+name: Retatrutide
+aka:
+- LY3437943
+- Triple agonist
+category: medication
+summary: An experimental weekly shot that acts on three hormone receptors. Phase 3 trials show about 25%
+  weight loss, but it is not approved anywhere yet.
+howItWorks:
+- Switches on three receptors (GIP, GLP-1 and glucagon) that affect hunger and how the body burns energy.
+- Still being tested; the maker plans to apply for approval in early 2027.
+- Weight tends to come back after stopping in this class of drugs.
+isNew: true
+status:
+  fda: trials
+  ema: trials
+  checked: 2026-11
+effect:
+  avgLossPct: 25.0
+  range: 17.6% to 25.0% across doses in the main trial, versus 3.9% on placebo
+  timeframe: 80 weeks
+safety:
+  score: 2
+  reason: Not approved. Long-term safety is unknown. Stomach side effects are common in trials, and the
+    glucagon effect is still being studied.
+  source: https://pubmed.ncbi.nlm.nih.gov/42814954/
+price:
+  minUsd: 0
+  maxUsd: 0
+  unit: month
+  drivers: No price exists because it is not for sale. Products sold online as "retatrutide" are unapproved
+    and may be fake or unsafe.
+audience:
+  women:
+    fit: careful
+    note: Only inside a clinical trial for now. Unapproved copies sold online are unsafe.
+  men:
+    fit: careful
+    note: Only inside a clinical trial for now. Unapproved copies sold online are unsafe.
+  kids:
+    fit: avoid
+    note: Not studied in children or teens.
+conditions:
+  type-2-diabetes:
+    fit: careful
+    reason: Phase 3 trial in type 2 diabetes met its main goal, but the drug is not approved.
+    source: https://www.medscape.com/viewarticle/retatrutide-delivers-unprecedented-weight-loss-phase-3-2026a1000gl4
+  joint-problems:
+    fit: careful
+    reason: In trials of people with knee arthritis and obesity, knee pain fell more than on placebo.
+      Not approved yet.
+    source: https://pubmed.ncbi.nlm.nih.gov/43001755/
+  pregnancy:
+    fit: avoid
+    reason: Not tested in pregnancy and not approved.
+    source: https://pubmed.ncbi.nlm.nih.gov/42814954/
+  heart-disease:
+    fit: careful
+    reason: Trial in people with heart disease reported heart-risk markers improved, but no approved use
+      yet.
+    source: https://www.medscape.com/viewarticle/retatrutide-delivers-unprecedented-weight-loss-phase-3-2026a1000gl4
+reviews:
+  likes:
+  - Trial coverage highlights the largest weight loss seen in a drug trial.
+  - Knee pain and sleep apnea improved in sub-studies.
+  complaints:
+  - Not available through a doctor yet.
+  - Gray-market sellers raise safety worries.
+  - Stomach side effects and some people stopped for them.
+  sentiment: mixed
+  sources:
+  - title: Retatrutide delivers large weight loss in phase 3 (Medscape news)
+    url: https://www.medscape.com/viewarticle/retatrutide-delivers-unprecedented-weight-loss-phase-3-2026a1000gl4
+cautions:
+- Not approved by the FDA or EMA. Do not buy it online.
+- Only available inside clinical trials.
+- Long-term safety is unknown.
+sideEffects:
+  common:
+  - Nausea
+  - Diarrhea
+  - Vomiting
+  - Constipation
+  serious:
+  - Not fully known yet. Heart rate and mood effects are being watched in trials.
+research:
+- title: Retatrutide, a Triple Hormone Receptor Agonist, for the Treatment of Obesity (TRIUMPH-1)
+  year: 2026
+  finding: In 2,339 adults, weight fell 17.6% to 25.0% across doses over 80 weeks versus 3.9% on placebo.
+  url: https://pubmed.ncbi.nlm.nih.gov/42814954/
+- title: Retatrutide Once Weekly in Adults with Knee Osteoarthritis Pain and Obesity
+  year: 2026
+  finding: Weight fell 20% to 24% in 68 weeks versus 4.6% on placebo, and knee pain fell more than on
+    placebo.
+  url: https://pubmed.ncbi.nlm.nih.gov/43001755/
+media:
+  diagram: /diagrams/glp1.svg
+  videos: []
+compare:
+- tirzepatide
+- cagrisema
+- survodutide
+lastChecked: 2026-11

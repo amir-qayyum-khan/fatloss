@@ -1,0 +1,83 @@
+name: Maridebart cafraglutide
+aka:
+- MariTide
+- AMG 133
+category: medication
+summary: An experimental shot taken about once a month. A phase 2 trial showed 12% to 16% weight loss
+  at 52 weeks. Phase 3 trials are still running.
+howItWorks:
+- Blocks the GIP receptor and copies GLP-1 at the same time.
+- Lasts long in the body, so it is given monthly or less often.
+- Weight tends to come back after stopping in this drug class.
+isNew: true
+status:
+  fda: trials
+  ema: trials
+  checked: 2026-11
+effect:
+  avgLossPct: null
+  range: 12.3% to 16.2% across doses in adults without diabetes (phase 2), versus 2.5% on placebo
+  timeframe: 52 weeks
+safety:
+  score: 2
+  reason: Only phase 2 data so far. Nausea and vomiting were common and long-term safety is unknown.
+  source: https://pubmed.ncbi.nlm.nih.gov/40549887/
+price:
+  minUsd: 0
+  maxUsd: 0
+  unit: month
+  drivers: Not for sale. No price announced. Phase 3 results are expected from 2027.
+audience:
+  women:
+    fit: careful
+    note: Only inside clinical trials for now.
+  men:
+    fit: careful
+    note: Only inside clinical trials for now.
+  kids:
+    fit: avoid
+    note: Not studied in children or teens.
+conditions:
+  type-2-diabetes:
+    fit: careful
+    reason: In the phase 2 trial, people with type 2 diabetes lost 8% to 12% and blood sugar improved,
+      but the drug is not approved.
+    source: https://pubmed.ncbi.nlm.nih.gov/40549887/
+  pregnancy:
+    fit: avoid
+    reason: Not tested in pregnancy and not approved.
+    source: https://pubmed.ncbi.nlm.nih.gov/40549887/
+reviews:
+  likes:
+  - Monthly dosing is a big draw.
+  - Weight loss had not leveled off at 52 weeks.
+  complaints:
+  - Nausea and vomiting, especially at the start.
+  - Not available yet.
+  sentiment: mixed
+  sources:
+  - title: MariTide phase 2 trial record (ClinicalTrials.gov)
+    url: https://clinicaltrials.gov/study/NCT05669599
+cautions:
+- Not approved. Only available inside clinical trials.
+- Only mid-stage trial data exist.
+sideEffects:
+  common:
+  - Nausea
+  - Vomiting
+  - Constipation
+  serious:
+  - Not fully known yet. Long-term safety is still being studied.
+research:
+- title: 'Once-Monthly Maridebart Cafraglutide for the Treatment of Obesity: A Phase 2 Trial'
+  year: 2025
+  finding: Adults without diabetes lost 12.3% to 16.2% in 52 weeks versus 2.5% on placebo.
+  url: https://pubmed.ncbi.nlm.nih.gov/40549887/
+media:
+  diagram: /diagrams/glp1.svg
+  videos: []
+compare:
+- tirzepatide
+- retatrutide
+- amycretin
+lastChecked: 2026-11

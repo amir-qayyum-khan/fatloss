@@ -1,0 +1,112 @@
+name: Naltrexone/bupropion
+aka:
+- Contrave
+- Mysimba
+category: medication
+summary: A daily tablet that dampens appetite and cravings. About 6% weight loss in trials, less than
+  newer injections. Mood and blood pressure need watching.
+howItWorks:
+- Bupropion (an antidepressant) acts on the brain's appetite centre.
+- Naltrexone blunts the reward from food and stops the appetite effect from fading.
+- Weight tends to come back if you stop.
+isNew: false
+status:
+  fda: approved
+  ema: approved
+  checked: 2026-11
+effect:
+  avgLossPct: 6.1
+  range: About 5% to 6% versus about 1% on placebo
+  timeframe: 56 weeks
+safety:
+  score: 3
+  reason: Can raise blood pressure and carries a warning about suicidal thoughts. A doctor must prescribe
+    and monitor. EU review in 2025 kept it approved with annual reassessment.
+  source: https://www.accessdata.fda.gov/drugsatfda_docs/label/2014/200063s000lbl.pdf
+price:
+  minUsd: 99
+  maxUsd: 600
+  unit: month
+  drivers: US cash price is often around $100 to $600 depending on pharmacy and savings cards. Insurance
+    coverage varies. Prices differ by country.
+audience:
+  women:
+    fit: careful
+    note: Modest weight loss. Avoid in pregnancy. Pairs poorly with some birth-control or mental-health
+      medicines; ask a doctor.
+  men:
+    fit: careful
+    note: Modest weight loss. Blood pressure needs monitoring.
+  kids:
+    fit: avoid
+    note: Not approved or studied for weight loss in children. Antidepressant warning for under 25s.
+conditions:
+  high-blood-pressure:
+    fit: avoid
+    reason: Can raise blood pressure and heart rate. Not for uncontrolled high blood pressure.
+    source: https://www.accessdata.fda.gov/drugsatfda_docs/label/2014/200063s000lbl.pdf
+  heart-disease:
+    fit: careful
+    reason: Long-term heart safety is still being studied; the EU requires a heart outcomes trial.
+    source: https://www.ema.europa.eu/en/medicines/human/referrals/mysimba
+  pregnancy:
+    fit: avoid
+    reason: Not recommended in pregnancy.
+    source: https://www.accessdata.fda.gov/drugsatfda_docs/label/2014/200063s000lbl.pdf
+  type-2-diabetes:
+    fit: careful
+    reason: Modest weight loss and some blood sugar benefit, but newer drugs do more.
+    source: https://www.accessdata.fda.gov/drugsatfda_docs/label/2014/200063s000lbl.pdf
+  kidney-stones:
+    fit: careful
+    reason: No special stone risk, but dehydration from side effects can strain the kidneys.
+    source: https://www.accessdata.fda.gov/drugsatfda_docs/label/2014/200063s000lbl.pdf
+reviews:
+  likes:
+  - Fewer cravings and less emotional eating.
+  - Pill form, no needles.
+  complaints:
+  - Nausea, headache and constipation in the first weeks.
+  - Trouble sleeping and anxiety in some people.
+  - Modest weight loss compared with injections.
+  sentiment: mixed
+  sources:
+  - title: Patient reviews of naltrexone and bupropion (Drugs.com)
+    url: https://www.drugs.com/comments/bupropion-naltrexone/contrave.html
+cautions:
+- Prescription only.
+- Warning about suicidal thoughts, especially under age 25.
+- Not for people with seizures, uncontrolled high blood pressure, or on opioid pain medicine.
+- 'EU: need for continued treatment reviewed once a year.'
+sideEffects:
+  common:
+  - Nausea
+  - Constipation
+  - Headache
+  - Vomiting
+  - Dizziness
+  - Trouble sleeping
+  - Dry mouth
+  serious:
+  - Suicidal thoughts
+  - Seizures
+  - Raised blood pressure and heart rate
+  - Liver problems
+  - Serious allergic reaction
+research:
+- title: Effect of naltrexone plus bupropion on weight loss in overweight and obese adults (COR-I)
+  year: 2010
+  finding: Adults lost about 6% versus 1.3% on placebo after 56 weeks.
+  url: https://pubmed.ncbi.nlm.nih.gov/20673995/
+- title: EMA review of Mysimba and long-term heart risk
+  year: 2025
+  finding: EU regulators concluded benefits outweigh risks but required a heart safety study and yearly
+    reassessment.
+  url: https://www.ema.europa.eu/en/medicines/human/referrals/mysimba
+media:
+  videos: []
+compare:
+- phentermine-topiramate
+- orlistat
+- semaglutide
+lastChecked: 2026-11

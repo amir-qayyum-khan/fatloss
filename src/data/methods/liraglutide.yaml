@@ -1,0 +1,132 @@
+name: Liraglutide
+aka:
+- Saxenda
+- Victoza
+category: medication
+summary: A daily GLP-1 shot, the older sibling of semaglutide. Weight loss is smaller, about 8% in trials.
+  Generic versions now exist in the US.
+howItWorks:
+- Copies the gut hormone GLP-1, which tells your brain you are full.
+- Slows how fast your stomach empties.
+- Needs a shot every day, and weight tends to come back if you stop.
+isNew: false
+status:
+  fda: approved
+  ema: approved
+  checked: 2026-11
+effect:
+  avgLossPct: 8.0
+  range: 8% on average versus 2.6% on placebo; about 1 in 3 lost more than 10%
+  timeframe: 56 weeks
+safety:
+  score: 3
+  reason: Stomach side effects are very common, and rare risks include pancreatitis and gallbladder disease.
+    A doctor must prescribe and follow up.
+  source: https://www.accessdata.fda.gov/drugsatfda_docs/label/2014/206321Orig1s000lbl.pdf
+price:
+  minUsd: 370
+  maxUsd: 1350
+  unit: month
+  drivers: Brand list price is about $1,350 a month in the US. Generic versions cost less but quotes vary
+    a lot by pharmacy. Insurance and country also change the price. The brand is reported to be ending
+    in some markets.
+audience:
+  women:
+    fit: careful
+    note: Works for adults with obesity, though weight loss is smaller than newer drugs. Not for pregnancy.
+  men:
+    fit: careful
+    note: Works for adults with obesity, though weight loss is smaller than newer drugs.
+  kids:
+    fit: careful
+    minAge: 12
+    note: Approved from age 12 for obesity in the US and EU. Only with a pediatric specialist.
+conditions:
+  type-2-diabetes:
+    fit: best
+    reason: Lowers blood sugar as well as weight. Guidelines list GLP-1 medicines as an option for type
+      2 diabetes.
+    source: https://www.nice.org.uk/guidance/ng28
+  type-1-diabetes:
+    fit: careful
+    reason: Not approved for type 1 diabetes and little studied there. Used with insulin, it can raise
+      the risk of low blood sugar.
+    source: https://www.accessdata.fda.gov/drugsatfda_docs/label/2014/206321Orig1s000lbl.pdf
+  gallstones:
+    fit: careful
+    reason: Gallbladder problems, including gallstones, happened more often on this class of medicine,
+      mostly with fast weight loss.
+    source: https://www.accessdata.fda.gov/drugsatfda_docs/label/2014/206321Orig1s000lbl.pdf
+  kidney-stones:
+    fit: careful
+    reason: Vomiting and diarrhea can dry you out, which can strain the kidneys. Drink plenty of fluids.
+    source: https://www.accessdata.fda.gov/drugsatfda_docs/label/2014/206321Orig1s000lbl.pdf
+  thyroid:
+    fit: careful
+    reason: Avoid if you or a family member had medullary thyroid cancer or MEN 2. Other thyroid problems
+      need a doctor's review.
+    source: https://www.accessdata.fda.gov/drugsatfda_docs/label/2014/206321Orig1s000lbl.pdf
+  heart-disease:
+    fit: careful
+    reason: The diabetes version cut heart events in people with type 2 diabetes. The weight-loss version
+      has not been tested for this.
+    source: https://pubmed.ncbi.nlm.nih.gov/27295427/
+  pregnancy:
+    fit: avoid
+    reason: Not for use in pregnancy or when trying to conceive. Ask a doctor how long to stop before
+      pregnancy.
+    source: https://www.accessdata.fda.gov/drugsatfda_docs/label/2014/206321Orig1s000lbl.pdf
+  high-blood-pressure:
+    fit: careful
+    reason: Blood pressure often falls as weight drops, so blood pressure medicines may need adjusting.
+      A doctor should watch this.
+    source: https://www.accessdata.fda.gov/drugsatfda_docs/label/2014/206321Orig1s000lbl.pdf
+reviews:
+  likes:
+  - Appetite goes down.
+  - Daily routine becomes habit.
+  complaints:
+  - Daily shot is a chore.
+  - Nausea and constipation.
+  - Smaller results than newer drugs.
+  sentiment: mixed
+  sources:
+  - title: Patient reviews of liraglutide for weight loss (Drugs.com)
+    url: https://www.drugs.com/comments/liraglutide/saxenda.html
+cautions:
+- Prescription only.
+- Not for anyone with a personal or family history of medullary thyroid cancer or MEN 2.
+- Weight usually comes back after stopping.
+- Not for use during pregnancy.
+sideEffects:
+  common:
+  - Nausea
+  - Diarrhea
+  - Constipation
+  - Vomiting
+  - Headache
+  - Injection-site reaction
+  serious:
+  - Pancreatitis
+  - Gallbladder disease
+  - Kidney injury from dehydration
+  - Low blood sugar with other diabetes medicines
+  - Faster heart rate
+  - Possible thyroid tumors (seen in animals)
+research:
+- title: A Randomized, Controlled Trial of Liraglutide for Weight Management (SCALE)
+  year: 2015
+  finding: Adults lost 8.0% of body weight in 56 weeks versus 2.6% on placebo.
+  url: https://pubmed.ncbi.nlm.nih.gov/26132939/
+- title: Liraglutide for Children 6 to <12 Years of Age with Obesity
+  year: 2025
+  finding: A trial tested liraglutide in younger children with obesity; any use this young is for specialists
+    only.
+  url: https://pubmed.ncbi.nlm.nih.gov/40334167/
+media:
+  diagram: /diagrams/glp1.svg
+  videos: []
+compare:
+- semaglutide
+- tirzepatide
+lastChecked: 2026-11

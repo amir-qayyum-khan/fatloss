@@ -1,0 +1,129 @@
+name: Orforglipron
+aka:
+- Foundayo
+- GLP-1 pill (small molecule)
+category: medication
+summary: A daily GLP-1 pill from a new type of drug (not a protein). It needs no food or water rules.
+  In trials people lost about 12% of their weight.
+howItWorks:
+- Switches on the same gut-hormone receptor as GLP-1 shots, so you feel full sooner.
+- Made from a small molecule that survives digestion, so it can be taken any time of day.
+- Weight tends to come back if you stop taking it.
+isNew: true
+status:
+  fda: approved
+  ema: not-approved
+  checked: 2026-11
+effect:
+  avgLossPct: 12.0
+  range: Up to about 12% at the top dose, versus about 1% on placebo
+  timeframe: 72 weeks
+safety:
+  score: 3
+  reason: Same class effects as other GLP-1 medicines, mainly stomach problems. Long-term data are still
+    short, so a doctor must prescribe and follow up.
+  source: https://pubmed.ncbi.nlm.nih.gov/40960239/
+price:
+  minUsd: 149
+  maxUsd: 349
+  unit: month
+  drivers: US maker self-pay prices are about $149 to $349 a month and rise with the dose. Insurance can
+    lower it. Outside the US it is not yet on sale in most places.
+audience:
+  women:
+    fit: careful
+    note: Works for adults with obesity. Not for pregnancy. Newer drug with less long-term data than the
+      shots.
+  men:
+    fit: careful
+    note: Works for adults with obesity. Newer drug with less long-term data than the shots.
+  kids:
+    fit: avoid
+    note: Approved for adults only. Not studied enough in teens.
+conditions:
+  type-2-diabetes:
+    fit: careful
+    reason: Being studied and approved in some regions for type 2 diabetes too. Check current local approval
+      with your doctor.
+    source: https://pubmed.ncbi.nlm.nih.gov/40960239/
+  type-1-diabetes:
+    fit: careful
+    reason: Not approved for type 1 diabetes and little studied there. Used with insulin, it can raise
+      the risk of low blood sugar.
+    source: https://pubmed.ncbi.nlm.nih.gov/40960239/
+  gallstones:
+    fit: careful
+    reason: Gallbladder problems, including gallstones, happened more often on this class of medicine,
+      mostly with fast weight loss.
+    source: https://pubmed.ncbi.nlm.nih.gov/40960239/
+  kidney-stones:
+    fit: careful
+    reason: Vomiting and diarrhea can dry you out, which can strain the kidneys. Drink plenty of fluids.
+    source: https://pubmed.ncbi.nlm.nih.gov/40960239/
+  thyroid:
+    fit: careful
+    reason: Avoid if you or a family member had medullary thyroid cancer or MEN 2. Other thyroid problems
+      need a doctor's review.
+    source: https://pubmed.ncbi.nlm.nih.gov/40960239/
+  heart-disease:
+    fit: careful
+    reason: Weight loss lowers heart risk factors, but no completed trial has shown fewer heart attacks
+      or strokes for this drug yet. A heart doctor should be involved.
+    source: https://pubmed.ncbi.nlm.nih.gov/40960239/
+  pregnancy:
+    fit: avoid
+    reason: Not for use in pregnancy or when trying to conceive. Ask a doctor how long to stop before
+      pregnancy.
+    source: https://pubmed.ncbi.nlm.nih.gov/40960239/
+  high-blood-pressure:
+    fit: careful
+    reason: Blood pressure often falls as weight drops, so blood pressure medicines may need adjusting.
+      A doctor should watch this.
+    source: https://pubmed.ncbi.nlm.nih.gov/40960239/
+reviews:
+  likes:
+  - A pill with no timing rules is easier than a shot or the empty-stomach pill.
+  - Appetite drops.
+  complaints:
+  - Nausea and stomach upset.
+  - Weight loss is smaller than top injections.
+  - Still new; cost and coverage unclear.
+  sentiment: mixed
+  sources:
+  - title: FDA approves orforglipron (Healio news report)
+    url: https://www.healio.com/news/endocrinology/20260401/fda-approves-orforglipron-an-oral-glp1-for-adults-with-obesity
+cautions:
+- Prescription only.
+- Not for use during pregnancy.
+- 'Very new drug: less long-term safety data than older GLP-1 medicines.'
+- EU approval is still pending a final European Commission decision as of this check.
+sideEffects:
+  common:
+  - Nausea
+  - Diarrhea
+  - Constipation
+  - Vomiting
+  - Stomach pain
+  serious:
+  - Pancreatitis
+  - Gallbladder disease
+  - Kidney injury from dehydration
+  - Serious allergic reaction
+research:
+- title: Orforglipron, an Oral Small-Molecule GLP-1 Receptor Agonist, in Obesity (ATTAIN-1)
+  year: 2025
+  finding: Adults lost up to about 12% of body weight in 72 weeks versus about 1% on placebo.
+  url: https://pubmed.ncbi.nlm.nih.gov/40960239/
+- title: FDA approves orforglipron for adults with obesity
+  year: 2026
+  finding: FDA approved the pill on 1 April 2026 for adults with obesity or overweight with a related
+    condition.
+  url: https://www.healio.com/news/endocrinology/20260401/fda-approves-orforglipron-an-oral-glp1-for-adults-with-obesity
+media:
+  diagram: /diagrams/glp1.svg
+  videos: []
+compare:
+- oral-semaglutide
+- semaglutide
+- tirzepatide
+lastChecked: 2026-11

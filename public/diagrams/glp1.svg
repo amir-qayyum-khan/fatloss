@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-labelledby="t d">
+  <title id="t">How GLP-1 medicines work</title>
+  <desc id="d">A GLP-1 medicine in the blood reaches three places. The brain feels full sooner. The stomach empties more slowly. The pancreas releases insulin when blood sugar is high.</desc>
+  <style>
+    .bg{fill:#f0f3ef}.box{fill:#ffffff;stroke:#d9ded9;stroke-width:2}.main{fill:#1f6f5c}.mt{fill:#ffffff;font:600 16px system-ui,sans-serif}
+    .t{fill:#1c2421;font:600 16px system-ui,sans-serif}.s{fill:#4a5651;font:14px system-ui,sans-serif}.ln{stroke:#1f6f5c;stroke-width:3;fill:none}
+    @media (prefers-color-scheme:dark){.bg{fill:#242d28}.box{fill:#1b221e;stroke:#33403a}.main{fill:#4fb89c}.mt{fill:#0c1411}.t{fill:#e8ede9}.s{fill:#aab6af}.ln{stroke:#4fb89c}}
+  </style>
+  <rect class="bg" width="640" height="300" rx="14"/>
+  <rect class="main" x="20" y="115" width="150" height="70" rx="12"/>
+  <text class="mt" x="95" y="145" text-anchor="middle">GLP-1 medicine</text>
+  <text class="mt" x="95" y="168" text-anchor="middle">in the blood</text>
+  <path class="ln" d="M170 135 C230 135 230 55 290 55"/>
+  <path class="ln" d="M170 150 L290 150"/>
+  <path class="ln" d="M170 165 C230 165 230 245 290 245"/>
+  <rect class="box" x="290" y="20" width="330" height="70" rx="12"/>
+  <text class="t" x="306" y="48">Brain</text><text class="s" x="306" y="72">Feels full sooner, fewer food cravings</text>
+  <rect class="box" x="290" y="115" width="330" height="70" rx="12"/>
+  <text class="t" x="306" y="143">Stomach</text><text class="s" x="306" y="167">Empties more slowly, so you stay full longer</text>
+  <rect class="box" x="290" y="210" width="330" height="70" rx="12"/>
+  <text class="t" x="306" y="238">Pancreas</text><text class="s" x="306" y="262">Releases insulin only when blood sugar is high</text>
+</svg>

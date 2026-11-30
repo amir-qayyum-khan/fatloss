@@ -1,0 +1,107 @@
+name: Metformin (off-label for weight)
+aka:
+- Glucophage
+category: medication
+summary: An old, cheap diabetes pill. Used off-label for weight loss, it gives small results, about 2
+  kg. It is better for lowering diabetes risk than for losing weight.
+howItWorks:
+- Lowers the sugar the liver releases and makes the body respond better to insulin.
+- May lower appetite slightly.
+- Not approved for weight loss; doctors prescribe it off-label.
+isNew: false
+status:
+  fda: not-approved
+  ema: not-approved
+  checked: 2026-11
+effect:
+  avgLossPct: null
+  range: About 2 kg (4 to 5 lb) in prevention trials, versus almost none on placebo
+  timeframe: about 3 years
+safety:
+  score: 4
+  reason: Stomach upset is common but usually fades. Rare lactic acidosis, mostly in kidney failure. Long
+    safety record.
+  source: https://pubmed.ncbi.nlm.nih.gov/11832527/
+price:
+  minUsd: 4
+  maxUsd: 40
+  unit: month
+  drivers: Generic and widely available. Price depends on pharmacy and country; often under $10 a month
+    with discount lists.
+audience:
+  women:
+    fit: careful
+    note: Modest effect. Often used in PCOS and prediabetes. Doctors decide case by case.
+  men:
+    fit: careful
+    note: Modest effect. Used mainly for prediabetes.
+  kids:
+    fit: careful
+    minAge: 12
+    note: Approved for type 2 diabetes from age 10. Weight use is off-label and small; only with a pediatric
+      specialist.
+conditions:
+  type-2-diabetes:
+    fit: best
+    reason: Standard first medicine for type 2 diabetes, and cut diabetes risk in prediabetes in a large
+      trial.
+    source: https://pubmed.ncbi.nlm.nih.gov/11832527/
+  pcos:
+    fit: careful
+    reason: Often used in PCOS for periods and blood sugar, with small weight effects. Evidence on weight
+      is mixed.
+    source: https://pubmed.ncbi.nlm.nih.gov/11832527/
+  pregnancy:
+    fit: careful
+    reason: Sometimes continued under specialist care in PCOS or diabetes, but not used for weight loss
+      in pregnancy.
+    source: https://pubmed.ncbi.nlm.nih.gov/11832527/
+  kidney-stones:
+    fit: careful
+    reason: Avoid if kidney function is low, since metformin builds up.
+    source: https://pubmed.ncbi.nlm.nih.gov/11832527/
+reviews:
+  likes:
+  - Cheap and familiar.
+  - Helps with blood sugar and sometimes cravings.
+  complaints:
+  - Diarrhea, gas and nausea at the start.
+  - Little weight loss.
+  - Metallic taste.
+  sentiment: mixed
+  sources:
+  - title: Pharmacological interventions for obesity in children and adolescents (Cochrane)
+    url: https://pubmed.ncbi.nlm.nih.gov/42125960/
+cautions:
+- Prescription only. Not approved for weight loss.
+- Not for people with severe kidney problems or heavy alcohol use.
+- Long use can lower vitamin B12.
+sideEffects:
+  common:
+  - Diarrhea
+  - Nausea
+  - Gas
+  - Stomach pain
+  - Metallic taste
+  serious:
+  - Lactic acidosis (rare)
+  - Low vitamin B12 with long use
+research:
+- title: Reduction in the incidence of type 2 diabetes with lifestyle intervention or metformin (Diabetes
+    Prevention Program)
+  year: 2002
+  finding: Metformin cut diabetes risk by about 31% and gave small weight loss; lifestyle change worked
+    better.
+  url: https://pubmed.ncbi.nlm.nih.gov/11832527/
+- title: Pharmacological interventions for the treatment of obesity in children and adolescents (Cochrane
+    review)
+  year: 2026
+  finding: Reviews drugs including metformin for young people with obesity and finds benefits differ by
+    drug.
+  url: https://pubmed.ncbi.nlm.nih.gov/42125960/
+media:
+  videos: []
+compare:
+- semaglutide
+- orlistat
+lastChecked: 2026-11

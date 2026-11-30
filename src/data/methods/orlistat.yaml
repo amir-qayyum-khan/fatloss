@@ -1,0 +1,101 @@
+name: Orlistat
+aka:
+- Xenical
+- Alli
+category: medication
+summary: A capsule taken with meals that blocks about a quarter of the fat you eat. Weight loss is small,
+  about 3 kg more than placebo, and stomach side effects are common.
+howItWorks:
+- Blocks an enzyme in the gut that digests fat.
+- About a quarter of the fat you eat passes out of the body instead.
+- Works only if you eat a lower-fat diet; weight returns if you stop.
+isNew: false
+status:
+  fda: approved
+  ema: approved
+  checked: 2026-11
+effect:
+  avgLossPct: null
+  range: About 3 kg (7 lb) more than placebo over a year or more
+  timeframe: 1 to 4 years
+safety:
+  score: 4
+  reason: Mostly oily stools and urgent bowel movements, especially after fatty meals. Rare liver and
+    kidney problems. Not absorbed into the blood much.
+  source: https://www.accessdata.fda.gov/drugsatfda_docs/label/2009/020766s026lbl.pdf
+price:
+  minUsd: 30
+  maxUsd: 200
+  unit: month
+  drivers: Low-strength over-the-counter version costs less than prescription strength. Generic prescription
+    versions exist. Country and pharmacy change the price.
+audience:
+  women:
+    fit: careful
+    note: Modest results. Take a daily multivitamin. Not recommended for weight loss during pregnancy.
+  men:
+    fit: careful
+    note: Modest results. Take a daily multivitamin.
+  kids:
+    fit: careful
+    minAge: 12
+    note: Approved from age 12 for obesity. Needs a high-fat-meal plan and vitamins; specialist advised.
+conditions:
+  type-2-diabetes:
+    fit: careful
+    reason: Lowered the chance of getting type 2 diabetes in a 4-year trial and modestly lowers blood
+      sugar.
+    source: https://pubmed.ncbi.nlm.nih.gov/14693982/
+  gallstones:
+    fit: careful
+    reason: Rapid weight loss can form gallstones; orlistat itself is not a strong cause.
+    source: https://www.accessdata.fda.gov/drugsatfda_docs/label/2009/020766s026lbl.pdf
+  kidney-stones:
+    fit: avoid
+    reason: Can raise urine oxalate, which increases kidney-stone and kidney-injury risk.
+    source: https://www.accessdata.fda.gov/drugsatfda_docs/label/2009/020766s026lbl.pdf
+  pregnancy:
+    fit: avoid
+    reason: Not recommended for weight loss during pregnancy.
+    source: https://www.accessdata.fda.gov/drugsatfda_docs/label/2009/020766s026lbl.pdf
+  high-blood-pressure:
+    fit: careful
+    reason: Small drop in blood pressure with weight loss. Needs normal follow-up.
+    source: https://www.accessdata.fda.gov/drugsatfda_docs/label/2009/020766s026lbl.pdf
+reviews:
+  likes:
+  - Low systemic risk compared with other drugs.
+  - Teaches you to cut dietary fat.
+  complaints:
+  - Oily leaks, gas and urgent trips to the bathroom.
+  - Small weight loss.
+  - Need vitamins to replace those not absorbed.
+  sentiment: mixed
+  sources:
+  - title: Patient reviews of orlistat (Drugs.com)
+    url: https://www.drugs.com/comments/orlistat/xenical.html
+cautions:
+- Take a multivitamin at a different time, since fat-soluble vitamins are absorbed less.
+- Skip the dose if you skip a meal or eat no fat.
+- Not for people with problems absorbing food or gallbladder blockage.
+sideEffects:
+  common:
+  - Oily stools
+  - Gas with discharge
+  - Urgent bowel movements
+  - Stomach pain
+  serious:
+  - Kidney injury (oxalate)
+  - Liver injury (rare)
+  - Low vitamin levels with long use
+research:
+- title: XENical in the prevention of diabetes in obese subjects (XENDOS)
+  year: 2004
+  finding: After 4 years people on orlistat lost 5.8 kg versus 3.0 kg and had a lower rate of type 2 diabetes.
+  url: https://pubmed.ncbi.nlm.nih.gov/14693982/
+media:
+  videos: []
+compare:
+- phentermine-topiramate
+- naltrexone-bupropion
+lastChecked: 2026-11

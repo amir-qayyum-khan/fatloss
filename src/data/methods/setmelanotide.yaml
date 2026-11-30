@@ -1,0 +1,104 @@
+name: Setmelanotide
+aka:
+- Imcivree
+category: medication
+summary: A daily shot for rare, specific causes of severe obesity (certain gene changes, Bardet-Biedl
+  syndrome, or damage to the hypothalamus). Not for general weight loss.
+howItWorks:
+- Switches on the MC4R receptor in the brain, a key brake on hunger.
+- Helps in people whose hunger pathway is broken by genes or brain injury.
+- Weight tends to come back if you stop.
+isNew: false
+status:
+  fda: approved
+  ema: approved
+  checked: 2026-11
+effect:
+  avgLossPct: null
+  range: In acquired hypothalamic obesity, BMI fell about 16% versus a 2.6% rise on placebo; results vary
+    by condition
+  timeframe: 52 weeks
+safety:
+  score: 3
+  reason: Darker skin and skin spots, injection-site reactions and nausea are common. Specialist care
+    and genetic testing are needed.
+  source: https://www.accessdata.fda.gov/drugsatfda_docs/label/2020/213793s000lbl.pdf
+price:
+  minUsd: 250000
+  maxUsd: 400000
+  unit: year
+  drivers: Very high price for a rare-disease drug. Insurance and special programs decide what patients
+    pay. Estimate; the maker does not publish a simple price.
+audience:
+  women:
+    fit: careful
+    note: Only for people with the specific diagnosis. Little data in pregnancy.
+  men:
+    fit: careful
+    note: Only for people with the specific diagnosis.
+  kids:
+    fit: careful
+    minAge: 12
+    note: Approved for some rare conditions from age 2 to 4 and up, always under a specialist. Check the
+      exact approval for the diagnosis.
+conditions:
+  pregnancy:
+    fit: avoid
+    reason: Not enough information in pregnancy. Needs a specialist's decision.
+    source: https://www.accessdata.fda.gov/drugsatfda_docs/label/2020/213793s000lbl.pdf
+  type-2-diabetes:
+    fit: careful
+    reason: Not studied as a treatment for common type 2 diabetes. Only for the rare conditions on the
+      label.
+    source: https://www.accessdata.fda.gov/drugsatfda_docs/label/2020/213793s000lbl.pdf
+  high-blood-pressure:
+    fit: careful
+    reason: Can raise blood pressure in some people; monitored under specialist care.
+    source: https://www.accessdata.fda.gov/drugsatfda_docs/label/2020/213793s000lbl.pdf
+reviews:
+  likes:
+  - Families report hunger that finally becomes manageable.
+  - Weight and BMI fall in the right genetic groups.
+  complaints:
+  - Very high cost and insurance battles.
+  - Daily injections, skin darkening and nausea.
+  - Only works for a small, specific group.
+  sentiment: positive
+  sources:
+  - title: Patient reviews of setmelanotide (Drugs.com)
+    url: https://www.drugs.com/comments/setmelanotide/imcivree.html
+cautions:
+- Only for diagnosed rare conditions confirmed by a specialist.
+- Skin and mole checks are needed because of darkening.
+- Not a general weight-loss drug.
+sideEffects:
+  common:
+  - Skin darkening
+  - Injection-site reactions
+  - Nausea
+  - Headache
+  - Vomiting
+  serious:
+  - Depression and suicidal thoughts
+  - Unwanted erections
+  - Allergic reaction
+research:
+- title: Setmelanotide in individuals with severe obesity due to LEPR or POMC deficiency
+  year: 2020
+  finding: A large share of people with these gene changes lost at least 10% of body weight in about a
+    year.
+  url: https://pubmed.ncbi.nlm.nih.gov/33137293/
+- title: Setmelanotide in patients with Bardet-Biedl syndrome
+  year: 2022
+  finding: Weight and BMI fell significantly in people with Bardet-Biedl syndrome.
+  url: https://pubmed.ncbi.nlm.nih.gov/36356613/
+- title: FDA approves setmelanotide for acquired hypothalamic obesity
+  year: 2026
+  finding: Approved in March 2026 for ages 4 and up after BMI fell about 16% versus a rise on placebo
+    at 52 weeks.
+  url: https://www.hcplive.com/view/fda-approves-setmelanotide-imcivree-for-acquired-hypothalmic-obesity
+media:
+  videos: []
+compare:
+- semaglutide
+lastChecked: 2026-11

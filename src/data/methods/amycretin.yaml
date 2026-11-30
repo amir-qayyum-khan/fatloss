@@ -1,0 +1,82 @@
+name: Amycretin
+aka:
+- Amylin and GLP-1 co-agonist
+category: medication
+summary: An experimental drug that acts on amylin and GLP-1 receptors in one molecule, as a shot or a
+  pill. Early trials show large weight loss. Phase 3 has only just started.
+howItWorks:
+- One molecule that copies two fullness hormones, amylin and GLP-1.
+- Being tested as a weekly shot and as a daily pill.
+- Weight tends to come back after stopping in this drug class.
+isNew: true
+status:
+  fda: trials
+  ema: trials
+  checked: 2026-11
+effect:
+  avgLossPct: null
+  range: 'Up to about 24% with the shot in a small early study; up to 14.5% in a type 2 diabetes phase
+    2 trial (pill: up to 10.1%)'
+  timeframe: 36 weeks
+safety:
+  score: 2
+  reason: Only early-stage human data. Stomach side effects are common and long-term safety is unknown.
+  source: https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=916463
+price:
+  minUsd: 0
+  maxUsd: 0
+  unit: month
+  drivers: Not for sale. Market entry is not expected before about 2028.
+audience:
+  women:
+    fit: careful
+    note: Only inside clinical trials for now.
+  men:
+    fit: careful
+    note: Only inside clinical trials for now.
+  kids:
+    fit: avoid
+    note: Not studied in children or teens.
+conditions:
+  type-2-diabetes:
+    fit: careful
+    reason: A phase 2 trial in type 2 diabetes cut weight and blood sugar, but the drug is not approved.
+    source: https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=916463
+  pregnancy:
+    fit: avoid
+    reason: Not tested in pregnancy and not approved.
+    source: https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=916463
+reviews:
+  likes:
+  - Interest in a version that works as a pill.
+  - Weight loss had not leveled off at 36 weeks at higher doses.
+  complaints:
+  - Very early; no real-world users.
+  - Results come from company press releases, not full journal papers yet.
+  sentiment: mixed
+  sources:
+  - title: Amycretin phase 2 results in type 2 diabetes (Novo Nordisk release)
+    url: https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=916463
+cautions:
+- Not approved. Only available inside clinical trials.
+- Data so far come mainly from company announcements.
+sideEffects:
+  common:
+  - Nausea
+  - Vomiting
+  - Diarrhea
+  serious:
+  - Not fully known yet.
+research:
+- title: Amycretin phase 2 trial in type 2 diabetes (company announcement)
+  year: 2025
+  finding: Weekly shot cut weight by up to 14.5% versus 2.6% on placebo; the daily pill cut it by up to
+    10.1% versus 2.5%, over 36 weeks.
+  url: https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=916463
+media:
+  diagram: /diagrams/glp1.svg
+  videos: []
+compare:
+- cagrisema
+- maridebart-cafraglutide
+lastChecked: 2026-11

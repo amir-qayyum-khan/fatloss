@@ -1,0 +1,132 @@
+name: Oral semaglutide (weight-loss pill)
+aka:
+- Wegovy pill
+- Rybelsus (diabetes version)
+- GLP-1 pill
+category: medication
+summary: A daily GLP-1 pill for adults. In a 64-week trial people lost about 14% of their weight, close
+  to the weekly shot.
+howItWorks:
+- Same hormone copy as the weekly shot, packaged so it survives your stomach.
+- Must be taken on an empty stomach with a little water, then you wait before eating or drinking.
+- Weight tends to come back if you stop taking it.
+isNew: true
+status:
+  fda: approved
+  ema: approved
+  checked: 2026-11
+effect:
+  avgLossPct: 13.6
+  range: 13.6% on average (16.6% in people who took it as directed), versus 2.2% on placebo
+  timeframe: 64 weeks
+safety:
+  score: 3
+  reason: 'Same class risks as the shot: very common stomach side effects and rare pancreatitis and gallbladder
+    problems. A doctor must prescribe and follow up.'
+  source: https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/213051s000lbl.pdf
+price:
+  minUsd: 149
+  maxUsd: 300
+  unit: month
+  drivers: US maker self-pay programs start near $149 a month and rise with the dose. Insurance coverage
+    varies. Outside the US the pill is only now launching, so prices differ by country.
+audience:
+  women:
+    fit: best
+    note: Works well for adults with obesity. Not for pregnancy; stop well before trying to conceive.
+  men:
+    fit: best
+    note: Works well for adults with obesity, and the label includes lower heart attack and stroke risk
+      in people with heart disease.
+  kids:
+    fit: avoid
+    note: Approved for adults only. The weekly shot is the option studied in teens.
+conditions:
+  type-2-diabetes:
+    fit: best
+    reason: Lowers blood sugar as well as weight. Guidelines list GLP-1 medicines as an option for type
+      2 diabetes.
+    source: https://www.nice.org.uk/guidance/ng28
+  type-1-diabetes:
+    fit: careful
+    reason: Not approved for type 1 diabetes and little studied there. Used with insulin, it can raise
+      the risk of low blood sugar.
+    source: https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/213051s000lbl.pdf
+  gallstones:
+    fit: careful
+    reason: Gallbladder problems, including gallstones, happened more often on this class of medicine,
+      mostly with fast weight loss.
+    source: https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/213051s000lbl.pdf
+  kidney-stones:
+    fit: careful
+    reason: Vomiting and diarrhea can dry you out, which can strain the kidneys. Drink plenty of fluids.
+    source: https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/213051s000lbl.pdf
+  thyroid:
+    fit: careful
+    reason: Avoid if you or a family member had medullary thyroid cancer or MEN 2. Other thyroid problems
+      need a doctor's review.
+    source: https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/213051s000lbl.pdf
+  heart-disease:
+    fit: careful
+    reason: The label includes heart protection based on trials of the injection. The pill itself has
+      less long-term data.
+    source: https://www.prnewswire.com/news-releases/fda-approves-novo-nordisks-wegovy-pill-the-first-and-only-oral-glp-1-for-weight-loss-in-adults-302648344.html
+  pregnancy:
+    fit: avoid
+    reason: Not for use in pregnancy or when trying to conceive. Ask a doctor how long to stop before
+      pregnancy.
+    source: https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/213051s000lbl.pdf
+  high-blood-pressure:
+    fit: careful
+    reason: Blood pressure often falls as weight drops, so blood pressure medicines may need adjusting.
+      A doctor should watch this.
+    source: https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/213051s000lbl.pdf
+reviews:
+  likes:
+  - No needles, which many people prefer.
+  - Appetite drops, similar to the shot.
+  complaints:
+  - The empty-stomach morning routine is hard to keep.
+  - Nausea and reflux, especially in the first weeks.
+  - Cost and coverage.
+  sentiment: mixed
+  sources:
+  - title: Patient reviews of oral semaglutide (Drugs.com)
+    url: https://www.drugs.com/comments/semaglutide/rybelsus.html
+cautions:
+- Prescription only.
+- Not for anyone with a personal or family history of medullary thyroid cancer or MEN 2.
+- Take it exactly as directed on an empty stomach, or it may not work.
+- Not for use during pregnancy.
+sideEffects:
+  common:
+  - Nausea
+  - Vomiting
+  - Diarrhea
+  - Constipation
+  - Stomach pain
+  serious:
+  - Pancreatitis
+  - Gallbladder disease
+  - Kidney injury from dehydration
+  - Low blood sugar with other diabetes medicines
+  - Serious allergic reaction
+research:
+- title: Oral Semaglutide in Adults with Overweight or Obesity (OASIS 4)
+  year: 2025
+  finding: Adults lost 13.6% of body weight in 64 weeks versus 2.2% on placebo; 16.6% among those who
+    stayed on treatment.
+  url: https://pubmed.ncbi.nlm.nih.gov/40934115/
+- title: FDA approval announcement for the oral weight-loss semaglutide
+  year: 2025
+  finding: FDA approved the pill in December 2025 for weight loss and for lowering risk of major heart
+    events in adults.
+  url: https://www.prnewswire.com/news-releases/fda-approves-novo-nordisks-wegovy-pill-the-first-and-only-oral-glp-1-for-weight-loss-in-adults-302648344.html
+media:
+  diagram: /diagrams/glp1.svg
+  videos: []
+compare:
+- semaglutide
+- orforglipron
+- tirzepatide
+lastChecked: 2026-11
