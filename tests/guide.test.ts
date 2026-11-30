@@ -65,19 +65,30 @@ describe('evaluate', () => {
     const r = evaluate(p({ conditions: ['t2diabetes', 'hernia'] }), m);
     expect(slugs(r.avoid)).toEqual(['crunches']);
   });
-  it('no conditions and no prefs returns walking in best and does not throw', () => {
+  it('no conditions and no prefs returns walking in best and caps medication without BMI', () => {
     const r = evaluate(p(), ms);
-    expect(slugs(r.best)).toContain('walking');
-    expect(slugs(r.best)).toEqual(['walking', 'crunches', 'semaglutide', 'vlcd']);
+    expect(slugs(r.best)).toEqual(['walking', 'crunches', 'vlcd']);
+    expect(slugs(r.careful)).toEqual(['semaglutide']);
+    expect(r.careful[0].reason).toBe('Needs a doctor to check your BMI');
   });
-  it('selected condition without entry moves a best method to other', () => {
+  it('adult with BMI >= 30 gets semaglutide in best', () => {
+    const r = evaluate(p({ heightCm: 170, weightKg: 95 }), ms);
+    expect(slugs(r.best)).toContain('semaglutide');
+  });
+  it('adult with BMI below threshold gets semaglutide in careful', () => {
+    const r = evaluate(p({ heightCm: 170, weightKg: 70 }), ms);
+    expect(slugs(r.careful)).toContain('semaglutide');
+    expect(r.careful.find((x) => x.slug === 'semaglutide')!.reason).toBe('Usually for BMI 30+; ask your doctor');
+  });
+  it('selected condition without entry caps a best method at careful', () => {
     const r = evaluate(p({ conditions: ['t2diabetes'] }), ms);
-    expect(slugs(r.other)).toContain('walking');
-    expect(r.other.find((x) => x.slug === 'walking')!.reason).toBe('No specific evidence for t2diabetes');
+    expect(slugs(r.careful)).toContain('walking');
+    expect(r.careful.find((x) => x.slug === 'walking')!.reason).toBe('No data for t2diabetes, ask your doctor');
     expect(slugs(r.careful)).toContain('vlcd');
+    expect(slugs(r.other)).toEqual([]);
   });
   it('budget $ moves a $$$ best method to other', () => {
-    const r = evaluate(p({ budget: '$' }), ms);
+    const r = evaluate(p({ budget: '$', heightCm: 170, weightKg: 95 }), ms);
     expect(slugs(r.other)).toContain('semaglutide');
     expect(r.other.find((x) => x.slug === 'semaglutide')!.reason).toBe('Over your budget');
     expect(slugs(r.best)).toContain('walking');

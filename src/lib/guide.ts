@@ -59,11 +59,28 @@ export function evaluate(p: Profile, ms: GuideMethod[]) {
       if (RANK[e.fit] >= RANK[fit]) reason = e.reason;
       fit = next;
     }
+    if (missing && fit === 'best') {
+      fit = 'careful';
+      reason = `No data for ${missing}, ask your doctor`;
+    }
+    if (fit === 'best' && (m.category === 'medication' || m.category === 'surgery' || m.category === 'endoscopic-device')) {
+      const userBmi = bmi(p.heightCm, p.weightKg);
+      const threshold = m.category === 'surgery'
+        ? (p.conditions.includes('type-2-diabetes') ? 30 : 35)
+        : (['type-2-diabetes', 'high-blood-pressure', 'heart-disease', 'pcos', 'joint-problems'].some((c) => p.conditions.includes(c)) ? 27 : 30);
+      if (userBmi === null) {
+        fit = 'careful';
+        reason = 'Needs a doctor to check your BMI';
+      } else if (userBmi < threshold) {
+        fit = 'careful';
+        reason = `Usually for BMI ${threshold}+; ask your doctor`;
+      }
+    }
     scores.set(m.slug, m.safety.score);
     let group: keyof typeof out = fit;
-    if (fit === 'best') {
-      if (missing) { group = 'other'; reason = `No specific evidence for ${missing}`; }
-      else if (p.budget && BANDS.indexOf(priceBand(m.price)) > BANDS.indexOf(p.budget)) { group = 'other'; reason = 'Over your budget'; }
+    if (fit === 'best' && p.budget && BANDS.indexOf(priceBand(m.price)) > BANDS.indexOf(p.budget)) {
+      group = 'other';
+      reason = 'Over your budget';
     }
     out[group].push({ slug: m.slug, name: m.name, reason });
   }

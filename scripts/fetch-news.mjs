@@ -1,11 +1,22 @@
 import { readFileSync, writeFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 import { XMLParser } from 'fast-xml-parser';
 
 const parser = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: '@_', processEntities: true });
 const arr = (x) => (x == null ? [] : Array.isArray(x) ? x : [x]);
 const str = (x) => (typeof x === 'object' && x !== null ? (x['#text'] ?? '') : String(x ?? ''));
+const decode = (s) =>
+  s
+    .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
+    .replace(/&#x([0-9a-fA-F]+);/g, (_, h) => String.fromCharCode(parseInt(h, 16)))
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&');
 // shortcut: regex tag strip, fine for feed titles; use a real sanitizer if summaries are ever stored.
-const clean = (s) => str(s).replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+const clean = (s) => decode(str(s).replace(/<[^>]*>/g, '')).replace(/\s+/g, ' ').trim();
 
 export function parseFeed(xml, source) {
   let doc;
@@ -38,9 +49,13 @@ export function filterItems(items, keywords) {
   return items.filter((i) => ks.some((k) => i.title.toLowerCase().includes(k)));
 }
 
-export function mergeNews(existing, fresh, cap = 200) {
-  const seen = new Set(existing.map((i) => i.url));
-  const all = [...existing, ...fresh.filter((i) => !seen.has(i.url) && seen.add(i.url))];
+export function mergeNews(existing, fresh, cap = 200, keywords = null, filteredSources = null) {
+  const cleanedExisting = existing.map((i) => ({ ...i, title: clean(i.title) }));
+  const keptExisting = keywords
+    ? cleanedExisting.filter((i) => (filteredSources && !filteredSources.has(i.source)) || filterItems([i], keywords).length > 0)
+    : cleanedExisting;
+  const seen = new Set(keptExisting.map((i) => i.url));
+  const all = [...keptExisting, ...fresh.filter((i) => !seen.has(i.url) && seen.add(i.url))];
   return all.sort((a, b) => b.date.localeCompare(a.date)).slice(0, cap);
 }
 
@@ -48,6 +63,7 @@ export async function main() {
   const cfgUrl = new URL('./feeds.json', import.meta.url);
   const outUrl = new URL('../src/data/news.json', import.meta.url);
   const { keywords, feeds } = JSON.parse(readFileSync(cfgUrl, 'utf8'));
+  const filteredSources = new Set(feeds.filter((f) => f.filter).map((f) => f.source));
   let existing = [];
   try { existing = JSON.parse(readFileSync(outUrl, 'utf8')); } catch {}
   let fresh = [];
@@ -63,11 +79,11 @@ export async function main() {
       console.error(`${f.source} (${f.url}) failed: ${e.message}`);
     }
   }
-  const merged = mergeNews(existing, fresh);
+  const merged = mergeNews(existing, fresh, 200, keywords, filteredSources);
   if (JSON.stringify(merged) !== JSON.stringify(existing)) {
     writeFileSync(outUrl, JSON.stringify(merged, null, 2) + '\n');
     console.log(`wrote ${merged.length} items`);
   } else console.log('no change');
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) await main();
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main();

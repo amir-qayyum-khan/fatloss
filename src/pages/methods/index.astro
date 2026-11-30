@@ -123,6 +123,9 @@ const groups: { name: string; legend: string; hint?: string; type?: 'radio'; opt
     --pagefind-ui-border-radius: var(--radius);
     --pagefind-ui-font: var(--font);
   }
+  .search :global(.pagefind-ui__search-input) { color: var(--text); background: var(--surface); }
+  .search :global(.pagefind-ui__search-input::placeholder) { color: var(--text-muted); opacity: 1; }
+  .search :global(.pagefind-ui__search-clear) { color: var(--text-muted); background: var(--surface); }
   .filters { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.75rem 1rem; margin-bottom: 1.25rem; }
   summary { cursor: pointer; font-weight: 600; padding: 0.25rem 0; min-height: 2.25rem; display: flex; align-items: center; }
   details[open] summary { margin-bottom: 0.6rem; }

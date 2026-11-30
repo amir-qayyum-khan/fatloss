@@ -32,6 +32,10 @@ describe('news', () => {
     expect(merged.map((i: any) => i.date)).toEqual([...merged.map((i: any) => i.date)].sort().reverse());
     expect(mergeNews([], Array.from({ length: 250 }, (_, n) => mk(n))).length).toBe(200);
   });
+  it('parseFeed decodes HTML entities in titles', () => {
+    const ent = `<rss version="2.0"><channel><item><title>Why don&#039;t GLP-1s &amp; diets work?</title><link>https://a.test/3</link><pubDate>Mon, 02 Mar 2026 10:00:00 GMT</pubDate></item></channel></rss>`;
+    expect(parseFeed(ent, 'A')[0].title).toBe("Why don't GLP-1s & diets work?");
+  });
   it('filterItems keeps "New GLP-1 trial" and drops "Hospital parking update"', () => {
     const items = [{ title: 'New GLP-1 trial' }, { title: 'Hospital parking update' }];
     expect(filterItems(items, ['glp-1', 'obes'])).toEqual([items[0]]);
