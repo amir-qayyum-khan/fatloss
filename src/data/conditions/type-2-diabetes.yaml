@@ -1,0 +1,19 @@
+name: Type 2 diabetes
+summary: Your body does not use insulin well, so blood sugar runs high. Losing even 5–7% of your weight can improve blood sugar.
+whatHelps:
+  - A healthy eating plan and regular physical activity, planned with your care team.
+  - Aiming for a 5–7% weight loss as a first goal.
+  - Some diabetes medicines, such as GLP-1 medicines, which lower blood sugar and weight.
+  - Weight-loss surgery, which may be an option if your BMI is 30 or more and diabetes is hard to control.
+watchOut:
+  - Some diabetes medicines can cause low blood sugar when you eat less or move more. Ask how to adjust them.
+  - Check with your care team before starting a very low-calorie diet.
+sources:
+  - title: Diabetes diet, eating and physical activity (NIDDK)
+    url: https://www.niddk.nih.gov/health-information/diabetes/overview/diet-eating-physical-activity
+  - title: Weight management and diabetes (American Diabetes Association)
+    url: https://diabetes.org/health-wellness/weight-management
+  - title: Type 2 diabetes in adults, NG28 (NICE)
+    url: https://www.nice.org.uk/guidance/ng28
+  - title: Potential candidates for weight-loss surgery (NIDDK)
+    url: https://www.niddk.nih.gov/health-information/weight-management/bariatric-surgery/potential-candidates

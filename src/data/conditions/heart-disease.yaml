@@ -1,0 +1,16 @@
+name: Heart disease
+summary: Heart disease is a leading cause of death for both men and women. A healthy weight, regular activity and heart-healthy food all lower your risk.
+whatHelps:
+  - Heart-healthy eating, regular physical activity and aiming for a healthy weight.
+  - Quitting smoking, managing stress and getting enough sleep.
+  - For people with heart disease and overweight, semaglutide cut heart attacks and strokes in a large trial.
+watchOut:
+  - Ask your doctor before starting hard exercise if you have heart disease.
+  - Stop and get help if you get chest pain, dizziness or bad shortness of breath while active.
+sources:
+  - title: Heart-healthy living (NHLBI)
+    url: https://www.nhlbi.nih.gov/health/heart-healthy-living
+  - title: Physical Activity Guidelines for Americans (ODPHP)
+    url: https://odphp.health.gov/our-work/nutrition-physical-activity/physical-activity-guidelines/current-guidelines
+  - title: Semaglutide and cardiovascular outcomes in obesity without diabetes (SELECT)
+    url: https://pubmed.ncbi.nlm.nih.gov/37952131/

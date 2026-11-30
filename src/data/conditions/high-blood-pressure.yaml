@@ -1,0 +1,15 @@
+name: High blood pressure
+summary: Blood pushes too hard against your artery walls. Losing weight, if you have overweight, is one of the lifestyle changes that lowers blood pressure.
+whatHelps:
+  - Losing weight if you have overweight or obesity.
+  - Eating plans such as DASH or Mediterranean.
+  - Being active and sitting less.
+  - Quitting smoking, managing stress and sleeping well.
+watchOut:
+  - Keep taking blood pressure medicine unless your doctor changes it.
+  - Many packaged and fast foods are high in salt, which raises blood pressure.
+sources:
+  - title: High blood pressure (NHLBI)
+    url: https://www.nhlbi.nih.gov/health/high-blood-pressure
+  - title: DASH eating plan (NHLBI)
+    url: https://www.nhlbi.nih.gov/education/dash-eating-plan

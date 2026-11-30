@@ -1,0 +1,15 @@
+name: Thyroid problems
+summary: An underactive thyroid can cause weight gain and tiredness. An overactive thyroid can cause weight loss. Getting the thyroid treated comes first.
+whatHelps:
+  - Getting tested and treated by your doctor before starting a weight-loss plan.
+  - Healthy eating and regular activity once your thyroid levels are under control.
+watchOut:
+  - Weight gain and tiredness are common and do not always mean a thyroid problem. Get a blood test rather than guessing.
+  - GLP-1 medicines such as semaglutide are not for people with a personal or family history of medullary thyroid cancer or MEN 2.
+sources:
+  - title: Hypothyroidism (NIDDK)
+    url: https://www.niddk.nih.gov/health-information/endocrine-diseases/hypothyroidism
+  - title: Hyperthyroidism (NIDDK)
+    url: https://www.niddk.nih.gov/health-information/endocrine-diseases/hyperthyroidism
+  - title: Wegovy prescribing information (FDA)
+    url: https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/215256s000lbl.pdf

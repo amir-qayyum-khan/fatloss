@@ -1,0 +1,16 @@
+name: Type 1 diabetes
+summary: Your body makes little or no insulin, so you need insulin every day. Weight loss is possible, but changes to food and activity affect blood sugar and insulin needs.
+whatHelps:
+  - Healthy eating and regular physical activity, planned with your diabetes team.
+  - Checking blood sugar more often when you change how you eat or move.
+watchOut:
+  - More activity than usual can lower blood sugar for up to 24 hours afterwards.
+  - Fasting or skipping meals while taking insulin raises the risk of low blood sugar.
+  - Ask your team before trying a weight-loss medicine. Some raise the risk of low blood sugar when taken with insulin.
+sources:
+  - title: Type 1 diabetes (NIDDK)
+    url: https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes/type-1-diabetes
+  - title: Low blood glucose (hypoglycemia) (NIDDK)
+    url: https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/low-blood-glucose-hypoglycemia
+  - title: Type 1 diabetes in adults, NG17 (NICE)
+    url: https://www.nice.org.uk/guidance/ng17
