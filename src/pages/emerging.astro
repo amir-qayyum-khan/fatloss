@@ -5,21 +5,31 @@ import MethodCard from '../components/MethodCard.astro';
 
 const items = (await getCollection('methods')).filter((m) => m.data.isNew)
   .sort((a, b) => a.data.name.localeCompare(b.data.name));
-const label = (c: string) => ({ medication: 'Drugs', surgery: 'Surgery', 'endoscopic-device': 'Endoscopic/devices' })[c] ?? 'Other';
-const groups = ['Drugs', 'Surgery', 'Endoscopic/devices', 'Other'].map((g) => [g, items.filter((m) => label(m.data.category) === g)] as const);
+const label = (c: string) => ({ medication: 'Drugs', surgery: 'Surgery', 'endoscopic-device': 'Endoscopic & devices' })[c] ?? 'Other';
+const groups = ['Drugs', 'Surgery', 'Endoscopic & devices', 'Other']
+  .map((g) => [g, items.filter((m) => label(m.data.category) === g)] as const)
+  .filter(([, ms]) => ms.length > 0);
 ---
 <Base title="New and emerging weight-loss methods" description="Recently approved and still-experimental weight-loss drugs, surgeries and devices, with their approval status.">
-  <h1>New &amp; Emerging</h1>
-  <p>Recent and upcoming methods, with their approval status in the US (FDA) and Europe (EMA).</p>
+  <div class="page-head">
+    <h1>New &amp; Emerging</h1>
+    <p class="intro">Recent and upcoming weight-loss drugs, surgical updates, and endoscopic devices, with current US (FDA) and European (EMA) approval status.</p>
+  </div>
   {groups.map(([g, ms]) => (
-    <section>
-      <h2>{g}</h2>
-      {ms.length ? (
-        <div class="grid">{ms.map((m) => <MethodCard method={m.data} slug={m.id} />)}</div>
-      ) : <p>Nothing new here yet.</p>}
+    <section class="group">
+      <h2>{g} <span class="count">{ms.length}</span></h2>
+      <div class="grid">{ms.map((m) => <MethodCard method={m.data} slug={m.id} />)}</div>
     </section>
   ))}
 </Base>
 <style>
-  .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+  .page-head { max-width: 56ch; }
+  .intro { font-size: 1.08rem; color: var(--text-muted); margin: 0; }
+  .group { margin-top: 2.25rem; }
+  .group h2 { display: inline-flex; align-items: center; gap: 0.5rem; margin: 0 0 1rem; }
+  .count {
+    font-size: 0.85rem; font-weight: 700; color: var(--text-muted);
+    background: var(--surface-2); padding: 0.1rem 0.55rem; border-radius: 999px;
+  }
+  .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); }
 </style>

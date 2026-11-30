@@ -7,20 +7,40 @@ import { audienceGroups } from '../lib/audience';
 const groups = audienceGroups(await getCollection('methods'), 'kids');
 ---
 <Base title="Weight and health for children and teens" description="Family-based, doctor-led guidance on children's weight, with the AAP 2023 guideline explained simply.">
-  <h1>For kids</h1>
-  <p>Children are still growing. Weight is a family matter and a doctor-led one. This page gives no diet or drug advice for children.</p>
-  <h2>What the AAP 2023 guideline says</h2>
-  <ul>
-    <li>First choice: family-based lifestyle treatment. That means 26 or more hours of contact with a care team, over 3-12 months (<a href="https://doi.org/10.1542/peds.2022-060640" rel="noopener">AAP guideline</a>).</li>
-    <li>Treatment should be family-centered and free of blame (<a href="https://www.healthychildren.org/English/news/Pages/evaluating-and-treating-obesity-in-children-and-adolescents.aspx" rel="noopener">AAP HealthyChildren.org</a>).</li>
-    <li>Medicine may be offered from age 12 for obesity, alongside lifestyle treatment. Surgery referral may be offered from age 13 for severe obesity, to a specialist team. Both are specialist decisions (<a href="https://doi.org/10.1542/peds.2022-060640" rel="noopener">AAP guideline</a>).</li>
-  </ul>
-  <h2>What families can do</h2>
-  <ul>
-    <li>Eat healthy as a family, and swap sugary drinks for water or plain milk (<a href="https://www.cdc.gov/obesity/family-action/index.html" rel="noopener">CDC</a>).</li>
-    <li>Move together. Children aged 6-17 need at least 60 minutes of activity a day (<a href="https://www.cdc.gov/physical-activity-basics/guidelines/children.html" rel="noopener">CDC</a>).</li>
-    <li>Keep sleep routines and cut screen time.</li>
-    <li>Find a family healthy weight program (<a href="https://www.cdc.gov/obesity/family-action/index.html" rel="noopener">CDC</a>).</li>
-  </ul>
+  <div class="page-head">
+    <h1>For kids &amp; teens</h1>
+    <p class="intro">Children are still growing. Weight is a family matter and a doctor-led one. This page gives no diet or drug promotion for children.</p>
+  </div>
+  <div class="topic-grid">
+    <section class="topic-card">
+      <h2>What the AAP 2023 guideline says</h2>
+      <ul>
+        <li>First choice: family-based lifestyle treatment. That means 26 or more hours of contact with a care team, over 3–12 months (<a href="https://doi.org/10.1542/peds.2022-060640" rel="noopener">AAP guideline</a>).</li>
+        <li>Treatment should be family-centered and free of blame (<a href="https://www.healthychildren.org/English/news/Pages/evaluating-and-treating-obesity-in-children-and-adolescents.aspx" rel="noopener">AAP HealthyChildren.org</a>).</li>
+        <li>Medicine may be offered from age 12 for obesity, alongside lifestyle treatment. Surgery referral may be offered from age 13 for severe obesity, to a specialist team. Both are specialist decisions (<a href="https://doi.org/10.1542/peds.2022-060640" rel="noopener">AAP guideline</a>).</li>
+      </ul>
+    </section>
+    <section class="topic-card">
+      <h2>What families can do</h2>
+      <ul>
+        <li>Eat healthy as a family, and swap sugary drinks for water or plain milk (<a href="https://www.cdc.gov/obesity/family-action/index.html" rel="noopener">CDC</a>).</li>
+        <li>Move together. Children aged 6–17 need at least 60 minutes of activity a day (<a href="https://www.cdc.gov/physical-activity-basics/guidelines/children.html" rel="noopener">CDC</a>).</li>
+        <li>Keep sleep routines and cut screen time.</li>
+        <li>Find a family healthy weight program (<a href="https://www.cdc.gov/obesity/family-action/index.html" rel="noopener">CDC</a>).</li>
+      </ul>
+    </section>
+  </div>
   <FitGroups groups={groups} />
 </Base>
+<style>
+  .page-head { max-width: 58ch; }
+  .intro { font-size: 1.08rem; color: var(--text-muted); margin: 0; }
+  .topic-grid { display: grid; gap: 1rem; margin: 1.5rem 0 2rem; }
+  @media (min-width: 48rem) { .topic-grid { grid-template-columns: 1fr 1fr; } }
+  .topic-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.15rem 1.3rem; box-shadow: var(--shadow-sm);
+  }
+  .topic-card h2 { margin: 0 0 0.6rem; font-size: 1.2rem; }
+  .topic-card ul { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.45rem; }
+</style>

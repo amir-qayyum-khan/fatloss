@@ -7,28 +7,54 @@ import { audienceGroups } from '../lib/audience';
 const groups = audienceGroups(await getCollection('methods'), 'women');
 ---
 <Base title="Weight loss for women" description="Weight-loss methods for women, including PCOS, pregnancy, menopause and GLP-1 drugs with fertility.">
-  <h1>For women</h1>
-  <p>Weight loss looks different at different stages of life. Talk to your doctor before you start anything new, especially if you could become pregnant.</p>
-  <h2>PCOS</h2>
-  <ul>
-    <li>Losing 5–10% of body weight can ease PCOS symptoms, according to the 2023 international PCOS guideline (<a href="https://doi.org/10.1210/clinem/dgad463" rel="noopener">Teede et al., 2023</a>). ACOG says weight loss can improve cholesterol and insulin levels and help with excess hair growth and acne (<a href="https://www.acog.org/womens-health/faqs/polycystic-ovary-syndrome-pcos" rel="noopener">ACOG</a>).</li>
-    <li>The 2023 international PCOS guideline recommends healthy eating and regular activity for everyone with PCOS (<a href="https://academic.oup.com/jcem/article/108/10/2447/7242360" rel="noopener">Teede et al., 2023</a>).</li>
-    <li>The same guideline says doctors may consider metformin for adults with PCOS and a BMI of 25 or more. Whether to use a medicine is a decision for you and your doctor (<a href="https://academic.oup.com/jcem/article/108/10/2447/7242360" rel="noopener">Teede et al., 2023</a>).</li>
-  </ul>
-  <h2>Pregnancy</h2>
-  <ul>
-    <li>Pregnancy is not the time to lose weight. ACOG gives a target for how much to gain, based on your starting weight (<a href="https://acog.org/clinical/clinical-guidance/committee-opinion/articles/2013/01/weight-gain-during-pregnancy" rel="noopener">ACOG</a>).</li>
-  </ul>
-  <h2>Menopause</h2>
-  <ul>
-    <li>Menopause is linked to more body fat, especially around the belly. Estrogen therapy may partly prevent this (<a href="https://pubmed.ncbi.nlm.nih.gov/22978257/" rel="noopener">PubMed review</a>).</li>
-    <li>NICE advises keeping muscle mass and strength through physical activity (<a href="https://www.nice.org.uk/guidance/ng23/chapter/recommendations" rel="noopener">NICE menopause guideline</a>).</li>
-  </ul>
-  <h2>GLP-1 drugs and fertility</h2>
-  <ul>
-    <li>The semaglutide prescribing label says to stop semaglutide at least 2 months before a planned pregnancy, because the medicine stays in the body for a long time (<a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/215256s033lbl.pdf" rel="noopener">FDA label</a>).</li>
-    <li>The tirzepatide prescribing label says tirzepatide may make oral birth control less effective. Switch to a non-oral method, or add a barrier method for 4 weeks after starting and after each dose increase (<a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/217806s042lbl.pdf" rel="noopener">FDA label</a>).</li>
-    <li>The tirzepatide label also says to stop the medicine once pregnancy is recognized (<a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/217806s042lbl.pdf" rel="noopener">FDA label</a>).</li>
-  </ul>
+  <div class="page-head">
+    <h1>For women</h1>
+    <p class="intro">Weight loss looks different at different stages of life. Talk to your doctor before starting anything new, especially if you could become pregnant.</p>
+  </div>
+  <div class="topic-grid">
+    <section class="topic-card">
+      <h2>PCOS</h2>
+      <ul>
+        <li>Losing 5–10% of body weight can ease PCOS symptoms, according to the 2023 international PCOS guideline (<a href="https://doi.org/10.1210/clinem/dgad463" rel="noopener">Teede et al., 2023</a>). ACOG says weight loss can improve cholesterol and insulin levels and help with excess hair growth and acne (<a href="https://www.acog.org/womens-health/faqs/polycystic-ovary-syndrome-pcos" rel="noopener">ACOG</a>).</li>
+        <li>The 2023 international PCOS guideline recommends healthy eating and regular activity for everyone with PCOS (<a href="https://academic.oup.com/jcem/article/108/10/2447/7242360" rel="noopener">Teede et al., 2023</a>).</li>
+        <li>The same guideline says doctors may consider metformin for adults with PCOS and a BMI of 25 or more. Whether to use a medicine is a decision for you and your doctor (<a href="https://academic.oup.com/jcem/article/108/10/2447/7242360" rel="noopener">Teede et al., 2023</a>).</li>
+      </ul>
+    </section>
+    <section class="topic-card">
+      <h2>Pregnancy</h2>
+      <ul>
+        <li>Pregnancy is not the time to lose weight. ACOG gives a target for how much to gain, based on your starting weight (<a href="https://acog.org/clinical/clinical-guidance/committee-opinion/articles/2013/01/weight-gain-during-pregnancy" rel="noopener">ACOG</a>).</li>
+      </ul>
+      <h2 class="sub-h">Menopause</h2>
+      <ul>
+        <li>Menopause is linked to more body fat, especially around the belly. Estrogen therapy may partly prevent this (<a href="https://pubmed.ncbi.nlm.nih.gov/22978257/" rel="noopener">PubMed review</a>).</li>
+        <li>NICE advises keeping muscle mass and strength through physical activity (<a href="https://www.nice.org.uk/guidance/ng23/chapter/recommendations" rel="noopener">NICE menopause guideline</a>).</li>
+      </ul>
+    </section>
+    <section class="topic-card wide">
+      <h2>GLP-1 drugs and fertility</h2>
+      <ul>
+        <li>The semaglutide prescribing label says to stop semaglutide at least 2 months before a planned pregnancy, because the medicine stays in the body for a long time (<a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/215256s033lbl.pdf" rel="noopener">FDA label</a>).</li>
+        <li>The tirzepatide prescribing label says tirzepatide may make oral birth control less effective. Switch to a non-oral method, or add a barrier method for 4 weeks after starting and after each dose increase (<a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/217806s042lbl.pdf" rel="noopener">FDA label</a>).</li>
+        <li>The tirzepatide label also says to stop the medicine once pregnancy is recognized (<a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/217806s042lbl.pdf" rel="noopener">FDA label</a>).</li>
+      </ul>
+    </section>
+  </div>
   <FitGroups groups={groups} />
 </Base>
+<style>
+  .page-head { max-width: 58ch; }
+  .intro { font-size: 1.08rem; color: var(--text-muted); margin: 0; }
+  .topic-grid { display: grid; gap: 1rem; margin: 1.5rem 0 2rem; }
+  @media (min-width: 48rem) {
+    .topic-grid { grid-template-columns: 1fr 1fr; }
+    .topic-card.wide { grid-column: 1 / -1; }
+  }
+  .topic-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.15rem 1.3rem; box-shadow: var(--shadow-sm);
+  }
+  .topic-card h2 { margin: 0 0 0.6rem; font-size: 1.2rem; }
+  .topic-card .sub-h { margin-top: 1.25rem; }
+  .topic-card ul { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.45rem; }
+</style>

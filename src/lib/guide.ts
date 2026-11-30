@@ -51,9 +51,11 @@ export function evaluate(p: Profile, ms: GuideMethod[]) {
       }
     }
     let missing: string | undefined;
+    let matchedCondition = false;
     for (const c of p.conditions) {
       const e = m.conditions[c];
       if (!e) { missing ??= c; continue; }
+      matchedCondition = true;
       const next = worst(fit, e.fit);
       // Only a condition that changes (or ties) the verdict supplies the reason; a milder one must not mask a worse one.
       if (RANK[e.fit] >= RANK[fit]) reason = e.reason;
@@ -61,7 +63,9 @@ export function evaluate(p: Profile, ms: GuideMethod[]) {
     }
     if (missing && fit === 'best') {
       fit = 'careful';
-      reason = `No data for ${missing}, ask your doctor`;
+      reason = matchedCondition
+        ? `${reason} (No data for ${missing} — ask your doctor)`
+        : `No data for ${missing}, ask your doctor`;
     }
     if (fit === 'best' && (m.category === 'medication' || m.category === 'surgery' || m.category === 'endoscopic-device')) {
       const userBmi = bmi(p.heightCm, p.weightKg);

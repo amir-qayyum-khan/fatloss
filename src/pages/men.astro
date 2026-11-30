@@ -7,12 +7,28 @@ import { audienceGroups } from '../lib/audience';
 const groups = audienceGroups(await getCollection('methods'), 'men');
 ---
 <Base title="Weight loss for men" description="Weight-loss methods for men, with waist size and health risks explained plainly.">
-  <h1>For men</h1>
-  <p>Belly fat matters most for health. Talk to your doctor before you start anything new.</p>
-  <ul>
-    <li>Extra fat around the belly raises the chance of weight-related health problems. For men, a waist of 40 inches or more adds risk (<a href="https://www.niddk.nih.gov/health-information/weight-management/adult-overweight-obesity/am-i-healthy-weight" rel="noopener">NIDDK</a>).</li>
-    <li>Waist size predicts low testosterone better than BMI does, and low testosterone and obesity affect each other (<a href="https://www.health.harvard.edu/mens-health/obesity-unhealthy-and-unmanly" rel="noopener">Harvard Health</a>).</li>
-    <li>Testosterone therapy has been linked to weight loss only in men with clinically low testosterone, in observational studies. It is not a weight-loss method for other men (<a href="https://pubmed.ncbi.nlm.nih.gov/25105998/" rel="noopener">PubMed</a>).</li>
-  </ul>
+  <div class="page-head">
+    <h1>For men</h1>
+    <p class="intro">Belly fat matters most for health. Talk to your doctor before you start anything new.</p>
+  </div>
+  <section class="info-card">
+    <h2>Key facts for men</h2>
+    <ul>
+      <li>Extra fat around the belly raises the chance of weight-related health problems. For men, a waist of 40 inches or more adds risk (<a href="https://www.niddk.nih.gov/health-information/weight-management/adult-overweight-obesity/am-i-healthy-weight" rel="noopener">NIDDK</a>).</li>
+      <li>Waist size predicts low testosterone better than BMI does, and low testosterone and obesity affect each other (<a href="https://www.health.harvard.edu/mens-health/obesity-unhealthy-and-unmanly" rel="noopener">Harvard Health</a>).</li>
+      <li>Testosterone therapy has been linked to weight loss only in men with clinically low testosterone, in observational studies. It is not a weight-loss method for other men (<a href="https://pubmed.ncbi.nlm.nih.gov/25105998/" rel="noopener">PubMed</a>).</li>
+    </ul>
+  </section>
   <FitGroups groups={groups} />
 </Base>
+<style>
+  .page-head { max-width: 58ch; }
+  .intro { font-size: 1.08rem; color: var(--text-muted); margin: 0; }
+  .info-card {
+    margin: 1.5rem 0 2rem; max-width: var(--maxw-prose);
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.15rem 1.3rem; box-shadow: var(--shadow-sm);
+  }
+  .info-card h2 { margin: 0 0 0.6rem; font-size: 1.2rem; }
+  .info-card ul { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.45rem; }
+</style>

@@ -1,8 +1,26 @@
 <footer>
-  <p>For education only. Check with your doctor before starting any method.</p>
-  <p><a href="/terms/">Terms of Service</a> · <a href="/privacy/">Privacy Policy</a></p>
+  <div class="footer-inner">
+    <p class="disclaimer">For education only. Check with your doctor before starting any method.</p>
+    <p class="links"><a href="/terms/">Terms of Service</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/methods/">All methods</a></p>
+  </div>
 </footer>
 <style>
-  footer { border-top: 1px solid var(--border); padding: 1.5rem 1rem; text-align: center; color: var(--text-muted); font-size: 0.95rem; }
-  footer p { margin: 0.25rem 0; }
+  footer {
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+    padding: 1.75rem 1.25rem;
+    color: var(--text-muted);
+    font-size: 0.94rem;
+  }
+  .footer-inner {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem 1.5rem;
+  }
+  footer p { margin: 0; }
+  .disclaimer { font-weight: 500; color: var(--text); }
 </style>

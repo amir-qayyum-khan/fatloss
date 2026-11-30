@@ -8,13 +8,13 @@ const { label, detail } = statusLabel(status);
 const tone = { Approved: 'best', 'In trials': 'careful', Experimental: 'careful', 'Not approved': 'avoid', 'N/A': 'none' }[label];
 ---
 <span class="status">
-  <span class={`badge ${tone}`} title={showDetail ? undefined : detail}>{label === 'N/A' ? 'No approval needed' : label}</span>
+  <span class={`badge ${tone}`} title={showDetail ? undefined : detail}>{label === 'N/A' ? 'No approval needed' : label}</span>{' '}
   {showDetail && <span class="detail">{detail}</span>}
 </span>
 <style>
-  .status { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.6rem; }
+  .status { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.6rem; }
   .badge {
-    display: inline-block; padding: 0.1rem 0.6rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600;
+    display: inline-block; padding: 0.12rem 0.62rem; border-radius: 999px; font-size: 0.82rem; font-weight: 650;
     color: var(--c); background: color-mix(in srgb, var(--c) 12%, transparent);
     border: 1px solid color-mix(in srgb, var(--c) 35%, transparent);
   }
@@ -22,5 +22,5 @@ const tone = { Approved: 'best', 'In trials': 'careful', Experimental: 'careful'
   .careful { --c: var(--fit-careful); }
   .avoid { --c: var(--fit-avoid); }
   .none { --c: var(--text-muted); }
-  .detail { font-size: 0.85rem; color: var(--text-muted); }
+  .detail { font-size: 0.88rem; color: var(--text-muted); }
 </style>

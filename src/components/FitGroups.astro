@@ -6,28 +6,61 @@ export interface FitItem { method: Method; slug: string; text?: string; source?:
 export interface FitGroup { title: string; fit: 'best' | 'careful' | 'avoid' | 'other'; items: FitItem[] }
 interface Props { groups: FitGroup[] }
 const { groups } = Astro.props;
+const icons = { best: '✓', careful: '⚠', avoid: '✕', other: '•' };
 ---
 {groups.map((g) => (
-  <section class={g.fit}>
-    <h2>{g.title}</h2>
+  <section class={`group ${g.fit}`}>
+    <div class="group-head">
+      <h2>
+        <span class="badge-icon" aria-hidden="true">{icons[g.fit]}</span>
+        <span>{g.title}</span>
+        <span class="count">{g.items.length}</span>
+      </h2>
+    </div>
     {g.items.length ? (
       <div class="grid">
         {g.items.map((i) => (
-          <div>
+          <div class="cell">
             <MethodCard method={i.method} slug={i.slug} />
-            {i.text && <p class="why">{i.text}{i.source && <> <a href={i.source} rel="noopener">Source</a></>}</p>}
+            {i.text && (
+              <p class="why">
+                {i.text}{' '}
+                {i.source && <a href={i.source} rel="noopener">Source ↗</a>}
+              </p>
+            )}
           </div>
         ))}
       </div>
-    ) : <p>No methods in this group.</p>}
+    ) : <p class="empty-msg">No methods in this group.</p>}
   </section>
 ))}
 <style>
-  section { margin-top: 2rem; }
-  h2 { border-left: 4px solid var(--c, var(--border)); padding-left: 0.6rem; }
-  .best { --c: var(--fit-best); } .careful { --c: var(--fit-careful); } .avoid { --c: var(--fit-avoid); }
-  .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
-  .why { margin: 0.4rem 0 0; font-size: 0.95rem; }
-  /* card fills its cell (height:100%); here a note sits under it, so let the card size to content */
-  .grid > div > :global(.card) { height: auto; }
+  .group { margin-top: 2.5rem; }
+  .group-head { margin-bottom: 1rem; }
+  h2 {
+    margin: 0; display: inline-flex; align-items: center; gap: 0.55rem;
+    font-size: 1.35rem;
+  }
+  .badge-icon {
+    display: inline-grid; place-items: center; width: 1.7rem; height: 1.7rem;
+    border-radius: 999px; font-size: 0.9rem; font-weight: 800;
+    color: var(--c, var(--text));
+    background: color-mix(in srgb, var(--c, var(--border)) 14%, transparent);
+  }
+  .count {
+    font-size: 0.85rem; font-weight: 700; color: var(--text-muted);
+    background: var(--surface-2); padding: 0.1rem 0.55rem; border-radius: 999px;
+  }
+  .best { --c: var(--fit-best); }
+  .careful { --c: var(--fit-careful); }
+  .avoid { --c: var(--fit-avoid); }
+  .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); }
+  .cell { display: flex; flex-direction: column; }
+  .grid > .cell > :global(.card) { flex: 1; }
+  .why {
+    margin: 0.45rem 0 0; padding: 0.65rem 0.85rem; font-size: 0.92rem; line-height: 1.5;
+    background: var(--surface-2); border-left: 3px solid var(--c, var(--border));
+    border-radius: var(--radius-sm); color: var(--text-muted);
+  }
+  .empty-msg { color: var(--text-muted); margin: 0.25rem 0 0; }
 </style>

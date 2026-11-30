@@ -5,6 +5,10 @@ const usd = (n: number) => n.toLocaleString('en-US');
 export function formatPrice(price: Method['price']): string {
   const { minUsd, maxUsd, unit } = price;
   if (unit === 'free') return 'Free';
+  if (minUsd === 0 && maxUsd === 0) return 'Not priced yet';
+  if (minUsd === 0) {
+    return unit === 'one-time' ? `Up to $${usd(maxUsd)} one-time` : `Up to $${usd(maxUsd)} / ${unit}`;
+  }
   const range = minUsd === maxUsd ? `$${usd(minUsd)}` : `$${usd(minUsd)}–${usd(maxUsd)}`;
   return unit === 'one-time' ? `${range} one-time` : `${range} / ${unit}`;
 }

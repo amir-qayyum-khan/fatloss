@@ -5,7 +5,8 @@ import GuideForm from '../components/GuideForm.astro';
 import NewsList from '../components/NewsList.astro';
 import MethodCard from '../components/MethodCard.astro';
 
-const emerging = (await getCollection('methods'))
+const allMethods = await getCollection('methods');
+const emerging = allMethods
   .filter((m) => m.data.isNew)
   .sort((a, b) => b.data.status.checked.localeCompare(a.data.status.checked))
   .slice(0, 6);
@@ -13,38 +14,122 @@ const news = (await getCollection('news'))
   .map((n) => n.data)
   .sort((a, b) => b.date.localeCompare(a.date))
   .slice(0, 5);
+const situations = [
+  ['Women', '/women/', 'PCOS, pregnancy, menopause, and GLP-1 fertility notes.'],
+  ['Men', '/men/', 'Belly fat, heart risk, and hormone guidance explained plainly.'],
+  ['Kids & teens', '/kids/', 'Family-led, doctor-guided options following AAP 2023.'],
+  ['Health conditions', '/conditions/', 'Filter 11 common conditions from diabetes to hernia.'],
+] as const;
 ---
 <Base title="Fat Loss Guide" description="A plain-language guide to weight-loss methods. Answer four quick questions to see what fits you.">
-  <h1>Find weight-loss methods that fit you</h1>
-  <p>Answer four quick questions. Your answers stay in your browser and are never sent anywhere.</p>
-  <GuideForm />
-  <p><a href="/methods/">Browse all methods</a> · <a href="/methods/#search">Search</a></p>
+  <section class="hero">
+    <p class="eyebrow">Evidence-based · Private · {allMethods.length} methods</p>
+    <h1>Find weight-loss methods that fit you</h1>
+    <p class="subtitle">
+      Compare diets, exercise, GLP-1 medicines, surgeries, and fads in plain language. Your guide answers stay on your device and are never sent anywhere.
+    </p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="#guide">Start personal guide</a>
+      <a class="btn-ghost" href="/methods/">Browse all {allMethods.length} methods</a>
+      <a class="btn-ghost" href="/methods/#search">Search</a>
+    </div>
+  </section>
 
-  <section>
-    <h2>New &amp; Emerging</h2>
-    <p class="strip-note">What's new this month: daily oral GLP-1 pills (like orforglipron and oral semaglutide), next-generation multi-hormone shots (CagriSema, retatrutide), and non-surgical endoscopic procedures (ESG).</p>
+  <section id="guide" class="block">
+    <div class="section-head">
+      <h2>Personal shortlist</h2>
+      <p class="section-sub">Answer four quick questions to sort every method into Best fit, Careful, and Avoid.</p>
+    </div>
+    <GuideForm />
+  </section>
+
+  <section class="block">
+    <div class="section-head row">
+      <div>
+        <h2>New &amp; Emerging</h2>
+        <p class="strip-note">
+          <strong>What's new this month:</strong> daily oral GLP-1 pills (like orforglipron and oral semaglutide), next-generation multi-hormone shots (CagriSema, retatrutide), and non-surgical endoscopic procedures (ESG).
+        </p>
+      </div>
+      <a class="more-link" href="/emerging/">See all new &amp; emerging →</a>
+    </div>
     {emerging.length ? (
       <div class="grid">{emerging.map((m) => <MethodCard method={m.data} slug={m.id} />)}</div>
     ) : <p>Nothing new right now.</p>}
-    <p><a href="/emerging/">See all new and emerging methods →</a></p>
   </section>
 
-  <section>
-    <h2>Latest news</h2>
+  <section class="block">
+    <div class="section-head">
+      <h2>Guides for your situation</h2>
+      <p class="section-sub">Plain-language advice tailored by age, life stage, and health history.</p>
+    </div>
+    <div class="sit-grid">
+      {situations.map(([title, href, desc]) => (
+        <a class="sit-card" href={href}>
+          <h3>{title} <span aria-hidden="true">→</span></h3>
+          <p>{desc}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="section-head row">
+      <h2>Latest news</h2>
+      <a class="more-link" href="/news/">All news →</a>
+    </div>
     <NewsList items={news} />
-    <p><a href="/news/">All news →</a></p>
-  </section>
-
-  <section>
-    <h2>Guides for your situation</h2>
-    <ul>
-      <li><a href="/women/">Women</a></li>
-      <li><a href="/men/">Men</a></li>
-      <li><a href="/kids/">Kids</a></li>
-      <li><a href="/conditions/">Health conditions</a></li>
-    </ul>
   </section>
 </Base>
+
 <style>
-  .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+  .hero {
+    background: linear-gradient(135deg, var(--accent-soft), var(--surface));
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) + 4px);
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    box-shadow: var(--shadow-sm);
+  }
+  .eyebrow {
+    margin: 0 0 0.5rem; font-size: 0.82rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent);
+  }
+  .hero h1 { max-width: 22ch; }
+  .subtitle { max-width: 58ch; font-size: 1.12rem; color: var(--text-muted); margin: 0 0 1.35rem; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+  .btn-primary, .btn-ghost {
+    display: inline-flex; align-items: center; padding: 0.6rem 1.2rem; border-radius: 999px;
+    font-weight: 700; font-size: 0.96rem; text-decoration: none;
+  }
+  .btn-primary { background: var(--accent); color: var(--accent-text); }
+  .btn-primary:hover { filter: brightness(1.06); }
+  .btn-ghost { background: var(--surface); border: 1px solid var(--border); color: var(--text); }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  .block { margin-top: 3rem; }
+  .section-head { margin-bottom: 1rem; }
+  .section-head h2 { margin: 0 0 0.3rem; }
+  .section-head.row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem 1.5rem; }
+  .section-sub, .strip-note { margin: 0; color: var(--text-muted); max-width: 62ch; }
+  .strip-note {
+    margin-top: 0.35rem; padding: 0.65rem 0.95rem;
+    background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent);
+    border-radius: var(--radius-sm); font-size: 0.96rem;
+  }
+  .more-link { font-weight: 700; white-space: nowrap; text-decoration: none; }
+  .more-link:hover { text-decoration: underline; }
+
+  .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); }
+
+  .sit-grid { display: grid; gap: 0.85rem; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); }
+  .sit-card {
+    display: flex; flex-direction: column; gap: 0.35rem;
+    padding: 1.1rem 1.2rem; background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); text-decoration: none; box-shadow: var(--shadow-sm);
+    transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+  }
+  .sit-card:hover { border-color: var(--accent); box-shadow: var(--shadow); }
+  @media (prefers-reduced-motion: no-preference) { .sit-card:hover { transform: translateY(-2px); } }
+  .sit-card h3 { margin: 0; font-size: 1.12rem; color: var(--text); }
+  .sit-card p { margin: 0; font-size: 0.92rem; color: var(--text-muted); line-height: 1.5; }
 </style>

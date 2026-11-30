@@ -6,11 +6,17 @@ interface Props { title: string; description: string; image?: string }
 const { title, description, image } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = image ? new URL(image, Astro.site) : undefined;
+const path = Astro.url.pathname;
 const nav = [
   ['Guide', '/#guide'], ['Methods', '/methods/'], ['New & Emerging', '/emerging/'],
   ['Women', '/women/'], ['Men', '/men/'], ['Kids', '/kids/'],
   ['Conditions', '/conditions/'], ['News', '/news/'], ['Search', '/methods/#search'],
 ];
+const isActive = (href: string) => {
+  if (href === '/#guide') return path === '/';
+  if (href === '/methods/#search') return false;
+  return path === href || (href !== '/' && path.startsWith(href));
+};
 ---
 <!doctype html>
 <html lang="en">
@@ -25,22 +31,112 @@ const nav = [
     <meta property="og:description" content={description} />
     {ogImage && <meta property="og:image" content={ogImage} />}
     <meta name="generator" content={Astro.generator} />
+    <script is:inline>
+      try {
+        const t = sessionStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch {}
+    </script>
   </head>
   <body>
-    <header>
-      <a class="brand" href="/">Fat Loss Guide</a>
-      <nav aria-label="Main">
-        <ul>{nav.map(([label, href]) => <li><a href={href}>{label}</a></li>)}</ul>
-      </nav>
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="top-row">
+          <a class="brand" href="/">
+            <span class="mark" aria-hidden="true">✓</span>
+            <span>Fat Loss Guide</span>
+          </a>
+          <button id="theme-toggle" class="theme-btn" type="button" aria-label="Switch color theme">
+            <span class="theme-icon" aria-hidden="true">◐</span>
+            <span class="theme-label">Theme</span>
+          </button>
+        </div>
+        <nav aria-label="Main">
+          <ul>
+            {nav.map(([label, href]) => (
+              <li>
+                <a href={href} aria-current={isActive(href) ? 'page' : undefined}>{label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
     </header>
     <main><slot /></main>
     <Footer />
+    <script is:inline>
+      const btn = document.getElementById('theme-toggle');
+      const isDarkNow = () => {
+        const t = document.documentElement.dataset.theme;
+        if (t === 'dark') return true;
+        if (t === 'light') return false;
+        return window.matchMedia('(prefers-color-scheme: dark)').matches;
+      };
+      const renderThemeBtn = () => {
+        if (!btn) return;
+        const dark = isDarkNow();
+        btn.querySelector('.theme-icon').textContent = dark ? '☀' : '☾';
+        btn.querySelector('.theme-label').textContent = dark ? 'Light' : 'Dark';
+        btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+      };
+      btn?.addEventListener('click', () => {
+        const next = isDarkNow() ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        try { sessionStorage.setItem('theme', next); } catch {}
+        renderThemeBtn();
+      });
+      renderThemeBtn();
+    </script>
   </body>
 </html>
 <style>
-  header { border-bottom: 1px solid var(--border); padding: 0.75rem 1rem; background: var(--surface); }
-  .brand { font-weight: 700; text-decoration: none; color: var(--text); }
-  nav ul { list-style: none; margin: 0.5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
-  nav a { display: inline-block; padding: 0.4rem 0; text-decoration: none; }
-  nav a:hover { text-decoration: underline; }
+  .site-header {
+    position: sticky; top: 0; z-index: 20;
+    border-bottom: 1px solid var(--border);
+    background: var(--header-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .header-inner {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0.75rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 0.55rem;
+    font-weight: 800; font-size: 1.15rem; letter-spacing: -0.02em;
+    text-decoration: none; color: var(--text);
+  }
+  .mark {
+    display: inline-grid; place-items: center;
+    width: 1.65rem; height: 1.65rem; border-radius: 8px;
+    background: var(--accent); color: var(--accent-text); font-size: 0.95rem;
+  }
+  .theme-btn {
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    font: inherit; font-size: 0.85rem; font-weight: 600;
+    padding: 0.3rem 0.7rem; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  }
+  .theme-btn:hover { border-color: var(--accent); color: var(--accent); }
+  nav ul {
+    list-style: none; margin: 0; padding: 0;
+    display: flex; flex-wrap: wrap; gap: 0.25rem 0.4rem;
+  }
+  nav a {
+    display: inline-block; padding: 0.3rem 0.65rem; border-radius: 999px;
+    text-decoration: none; font-size: 0.94rem; font-weight: 550; color: var(--text-muted);
+    transition: background-color 0.15s, color 0.15s;
+  }
+  nav a:hover { color: var(--text); background: var(--surface-2); }
+  nav a[aria-current='page'] { color: var(--accent); background: var(--accent-soft); font-weight: 700; }
 </style>

@@ -14,6 +14,12 @@ describe('formatPrice', () => {
   it('shows a single value when min equals max', () => {
     expect(formatPrice({ minUsd: 60, maxUsd: 60, unit: 'year', drivers: 'd' })).toBe('$60 / year');
   });
+  it('says Not priced yet when non-free min and max are 0', () => {
+    expect(formatPrice({ minUsd: 0, maxUsd: 0, unit: 'month', drivers: 'd' })).toBe('Not priced yet');
+  });
+  it('formats zero-to-max ranges cleanly', () => {
+    expect(formatPrice({ minUsd: 0, maxUsd: 10000, unit: 'one-time', drivers: 'd' })).toBe('Up to $10,000 one-time');
+  });
 });
 
 describe('statusLabel', () => {

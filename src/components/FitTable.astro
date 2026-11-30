@@ -16,26 +16,27 @@ const icon = { best: '✓', careful: '!', avoid: '✕' };
       </div>
       <p>
         {r.text}
-        {r.source && <> <a class="src" href={r.source} rel="noopener">Source</a></>}
+        {r.source && <> <a class="src" href={r.source} rel="noopener">Source ↗</a></>}
       </p>
     </li>
   ))}
 </ul>
 <style>
-  .fits { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
+  .fits { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.65rem; }
   li {
     background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--c);
-    border-radius: var(--radius); padding: 0.7rem 0.9rem;
+    border-radius: var(--radius); padding: 0.9rem 1.1rem; box-shadow: var(--shadow-sm);
   }
   .best { --c: var(--fit-best); }
   .careful { --c: var(--fit-careful); }
   .avoid { --c: var(--fit-avoid); }
-  .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.25rem 0.75rem; }
-  .who { font-weight: 600; }
+  .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.35rem 0.75rem; }
+  .who { font-weight: 700; color: var(--text); font-size: 1.02rem; }
   .pill {
-    font-size: 0.82rem; font-weight: 600; color: var(--c); padding: 0.05rem 0.55rem; border-radius: 999px;
+    font-size: 0.82rem; font-weight: 700; color: var(--c); padding: 0.1rem 0.6rem; border-radius: 999px;
     background: color-mix(in srgb, var(--c) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--c) 30%, transparent);
   }
-  p { margin: 0.3rem 0 0; color: var(--text-muted); }
-  .src { font-size: 0.9rem; white-space: nowrap; }
+  p { margin: 0.45rem 0 0; color: var(--text-muted); line-height: 1.55; }
+  .src { font-size: 0.88rem; font-weight: 600; white-space: nowrap; margin-left: 0.25rem; }
 </style>

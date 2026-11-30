@@ -87,6 +87,12 @@ describe('evaluate', () => {
     expect(slugs(r.careful)).toContain('vlcd');
     expect(slugs(r.other)).toEqual([]);
   });
+  it('preserves matched condition reason when another condition has no data', () => {
+    const m = [{ ...ms[2], conditions: { t2diabetes: { fit: 'best', reason: 'Helps blood sugar', source: src } } }] as unknown as GuideMethod[];
+    const r = evaluate(p({ conditions: ['t2diabetes', 'hernia'] }), m);
+    expect(slugs(r.careful)).toEqual(['walking']);
+    expect(r.careful[0].reason).toBe('Helps blood sugar (No data for hernia — ask your doctor)');
+  });
   it('budget $ moves a $$$ best method to other', () => {
     const r = evaluate(p({ budget: '$', heightCm: 170, weightKg: 95 }), ms);
     expect(slugs(r.other)).toContain('semaglutide');

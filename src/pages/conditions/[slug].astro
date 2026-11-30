@@ -19,14 +19,51 @@ const groups: FitGroup[] = [
 ].map((g) => ({ ...g, fit: g.fit as FitGroup['fit'], items: rows.filter((r) => r.fit === g.fit) }));
 ---
 <Base title={`${c.data.name} and weight loss`} description={c.data.summary}>
-  <h1>{c.data.name}</h1>
-  <p>{c.data.summary}</p>
-  <h2>What helps</h2>
-  <ul>{c.data.whatHelps.map((t) => <li>{t}</li>)}</ul>
-  <h2>What to watch out for</h2>
-  <ul>{c.data.watchOut.map((t) => <li>{t}</li>)}</ul>
-  <h2>Methods for this condition</h2>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/conditions/">All health conditions</a></nav>
+  <div class="page-head">
+    <h1>{c.data.name}</h1>
+    <p class="intro">{c.data.summary}</p>
+  </div>
+
+  <div class="two-col">
+    <section class="callout helps">
+      <h2><span aria-hidden="true">✓</span> What helps</h2>
+      <ul>{c.data.whatHelps.map((t) => <li>{t}</li>)}</ul>
+    </section>
+    <section class="callout watch">
+      <h2><span aria-hidden="true">⚠</span> What to watch out for</h2>
+      <ul>{c.data.watchOut.map((t) => <li>{t}</li>)}</ul>
+    </section>
+  </div>
+
+  <h2 class="sec-h">Methods for {c.data.name.toLowerCase()}</h2>
   <FitGroups groups={groups} />
-  <h2>Sources</h2>
-  <ul>{c.data.sources.map((s) => <li><a href={s.url} rel="noopener">{s.title}</a></li>)}</ul>
+
+  <section class="sources">
+    <h2>Sources</h2>
+    <ul>{c.data.sources.map((s) => <li><a href={s.url} rel="noopener">{s.title} ↗</a></li>)}</ul>
+  </section>
 </Base>
+<style>
+  .crumbs { font-size: 0.94rem; margin-bottom: 0.75rem; }
+  .crumbs a { text-decoration: none; font-weight: 600; }
+  .crumbs a::before { content: '← '; }
+  .crumbs a:hover { text-decoration: underline; }
+  .page-head { max-width: 58ch; }
+  .intro { font-size: 1.08rem; color: var(--text-muted); margin: 0; }
+  .two-col { display: grid; gap: 1rem; margin: 1.5rem 0 2rem; }
+  @media (min-width: 44rem) { .two-col { grid-template-columns: 1fr 1fr; } }
+  .callout {
+    background: var(--surface); border: 1px solid var(--border);
+    border-top: 4px solid var(--c); border-radius: var(--radius);
+    padding: 1.1rem 1.25rem; box-shadow: var(--shadow-sm);
+  }
+  .helps { --c: var(--fit-best); }
+  .watch { --c: var(--fit-careful); }
+  .callout h2 { margin: 0 0 0.65rem; font-size: 1.15rem; color: var(--c); }
+  .callout ul { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.4rem; }
+  .sec-h { margin: 2.25rem 0 0; }
+  .sources { margin-top: 2.75rem; padding-top: 1.25rem; border-top: 1px solid var(--border); }
+  .sources h2 { margin-top: 0; font-size: 1.2rem; }
+  .sources ul { padding-left: 1.2rem; color: var(--text-muted); display: grid; gap: 0.3rem; }
+</style>

@@ -3,68 +3,232 @@ import { getCollection } from 'astro:content';
 
 const conditions = (await getCollection('conditions')).sort((a, b) => a.data.name.localeCompare(b.data.name));
 const prefs: [string, string][] = [
-  ['diet', 'Diet'], ['exercise', 'Exercise'], ['medication', 'Medicine'], ['surgery', 'Surgery'], ['endoscopic-device', 'Devices'],
+  ['diet', 'Diet'], ['exercise', 'Exercise'], ['behavior', 'Habits & coaching'],
+  ['medication', 'Medicine'], ['surgery', 'Surgery'], ['endoscopic-device', 'Devices'],
 ];
-const groups = [['best', 'Best fit'], ['careful', 'Careful'], ['avoid', 'Avoid'], ['other', 'Other']];
+const groups = [
+  ['best', '✓', 'Best fit'],
+  ['careful', '⚠', 'Careful'],
+  ['avoid', '✕', 'Avoid'],
+  ['other', '•', 'Over budget'],
+] as const;
 ---
-<form id="guide" aria-label="Personal guide">
-  <fieldset>
-    <legend>1. I am</legend>
-    <label><input type="radio" name="sex" value="woman" checked /> Woman</label>
-    <label><input type="radio" name="sex" value="man" /> Man</label>
-    <label><input type="radio" name="sex" value="child" /> Child (under 18)</label>
-  </fieldset>
-  <fieldset>
-    <legend>2. About me</legend>
-    <label>Age <input type="number" name="age" min="1" max="120" inputmode="numeric" /></label>
-    <label>Height (cm), optional <input type="number" name="height" min="50" max="250" inputmode="decimal" /></label>
-    <label>Weight (kg), optional <input type="number" name="weight" min="10" max="400" inputmode="decimal" /></label>
-    <p id="bmi" aria-live="polite" hidden></p>
-    <p id="kid-note" hidden>Under 18, so results are shown for a child.</p>
-  </fieldset>
-  <fieldset>
-    <legend>3. Health conditions</legend>
-    {conditions.map((c) => (
-      <label data-condition={c.id}><input type="checkbox" name="condition" value={c.id} /> {c.data.name}</label>
+<div class="guide-shell">
+  <form id="guide" aria-label="Personal guide">
+    <fieldset>
+      <legend><span class="step-num">1</span> I am</legend>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="sex" value="woman" checked /><span>Woman</span></label>
+        <label class="chip"><input type="radio" name="sex" value="man" /><span>Man</span></label>
+        <label class="chip"><input type="radio" name="sex" value="child" /><span>Child (under 18)</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend><span class="step-num">2</span> About me</legend>
+      <div class="num-grid">
+        <label class="field">
+          <span>Age</span>
+          <input type="number" name="age" min="1" max="120" inputmode="numeric" placeholder="e.g. 42" />
+        </label>
+        <label class="field">
+          <span>Height (cm), optional</span>
+          <input type="number" name="height" min="50" max="250" inputmode="decimal" placeholder="e.g. 168" />
+        </label>
+        <label class="field">
+          <span>Weight (kg), optional</span>
+          <input type="number" name="weight" min="10" max="400" inputmode="decimal" placeholder="e.g. 85" />
+        </label>
+      </div>
+      <div class="live-notes">
+        <p id="bmi" class="bmi-pill" aria-live="polite" hidden></p>
+        <p id="kid-note" class="kid-pill" hidden>Under 18, so results follow child safety rules.</p>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend><span class="step-num">3</span> Health conditions <span class="hint">(pick any that apply)</span></legend>
+      <div class="chips">
+        {conditions.map((c) => (
+          <label class="chip" data-condition={c.id}>
+            <input type="checkbox" name="condition" value={c.id} />
+            <span>{c.data.name}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend><span class="step-num">4</span> Preferences <span class="hint">(pick any, or leave blank for all)</span></legend>
+      <div class="chips">
+        {prefs.map(([v, l]) => (
+          <label class="chip"><input type="checkbox" name="pref" value={v} /><span>{l}</span></label>
+        ))}
+      </div>
+      <label class="budget-field">
+        <span>Budget</span>
+        <select name="budget">
+          <option value="">Any budget</option>
+          <option value="$">$ Low (free to $50/mo)</option>
+          <option value="$$">$$ Medium (up to $500/mo)</option>
+          <option value="$$$">$$$ High ($500+/mo)</option>
+        </select>
+      </label>
+    </fieldset>
+
+    <div class="actions">
+      <button type="submit" class="primary">Show my results</button>
+      <button type="reset" class="secondary">Reset</button>
+    </div>
+  </form>
+  <noscript><p class="noscript">JavaScript is needed for the personal guide. <a href="/methods/">Browse all methods →</a></p></noscript>
+
+  <div id="guide-results" aria-live="polite">
+    {groups.map(([k, icon, label]) => (
+      <section data-group={k} hidden>
+        <h3>
+          <span class="g-icon" aria-hidden="true">{icon}</span>
+          <span>{label}</span>
+          <span class="g-count"></span>
+        </h3>
+        <ul></ul>
+      </section>
     ))}
-  </fieldset>
-  <fieldset>
-    <legend>4. Preferences (pick any, or none for all)</legend>
-    {prefs.map(([v, l]) => <label><input type="checkbox" name="pref" value={v} /> {l}</label>)}
-    <label>Budget
-      <select name="budget">
-        <option value="">Any</option><option value="$">$ Low</option><option value="$$">$$ Medium</option><option value="$$$">$$$ High</option>
-      </select>
-    </label>
-  </fieldset>
-  <button type="submit">Show my results</button>
-</form>
-<noscript><p>JavaScript is needed for the guide. <a href="/methods/">Browse all methods →</a></p></noscript>
-<div id="guide-results" aria-live="polite">
-  {groups.map(([k, label]) => (
-    <section data-group={k} hidden>
-      <h3>{label}</h3>
-      <ul></ul>
-    </section>
-  ))}
-  <p id="guide-error" hidden>The guide couldn't load. <a href="/methods/">Browse all methods →</a></p>
+    <p id="guide-error" hidden>The guide couldn't load. <a href="/methods/">Browse all methods →</a></p>
+  </div>
 </div>
+
 <style>
-  form { display: grid; gap: 1rem; }
-  fieldset { border: 1px solid var(--border); border-radius: var(--radius); padding: 0.75rem 1rem; display: grid; gap: 0.4rem; background: var(--surface); }
-  legend { font-weight: 700; padding: 0 0.4rem; }
-  label { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
-  input[type='number'], select { font: inherit; padding: 0.35rem 0.5rem; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); }
+  .guide-shell {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) + 4px);
+    padding: clamp(1.1rem, 3vw, 1.75rem);
+    box-shadow: var(--shadow);
+  }
+  form { display: grid; gap: 1.25rem; }
+  fieldset {
+    border: 0;
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 0 0 1.25rem;
+    margin: 0;
+    display: grid;
+    gap: 0.75rem;
+    min-width: 0;
+  }
+  fieldset:last-of-type { border-bottom: 0; padding-bottom: 0; }
+  legend {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem;
+    font-weight: 750; font-size: 1.05rem; padding: 0; margin-bottom: 0.5rem; color: var(--text);
+  }
+  .step-num {
+    display: inline-grid; place-items: center;
+    width: 1.55rem; height: 1.55rem; border-radius: 999px;
+    background: var(--accent); color: var(--accent-text);
+    font-size: 0.85rem; font-weight: 800;
+  }
+  .hint { font-weight: 500; color: var(--text-muted); font-size: 0.9rem; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .chip { position: relative; cursor: pointer; }
+  .chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .chip span {
+    display: inline-flex; align-items: center;
+    padding: 0.4rem 0.9rem; border: 1px solid var(--border); border-radius: 999px;
+    background: var(--bg); color: var(--text); font-size: 0.94rem; font-weight: 550;
+    line-height: 1.3; min-height: 2.35rem; transition: border-color 0.15s, background-color 0.15s;
+  }
+  .chip:hover span { border-color: var(--accent); }
+  .chip input:checked + span {
+    background: var(--accent); border-color: var(--accent); color: var(--accent-text); font-weight: 650;
+  }
+  .chip input:checked + span::before { content: '✓ '; white-space: pre; }
+  .chip input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  .num-grid { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); }
+  .field, .budget-field { display: grid; gap: 0.3rem; font-size: 0.92rem; font-weight: 600; color: var(--text-muted); }
+  .budget-field { max-width: 19rem; margin-top: 0.25rem; }
+  input[type='number'], select {
+    font: inherit; font-size: 1rem; padding: 0.55rem 0.75rem;
+    border: 1px solid var(--border); border-radius: var(--radius-sm);
+    background: var(--bg); color: var(--text); min-height: 2.6rem;
+  }
   input:focus-visible, select:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-  button { font: inherit; font-weight: 700; padding: 0.6rem 1.2rem; border: 0; border-radius: var(--radius); background: var(--accent); color: var(--accent-text); cursor: pointer; justify-self: start; }
+
+  .live-notes { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .live-notes:empty { display: none; }
+  .bmi-pill, .kid-pill {
+    margin: 0; padding: 0.35rem 0.85rem; border-radius: 999px; font-size: 0.9rem; font-weight: 650;
+    background: var(--accent-soft); color: var(--accent);
+  }
+  .kid-pill { background: var(--surface-2); color: var(--text); }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; padding-top: 0.25rem; }
+  button.primary {
+    font: inherit; font-weight: 700; font-size: 1rem;
+    padding: 0.7rem 1.45rem; border: 0; border-radius: 999px;
+    background: var(--accent); color: var(--accent-text); cursor: pointer;
+    box-shadow: var(--shadow-sm);
+  }
+  button.primary:hover { filter: brightness(1.06); }
+  button.secondary {
+    font: inherit; font-weight: 600; font-size: 0.95rem;
+    padding: 0.65rem 1.15rem; border: 1px solid var(--border); border-radius: 999px;
+    background: var(--bg); color: var(--text-muted); cursor: pointer;
+  }
+  button.secondary:hover { border-color: var(--accent); color: var(--text); }
+
+  .noscript { margin: 1rem 0 0; color: var(--text-muted); }
   [hidden] { display: none !important; }
-  #guide-results { margin-top: 1.25rem; }
-  section[data-group] h3 { margin-bottom: 0.25rem; }
-  section[data-group='best'] h3 { color: var(--fit-best); }
-  section[data-group='careful'] h3 { color: var(--fit-careful); }
-  section[data-group='avoid'] h3 { color: var(--fit-avoid); }
-  :global(#guide-results li) { margin: 0.25rem 0; }
+
+  #guide-results { margin-top: 1.5rem; display: grid; gap: 1rem; }
+  #guide-results:empty { margin-top: 0; }
+  section[data-group] {
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--gc, var(--border));
+    border-radius: var(--radius);
+    padding: 1rem 1.15rem;
+    background: var(--bg);
+  }
+  section[data-group='best'] { --gc: var(--fit-best); }
+  section[data-group='careful'] { --gc: var(--fit-careful); }
+  section[data-group='avoid'] { --gc: var(--fit-avoid); }
+  section[data-group='other'] { --gc: var(--text-muted); }
+
+  section[data-group] h3 {
+    margin: 0 0 0.75rem; display: flex; align-items: center; gap: 0.5rem;
+    font-size: 1.12rem; color: var(--gc, var(--text));
+  }
+  .g-icon {
+    display: inline-grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 999px;
+    font-size: 0.82rem; font-weight: 800;
+    background: color-mix(in srgb, var(--gc, var(--border)) 14%, transparent);
+  }
+  .g-count {
+    font-size: 0.82rem; font-weight: 700; color: var(--text-muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 0.05rem 0.5rem; border-radius: 999px;
+  }
+  section[data-group] ul {
+    list-style: none; padding: 0; margin: 0;
+    display: grid; gap: 0.55rem;
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  }
+  :global(#guide-results li.g-item) {
+    background: var(--surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 0.65rem 0.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+  :global(#guide-results li.g-item a) { font-weight: 700; text-decoration: none; }
+  :global(#guide-results li.g-item a:hover) { text-decoration: underline; }
+  :global(#guide-results li.g-item span.reason) { font-size: 0.9rem; color: var(--text-muted); line-height: 1.45; }
+  :global(#guide-results li.g-empty) { color: var(--text-muted); font-size: 0.95rem; }
 </style>
+
 <script>
   import { bmi, evaluate, type GuideMethod, type Profile } from '../lib/guide';
 
@@ -98,7 +262,7 @@ const groups = [['best', 'Best fit'], ['careful', 'Careful'], ['avoid', 'Avoid']
   function sync() {
     const p = profile();
     const picked = form.querySelector<HTMLInputElement>('[name="sex"]:checked')!.value;
-    ageEl.required = picked === 'child'; // child rules need an age
+    ageEl.required = picked === 'child';
     kidNote.hidden = !(picked !== 'child' && p.sex === 'child');
     if (preg) {
       preg.hidden = picked !== 'woman' || p.sex === 'child';
@@ -123,26 +287,41 @@ const groups = [['best', 'Best fit'], ['careful', 'Careful'], ['avoid', 'Avoid']
     errEl.hidden = true;
     const out = evaluate(profile(), methods!);
     for (const sec of results.querySelectorAll<HTMLElement>('section[data-group]')) {
+      const key = sec.dataset.group as keyof typeof out;
+      const list = out[key];
+      sec.querySelector('.g-count')!.textContent = String(list.length);
       const ul = sec.querySelector('ul')!;
-      ul.replaceChildren(...(out[sec.dataset.group as keyof typeof out]).map((m) => {
-        const li = document.createElement('li');
-        const a = document.createElement('a');
-        a.href = `/methods/${m.slug}/`;
-        a.textContent = m.name;
-        li.append(a, ` — ${m.reason}`);
-        return li;
-      }));
-      if (!ul.children.length) ul.innerHTML = '<li>None</li>';
+      if (list.length) {
+        ul.replaceChildren(...list.map((m) => {
+          const li = document.createElement('li');
+          li.className = 'g-item';
+          const a = document.createElement('a');
+          a.href = `/methods/${m.slug}/`;
+          a.textContent = m.name;
+          const reason = document.createElement('span');
+          reason.className = 'reason';
+          reason.textContent = m.reason;
+          li.append(a, reason);
+          return li;
+        }));
+      } else {
+        ul.innerHTML = '<li class="g-empty">None</li>';
+      }
       sec.hidden = false;
     }
   }
 
-  // Refresh shown results when an answer changes after a first submit.
   form.addEventListener('input', () => {
     sync();
     if (!methods) return;
     if (form.checkValidity()) show();
     else for (const sec of results.querySelectorAll<HTMLElement>('section[data-group]')) sec.hidden = true;
+  });
+  form.addEventListener('reset', () => {
+    setTimeout(() => {
+      sync();
+      for (const sec of results.querySelectorAll<HTMLElement>('section[data-group]')) sec.hidden = true;
+    });
   });
   form.addEventListener('submit', (e) => { e.preventDefault(); show(); });
   sync();
