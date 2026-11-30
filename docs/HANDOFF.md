@@ -46,13 +46,16 @@ Keep the `package.json` scripts standard; CI uses them.
 | 6 | Women, Men, Kids and condition pages | 47d6024..8a9d9ba |
 | 7 | RSS news fetcher and news page | f53b2d9 |
 | — | Fix: fit notes overlapped the next heading | b7400e0 |
+| 8 | Medication content: 15 methods (7 marked new), shared diagram `public/diagrams/glp1.svg` | fdabf02 |
 
-## In progress
 
-**Task 8: medication method content.** Another agent was writing `src/data/methods/*.yaml` for the medication batch (GLP-1 drugs, older pills, metformin), plus images and diagrams (`public/diagrams/` is untracked). Check `git log` and `git status`:
+Task 8 was not reviewed. Known gaps to check:
 
-- If "content: add medication methods" is committed, Task 8 is done.
-- If not, finish it: follow the "Tasks 8–12" section of the plan, and rewrite `semaglutide.yaml` with real researched content.
+- Orforglipron: EMA set to not-approved. CHMP gave a positive opinion on 2026-10-15, but the European Commission decision was still pending. Recheck.
+- CagriSema: FDA set to in-trials. It is under FDA review, with a decision expected Q4 2026. Recheck.
+- Prices come from third-party price trackers and are rough. CagriSema and several rounded trial figures are only partly verified.
+- Drugs.com review links could not be opened (403 to bots).
+- No photos or YouTube videos yet. All 9 GLP-1 files use the one diagram.
 
 ## Next: fix batch (do this before Task 9)
 
