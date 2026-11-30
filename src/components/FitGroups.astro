@@ -28,4 +28,6 @@ const { groups } = Astro.props;
   .best { --c: var(--fit-best); } .careful { --c: var(--fit-careful); } .avoid { --c: var(--fit-avoid); }
   .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
   .why { margin: 0.4rem 0 0; font-size: 0.95rem; }
+  /* card fills its cell (height:100%); here a note sits under it, so let the card size to content */
+  .grid > div > :global(.card) { height: auto; }
 </style>
