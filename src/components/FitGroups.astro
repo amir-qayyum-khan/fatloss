@@ -1,0 +1,31 @@
+---
+import type { Method } from '../lib/schema';
+import MethodCard from './MethodCard.astro';
+
+export interface FitItem { method: Method; slug: string; text?: string; source?: string }
+export interface FitGroup { title: string; fit: 'best' | 'careful' | 'avoid' | 'other'; items: FitItem[] }
+interface Props { groups: FitGroup[] }
+const { groups } = Astro.props;
+---
+{groups.map((g) => (
+  <section class={g.fit}>
+    <h2>{g.title}</h2>
+    {g.items.length ? (
+      <div class="grid">
+        {g.items.map((i) => (
+          <div>
+            <MethodCard method={i.method} slug={i.slug} />
+            {i.text && <p class="why">{i.text}{i.source && <> <a href={i.source} rel="noopener">Source</a></>}</p>}
+          </div>
+        ))}
+      </div>
+    ) : <p>None yet.</p>}
+  </section>
+))}
+<style>
+  section { margin-top: 2rem; }
+  h2 { border-left: 4px solid var(--c, var(--border)); padding-left: 0.6rem; }
+  .best { --c: var(--fit-best); } .careful { --c: var(--fit-careful); } .avoid { --c: var(--fit-avoid); }
+  .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+  .why { margin: 0.4rem 0 0; font-size: 0.95rem; }
+</style>

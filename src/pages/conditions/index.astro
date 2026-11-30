@@ -1,0 +1,13 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+const items = (await getCollection('conditions')).sort((a, b) => a.data.name.localeCompare(b.data.name));
+---
+<Base title="Weight loss by health condition" description="How weight-loss methods fit with common health conditions, from PCOS to heart disease.">
+  <h1>By condition</h1>
+  <p>Pick a condition to see which methods may help, which need care and which to avoid.</p>
+  <ul>
+    {items.map((c) => <li><a href={`/conditions/${c.id}/`}>{c.data.name}</a>: {c.data.summary}</li>)}
+  </ul>
+</Base>

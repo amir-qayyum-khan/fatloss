@@ -1,0 +1,18 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import FitGroups from '../components/FitGroups.astro';
+import { audienceGroups } from '../lib/audience';
+
+const groups = audienceGroups(await getCollection('methods'), 'men');
+---
+<Base title="Weight loss for men" description="Weight-loss methods for men, with waist size and health risks explained plainly.">
+  <h1>For men</h1>
+  <p>Belly fat matters most for health. Talk to your doctor before you start anything new.</p>
+  <ul>
+    <li>Extra fat around the belly raises the chance of weight-related health problems. For men, a waist of 40 inches or more adds risk (<a href="https://www.niddk.nih.gov/health-information/weight-management/adult-overweight-obesity/am-i-healthy-weight" rel="noopener">NIDDK</a>).</li>
+    <li>Waist size predicts low testosterone better than BMI does, and low testosterone and obesity affect each other (<a href="https://www.health.harvard.edu/mens-health/obesity-unhealthy-and-unmanly" rel="noopener">Harvard Health</a>).</li>
+    <li>Testosterone therapy has been linked to weight loss only in men with clinically low testosterone, in observational studies. It is not a weight-loss method for other men (<a href="https://pubmed.ncbi.nlm.nih.gov/25105998/" rel="noopener">PubMed</a>).</li>
+  </ul>
+  <FitGroups groups={groups} />
+</Base>

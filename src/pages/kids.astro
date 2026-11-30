@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import FitGroups from '../components/FitGroups.astro';
+import { audienceGroups } from '../lib/audience';
+
+const groups = audienceGroups(await getCollection('methods'), 'kids');
+---
+<Base title="Weight and health for children and teens" description="Family-based, doctor-led guidance on children's weight, with the AAP 2023 guideline explained simply.">
+  <h1>For kids</h1>
+  <p>Children are still growing. Weight is a family matter and a doctor-led one. This page gives no diet or drug advice for children.</p>
+  <h2>What the AAP 2023 guideline says</h2>
+  <ul>
+    <li>First choice: family-based lifestyle treatment. That means 26 or more hours of contact with a care team, over 3-12 months (<a href="https://www.guidelinecentral.com/guideline/2387442/" rel="noopener">AAP guideline summary</a>).</li>
+    <li>Treatment should be family-centered and free of blame (<a href="https://www.healthychildren.org/English/news/Pages/evaluating-and-treating-obesity-in-children-and-adolescents.aspx" rel="noopener">AAP HealthyChildren.org</a>).</li>
+    <li>Medicine may be offered from age 12 for obesity, alongside lifestyle treatment. Surgery referral may be offered from age 13 for severe obesity, to a specialist team. Both are specialist decisions.</li>
+  </ul>
+  <h2>What families can do</h2>
+  <ul>
+    <li>Eat healthy as a family, and swap sugary drinks for water or plain milk.</li>
+    <li>Move together. Children aged 6-17 need at least 60 minutes of activity a day.</li>
+    <li>Keep sleep routines and cut screen time.</li>
+    <li>Find a family healthy weight program (<a href="https://www.cdc.gov/obesity/family-action/index.html" rel="noopener">CDC</a>).</li>
+  </ul>
+  <FitGroups groups={groups} />
+</Base>

@@ -1,0 +1,32 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import FitGroups from '../../components/FitGroups.astro';
+import type { FitGroup } from '../../components/FitGroups.astro';
+
+export async function getStaticPaths() {
+  const methods = await getCollection('methods');
+  return (await getCollection('conditions')).map((c) => ({ params: { slug: c.id }, props: { c, methods } }));
+}
+const { c, methods } = Astro.props;
+const slug = c.id;
+const rows = methods
+  .filter((m) => m.data.conditions[slug])
+  .sort((a, b) => a.data.name.localeCompare(b.data.name))
+  .map((m) => ({ method: m.data, slug: m.id, fit: m.data.conditions[slug].fit, text: m.data.conditions[slug].reason, source: m.data.conditions[slug].source }));
+const groups: FitGroup[] = [
+  { title: 'Best fit', fit: 'best' }, { title: 'Careful', fit: 'careful' }, { title: 'Avoid', fit: 'avoid' },
+].map((g) => ({ ...g, fit: g.fit as FitGroup['fit'], items: rows.filter((r) => r.fit === g.fit) }));
+---
+<Base title={`${c.data.name} and weight loss`} description={c.data.summary}>
+  <h1>{c.data.name}</h1>
+  <p>{c.data.summary}</p>
+  <h2>What helps</h2>
+  <ul>{c.data.whatHelps.map((t) => <li>{t}</li>)}</ul>
+  <h2>What to watch out for</h2>
+  <ul>{c.data.watchOut.map((t) => <li>{t}</li>)}</ul>
+  <h2>Methods for this condition</h2>
+  <FitGroups groups={groups} />
+  <h2>Sources</h2>
+  <ul>{c.data.sources.map((s) => <li><a href={s.url} rel="noopener">{s.title}</a></li>)}</ul>
+</Base>
