@@ -14,7 +14,7 @@ const groups = [
 ] as const;
 ---
 <div class="guide-shell">
-  <form id="guide" aria-label="Personal guide">
+  <form id="guide-form" aria-label="Personal guide">
     <fieldset>
       <legend><span class="step-num">1</span> I am</legend>
       <div class="chips">
@@ -232,7 +232,7 @@ const groups = [
 <script>
   import { bmi, evaluate, type GuideMethod, type Profile } from '../lib/guide';
 
-  const form = document.querySelector<HTMLFormElement>('#guide')!;
+  const form = document.querySelector<HTMLFormElement>('#guide-form')!;
   const results = document.querySelector('#guide-results')!;
   const bmiEl = document.querySelector<HTMLElement>('#bmi')!;
   const errEl = document.querySelector<HTMLElement>('#guide-error')!;

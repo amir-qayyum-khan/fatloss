@@ -114,7 +114,7 @@ const groups: { name: string; legend: string; hint?: string; type?: 'radio'; opt
 <style>
   .page-head { max-width: 54ch; }
   .intro { color: var(--text-muted); font-size: 1.1rem; margin: 0; }
-  .search { margin: 1.25rem 0; }
+  .search { margin: 1.25rem 0; scroll-margin-top: 6rem; }
   /* Pagefind sets its own defaults on .pagefind-ui, so override there. */
   .search :global(.pagefind-ui) {
     --pagefind-ui-primary: var(--accent);
@@ -129,6 +129,10 @@ const groups: { name: string; legend: string; hint?: string; type?: 'radio'; opt
   .search :global(.pagefind-ui__search-input::placeholder) { color: var(--text-muted); opacity: 1; }
   .search :global(.pagefind-ui__search-clear) {
     color: var(--text); background: var(--surface-2); border-radius: 6px; padding: 0 0.65rem;
+  }
+  .search :global(mark) {
+    background: var(--accent-soft); color: var(--accent); font-weight: 700;
+    padding: 0.05em 0.25em; border-radius: 4px;
   }
 
   .filters {

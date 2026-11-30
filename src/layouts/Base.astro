@@ -91,11 +91,15 @@ const isActive = (href: string) => {
 </html>
 <style>
   .site-header {
-    position: sticky; top: 0; z-index: 20;
     border-bottom: 1px solid var(--border);
-    background: var(--header-bg);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: var(--surface);
+  }
+  @media (min-width: 48rem) {
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
   }
   .header-inner {
     max-width: var(--maxw);
