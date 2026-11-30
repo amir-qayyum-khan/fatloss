@@ -19,7 +19,7 @@ const groups = [['best', 'Best fit'], ['careful', 'Careful'], ['avoid', 'Avoid']
     <label>Age <input type="number" name="age" min="1" max="120" inputmode="numeric" /></label>
     <label>Height (cm), optional <input type="number" name="height" min="50" max="250" inputmode="decimal" /></label>
     <label>Weight (kg), optional <input type="number" name="weight" min="10" max="400" inputmode="decimal" /></label>
-    <p id="bmi" hidden></p>
+    <p id="bmi" aria-live="polite" hidden></p>
     <p id="kid-note" hidden>Under 18, so results are shown for a child.</p>
   </fieldset>
   <fieldset>
@@ -39,6 +39,7 @@ const groups = [['best', 'Best fit'], ['careful', 'Careful'], ['avoid', 'Avoid']
   </fieldset>
   <button type="submit">Show my results</button>
 </form>
+<noscript><p>JavaScript is needed for the guide. <a href="/methods/">Browse all methods →</a></p></noscript>
 <div id="guide-results" aria-live="polite">
   {groups.map(([k, label]) => (
     <section data-group={k} hidden>
@@ -100,7 +101,7 @@ const groups = [['best', 'Best fit'], ['careful', 'Careful'], ['avoid', 'Avoid']
     ageEl.required = picked === 'child'; // child rules need an age
     kidNote.hidden = !(picked !== 'child' && p.sex === 'child');
     if (preg) {
-      preg.hidden = picked !== 'woman';
+      preg.hidden = picked !== 'woman' || p.sex === 'child';
       if (preg.hidden) preg.querySelector('input')!.checked = false;
     }
     const b = bmi(p.heightCm, p.weightKg);

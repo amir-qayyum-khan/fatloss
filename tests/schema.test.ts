@@ -43,6 +43,18 @@ describe('methodSchema', () => {
     expect(methodSchema.safeParse(m).success).toBe(true);
   });
 
+  it('every method YAML passes methodSchema and has valid compare slugs', () => {
+    const files = readdirSync(new URL('../src/data/methods', import.meta.url)).filter((f) => f.endsWith('.yaml'));
+    const slugs = new Set(files.map((f) => f.replace(/\.yaml$/, '')));
+    expect(slugs.size).toBeGreaterThanOrEqual(60);
+    for (const f of files) {
+      const m = methodSchema.parse(load(`src/data/methods/${f}`));
+      for (const c of m.compare) {
+        expect(slugs.has(c), `${f}: unknown compare slug ${c}`).toBe(true);
+      }
+    }
+  });
+
   it('every method condition key is a known condition slug', () => {
     const known = readdirSync(new URL('../src/data/conditions', import.meta.url)).map((f) => f.replace(/\.yaml$/, ''));
     const files = readdirSync(new URL('../src/data/methods', import.meta.url)).filter((f) => f.endsWith('.yaml'));
