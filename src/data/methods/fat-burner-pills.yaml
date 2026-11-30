@@ -1,0 +1,93 @@
+name: Over-the-counter fat-burner pills
+aka:
+- Thermogenic fat burners
+- Bitter orange / synephrine diet pills
+category: fad
+summary: Unregulated blends of stimulants (caffeine, synephrine, yohimbine) claiming to melt fat. Trials show minimal fat loss while FDA regularly warns of hidden drugs, racing hearts and liver harm.
+howItWorks:
+- Packs high doses of caffeine, bitter orange (synephrine) and herbal extracts to temporarily raise heart rate.
+- Any tiny calorie burn (tens of calories a day) fades fast and rarely produces visible fat loss.
+- FDA testing repeatedly finds illegal hidden sibutramine, phenolphthalein or amphetamine-like chemicals in online diet pills.
+isNew: false
+status:
+  fda: not-approved
+  ema: not-approved
+  checked: 2026-11
+effect:
+  avgLossPct: 0.5
+  range: Near zero lasting fat loss from legal ingredients; illegal tainted pills cause dangerous artificial appetite loss
+  timeframe: 4 to 12 weeks
+safety:
+  score: 1
+  reason: FDA warns that dozens of OTC weight-loss pills contain hidden banned drugs linked to heart attacks, strokes, liver failure and seizures.
+  source: https://www.fda.gov/drugs/medication-health-fraud/tainted-weight-loss-products
+price:
+  minUsd: 30
+  maxUsd: 90
+  unit: month
+  drivers: Heavily marketed proprietary blends in fitness shops and online marketplaces.
+audience:
+  women:
+    fit: avoid
+    note: Poor safety record, unproven fat loss and high risk of hidden ingredients; dangerous in pregnancy.
+  men:
+    fit: avoid
+    note: High risk of heart palpitations, blood pressure spikes and liver stress for virtually zero lasting fat loss.
+  kids:
+    fit: avoid
+    note: Strictly avoid stimulants and unregulated diet pills in children and teens.
+conditions:
+  type-2-diabetes:
+    fit: avoid
+    reason: Stimulants and hidden drugs destabilize blood pressure and heart risk without proven diabetes benefit.
+    source: https://www.fda.gov/drugs/medication-health-fraud/tainted-weight-loss-products
+  heart-disease:
+    fit: avoid
+    reason: Synephrine, high caffeine and hidden sibutramine trigger arrhythmias, heart attacks and strokes.
+    source: https://www.fda.gov/drugs/medication-health-fraud/tainted-weight-loss-products
+  high-blood-pressure:
+    fit: avoid
+    reason: Thermogenic stimulants sharply spike blood pressure.
+    source: https://www.fda.gov/drugs/medication-health-fraud/tainted-weight-loss-products
+  thyroid:
+    fit: avoid
+    reason: Some diet blends contain hidden thyroid hormones or stimulants that cause dangerous thyrotoxicosis.
+    source: https://www.fda.gov/drugs/medication-health-fraud/tainted-weight-loss-products
+  pregnancy:
+    fit: avoid
+    reason: Unsafe stimulants and potential hidden toxins threaten fetal health.
+    source: https://www.fda.gov/drugs/medication-health-fraud/tainted-weight-loss-products
+reviews:
+  likes:
+  - Short-term caffeine buzz before workouts.
+  complaints:
+  - Racing heart, sweating, insomnia, panic feelings and stomach cramps.
+  - Weight does not budge without diet changes, or crashes back when stopped.
+  sentiment: negative
+  sources:
+  - title: FDA - Tainted Weight Loss Products Alert Database
+    url: https://www.fda.gov/drugs/medication-health-fraud/tainted-weight-loss-products
+cautions:
+- Never buy weight-loss pills sold on social media or claiming "miracle" or "faster than prescription" results.
+- Check the FDA Tainted Products database before trusting any imported or proprietary-blend slimming capsule.
+sideEffects:
+  common:
+  - Racing heartbeat, jitters and anxiety
+  - Insomnia and nausea
+  - Elevated blood pressure
+  serious:
+  - Heart attack, stroke or dangerous heart rhythms
+  - Acute liver injury from herbal blends
+  - Exposure to banned hidden prescription drugs
+research:
+- title: FDA Medication Health Fraud - Tainted Weight Loss Products
+  year: 2024
+  finding: Ongoing FDA laboratory testing identifies hundreds of over-the-counter weight-loss supplements adulterated with banned drugs like sibutramine, fluoxetine and phenolphthalein.
+  url: https://www.fda.gov/drugs/medication-health-fraud/tainted-weight-loss-products
+media:
+  videos: []
+compare:
+- garcinia-cambogia
+- green-tea-extract
+- caffeine
+lastChecked: 2026-11

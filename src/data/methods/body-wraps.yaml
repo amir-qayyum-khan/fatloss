@@ -1,0 +1,82 @@
+name: Slimming body wraps and sauna belts
+aka:
+- Inch-loss wraps
+- Sweat belts and waist trainers
+category: fad
+summary: Wrapping the waist or body in tight plastic, herbal clay or heated sauna belts to sweat out inches. Causes temporary water loss only—zero body fat is burned and fluid returns when you drink.
+howItWorks:
+- Trapping heat and squeezing tissue pushes out sweat and shifts extracellular fluid temporarily.
+- Tape-measure inches shrink for a few hours solely from local water compression and sweating.
+- Body fat cells cannot be melted or sweated out through the skin.
+isNew: false
+status:
+  fda: not-applicable
+  ema: not-applicable
+  checked: 2026-11
+effect:
+  avgLossPct: 0
+  range: Zero body-fat loss; any tape-measure drop disappears within 24 hours after rehydrating
+  timeframe: A few hours (temporary)
+safety:
+  score: 3
+  reason: Mild wraps are mostly harmless waste of money, though prolonged tight waist-trainer corsets or heavy sauna sweating risk overheating, skin rashes and acid reflux.
+  source: https://www.ftc.gov/business-guidance/resources/gut-check-reference-guide-media-spotting-false-weight-loss-claims
+price:
+  minUsd: 25
+  maxUsd: 150
+  unit: one-time
+  drivers: Home sweat belts cost $20 to $40; spa herbal body wraps run $80 to $150+ per session.
+audience:
+  women:
+    fit: avoid
+    note: Does not burn fat; tight corsets squeeze organs and cause reflux, and heated wraps are unsafe in pregnancy.
+  men:
+    fit: avoid
+    note: Sweat loss is only water weight, not fat loss.
+  kids:
+    fit: avoid
+    note: Never use sweat suits, sauna belts or waist trainers on children.
+conditions:
+  hernia:
+    fit: avoid
+    reason: Tight compression belts raise intra-abdominal pressure and irritate hernias and acid reflux.
+    source: https://www.ftc.gov/business-guidance/resources/gut-check-reference-guide-media-spotting-false-weight-loss-claims
+  heart-disease:
+    fit: avoid
+    reason: Heat-induced dehydration and tight chest/belly compression strain the heart.
+    source: https://www.nhlbi.nih.gov/health/heart-healthy-living
+  pregnancy:
+    fit: avoid
+    reason: Overheating and abdominal compression are unsafe during pregnancy.
+    source: https://www.niddk.nih.gov/health-information/weight-management/healthy-eating-physical-activity-for-life/health-tips-for-pregnant-women
+reviews:
+  likes:
+  - Spa wraps can feel relaxing like a warm facial for skin.
+  complaints:
+  - Inches come straight back the next morning after drinking water.
+  - Sweat belts chafe skin, smell of rubber and restrict breathing during workouts.
+  sentiment: negative
+  sources:
+  - title: US Federal Trade Commission - Gut Check on False Weight-Loss Claims
+    url: https://www.ftc.gov/business-guidance/resources/gut-check-reference-guide-media-spotting-false-weight-loss-claims
+cautions:
+- Any product promising to "melt belly fat" through sweat, cream or plastic wrap violates basic human physiology.
+- Stop immediately if heated belts or tight corsets cause dizziness, numbness or shortness of breath.
+sideEffects:
+  common:
+  - Skin rash or heat irritation
+  - Acid reflux or shallow breathing from tight compression
+  serious:
+  - Heat exhaustion or dehydration in excessive sauna-suit workouts
+research:
+- title: US FTC Guidance on Weight-Loss Claims (Creams, Wraps and Sauna Belts)
+  year: 2022
+  finding: Regulatory science confirms topical wraps, gels and sweat belts cannot produce meaningful or lasting body-fat reduction without diet or exercise.
+  url: https://www.ftc.gov/business-guidance/resources/gut-check-reference-guide-media-spotting-false-weight-loss-claims
+media:
+  videos: []
+compare:
+- cryolipolysis
+- detox-teas
+- walking
+lastChecked: 2026-11

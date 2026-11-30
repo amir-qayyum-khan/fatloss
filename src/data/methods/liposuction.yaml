@@ -1,0 +1,92 @@
+name: Liposuction (cosmetic fat removal)
+aka:
+- Suction-assisted lipectomy
+- Cosmetic body sculpting
+category: fad
+summary: Cosmetic surgery that vacuums out fat under the skin in targeted spots. It is NOT a weight-loss or health treatment—studies prove it does not improve blood pressure, diabetes or heart risk.
+howItWorks:
+- A plastic surgeon inserts thin hollow tubes under the skin to suction out localized fat deposits.
+- Removes subcutaneous fat only, leaving deep visceral fat around internal organs untouched.
+- If calories stay unchanged afterward, fat tends to return in untreated body areas within a year.
+isNew: false
+status:
+  fda: approved
+  ema: approved
+  checked: 2026-11
+effect:
+  avgLossPct: 2
+  range: Typically removes 1 to 4 kg of cosmetic spot fat; weight often redistributes elsewhere within 12 months without lifestyle change
+  timeframe: Immediate (swelling resolves in 3 to 6 months)
+safety:
+  score: 2
+  reason: Real surgical risks including fluid imbalance, infection, blood clots, lidocaine toxicity and uneven skin contours; high-volume liposuction carries serious complication risks.
+  source: https://pubmed.ncbi.nlm.nih.gov/15201411/
+price:
+  minUsd: 3000
+  maxUsd: 10000
+  unit: one-time
+  drivers: Strictly cosmetic self-pay (never insured for weight loss); varies by number of body zones and anesthesia fees.
+audience:
+  women:
+    fit: careful
+    note: Cosmetic contouring only for adults already at a stable healthy weight; not a weight-loss or metabolic procedure.
+  men:
+    fit: careful
+    note: Cosmetic spot removal only; does not treat beer-belly visceral fat or obesity-related health risks.
+  kids:
+    fit: avoid
+    note: Cosmetic liposuction is not appropriate for weight management in children or adolescents.
+conditions:
+  type-2-diabetes:
+    fit: avoid
+    reason: Landmark NEJM testing proved large-volume liposuction does NOT improve insulin sensitivity or blood sugar.
+    source: https://pubmed.ncbi.nlm.nih.gov/15201411/
+  heart-disease:
+    fit: avoid
+    reason: Surgical anesthesia and fluid shifts add risk while delivering zero cardiovascular improvement.
+    source: https://pubmed.ncbi.nlm.nih.gov/15201411/
+  high-blood-pressure:
+    fit: avoid
+    reason: Studies confirm liposuction does not lower blood pressure.
+    source: https://pubmed.ncbi.nlm.nih.gov/15201411/
+  hernia:
+    fit: avoid
+    reason: Operating near an abdominal hernia risks perforating bowel protruding through the muscle wall.
+    source: https://pubmed.ncbi.nlm.nih.gov/15201411/
+  pregnancy:
+    fit: avoid
+    reason: Elective cosmetic surgery is never performed during pregnancy.
+    source: https://pubmed.ncbi.nlm.nih.gov/15201411/
+reviews:
+  likes:
+  - Reshapes stubborn localized pockets (hips, thighs, chin) in people already near target weight.
+  complaints:
+  - Weeks of bruising, swelling and tight compression garments.
+  - Lumpiness, skin rippling or fat returning around the upper belly and arms afterward.
+  sentiment: mixed
+  sources:
+  - title: NEJM Study - Absence of Effect of Liposuction on Insulin Action and Heart Risk
+    url: https://pubmed.ncbi.nlm.nih.gov/15201411/
+cautions:
+- Never confuse cosmetic liposuction with metabolic bariatric surgery; only bariatric surgery and diet/medicines lower visceral fat and health risks.
+- Use a board-certified plastic surgeon in an accredited facility; avoid large-volume outpatient bargain clinics.
+sideEffects:
+  common:
+  - Bruising, swelling and numbness for weeks
+  - Lumpy or uneven skin contours
+  serious:
+  - Blood clots or fat embolism
+  - Deep infection or internal organ puncture
+  - Severe fluid overload or lidocaine toxicity
+research:
+- title: Absence of an effect of liposuction on insulin action and risk factors for coronary heart disease (NEJM)
+  year: 2004
+  finding: Removing ~10 kg of subcutaneous fat by liposuction did not improve insulin sensitivity, blood pressure, cholesterol or inflammation markers.
+  url: https://pubmed.ncbi.nlm.nih.gov/15201411/
+media:
+  videos: []
+compare:
+- cryolipolysis
+- sleeve-gastrectomy
+- calorie-deficit
+lastChecked: 2026-11

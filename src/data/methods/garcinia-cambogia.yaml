@@ -1,0 +1,83 @@
+name: Garcinia cambogia
+aka:
+- Hydroxycitric acid (HCA)
+- Malabar tamarind extract
+category: supplement
+summary: A tropical fruit extract sold in diet pills. High-quality trials show less than 1 kg of weight loss (not meaningfully better than placebo), with rare reports of severe liver damage.
+howItWorks:
+- Claims to block an enzyme (citrate lyase) involved in making fat and to boost serotonin fullness signals.
+- In human randomized trials, actual weight loss is near zero.
+- Frequently bundled into multi-ingredient "fat burner" blends with undeclared stimulants.
+isNew: false
+status:
+  fda: not-approved
+  ema: not-approved
+  checked: 2026-11
+effect:
+  avgLossPct: 0.5
+  range: Under 1 kg difference vs placebo in pooled trials—no meaningful fat loss
+  timeframe: 8 to 12 weeks
+safety:
+  score: 1
+  reason: Little or no real benefit paired with documented cases of severe liver toxicity, liver failure and mania in case reports.
+  source: https://www.nccih.nih.gov/health/garcinia-cambogia
+price:
+  minUsd: 15
+  maxUsd: 50
+  unit: month
+  drivers: Sold widely online and in supplement shops, often via auto-ship subscription traps.
+audience:
+  women:
+    fit: avoid
+    note: Does not produce meaningful weight loss and carries liver injury risk.
+  men:
+    fit: avoid
+    note: Proven ineffective in rigorous human trials and linked to rare liver toxicity.
+  kids:
+    fit: avoid
+    note: Never give herbal diet supplements to children or adolescents.
+conditions:
+  type-2-diabetes:
+    fit: avoid
+    reason: No reliable weight or blood sugar benefit, with risk of liver harm and drug interactions.
+    source: https://www.nccih.nih.gov/health/garcinia-cambogia
+  heart-disease:
+    fit: avoid
+    reason: Multi-ingredient blends often hide stimulants; avoid unregulated weight-loss pills.
+    source: https://ods.od.nih.gov/factsheets/WeightLoss-HealthProfessional/
+  pregnancy:
+    fit: avoid
+    reason: Unsafe during pregnancy and breastfeeding.
+    source: https://www.nccih.nih.gov/health/garcinia-cambogia
+reviews:
+  likes:
+  - Cheap and heavily marketed with celebrity-style before-and-after ads.
+  complaints:
+  - Almost everyone reports zero real weight loss.
+  - Headaches, nausea and shady recurring billing from online sellers.
+  sentiment: negative
+  sources:
+  - title: NCCIH - Garcinia Cambogia Fact Sheet
+    url: https://www.nccih.nih.gov/health/garcinia-cambogia
+cautions:
+- Avoid products making rapid weight-loss claims or sold with free-trial auto-billing.
+- Stop immediately if you feel nauseous, unusually tired, or notice yellow eyes/skin.
+sideEffects:
+  common:
+  - Headache and nausea
+  - Digestive upset
+  serious:
+  - Acute liver injury and rare liver failure requiring transplant
+  - Mania or serotonin interactions reported with SSRI antidepressants
+research:
+- title: NCCIH and NIH ODS Systematic Review of Garcinia Cambogia
+  year: 2024
+  finding: Well-controlled trials found little or no weight loss over placebo, while NIH LiverTox and NCCIH document rare severe hepatotoxicity cases.
+  url: https://www.nccih.nih.gov/health/garcinia-cambogia
+media:
+  videos: []
+compare:
+- fat-burner-pills
+- cla-supplement
+- calorie-deficit
+lastChecked: 2026-11

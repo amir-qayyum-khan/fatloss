@@ -1,0 +1,86 @@
+name: Fiber and psyllium husk
+aka:
+- Psyllium fiber
+- Soluble fiber supplements
+category: supplement
+summary: Soluble fiber powder or capsules taken with water before meals. Produces very small weight loss (about 1% to 2%), while safely improving fullness, cholesterol and regularity.
+howItWorks:
+- Absorbs water in the stomach to form a thick gel that slows digestion slightly.
+- Helps you feel full a bit sooner and blunts blood sugar spikes after meals.
+- Binds bile acids in the gut, modestly lowering LDL cholesterol.
+isNew: false
+status:
+  fda: not-applicable
+  ema: not-applicable
+  checked: 2026-11
+effect:
+  avgLossPct: 1.5
+  range: Typically 1 to 2 kg over 3 to 6 months in trials—a small helper, not a stand-alone weight-loss tool
+  timeframe: 12 to 24 weeks
+safety:
+  score: 4
+  reason: Mild gas and bloating are common early on; must always be taken with a full glass of water to prevent choking or bowel blockage.
+  source: https://ods.od.nih.gov/factsheets/WeightLoss-HealthProfessional/
+price:
+  minUsd: 10
+  maxUsd: 30
+  unit: month
+  drivers: Plain psyllium husk powder is inexpensive; flavored capsules or branded mixes cost more.
+audience:
+  women:
+    fit: best
+    note: Safe fiber boost for fullness and regularity; ask a clinician before starting new supplements in pregnancy.
+  men:
+    fit: best
+    note: Helpful addition for cholesterol, blood sugar and satiety alongside balanced meals.
+  kids:
+    fit: careful
+    note: Whole food fiber (oats, beans, fruit, vegetables) is preferred first; use supplements only on a doctor's advice.
+conditions:
+  type-2-diabetes:
+    fit: best
+    reason: Soluble fiber before meals modestly lowers post-meal blood sugar and A1C.
+    source: https://www.niddk.nih.gov/health-information/diabetes/overview/diet-eating-physical-activity
+  heart-disease:
+    fit: best
+    reason: Psyllium husk reliably lowers LDL ("bad") cholesterol by about 5% to 10%.
+    source: https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods
+  kidney-stones:
+    fit: careful
+    reason: Must drink plenty of extra water with fiber supplements to avoid dehydration or constipation.
+    source: https://www.niddk.nih.gov/health-information/urologic-diseases/kidney-stones/eating-diet-nutrition
+  pregnancy:
+    fit: careful
+    reason: Psyllium is generally safe for constipation in pregnancy, though whole foods come first; check with your obstetrician.
+    source: https://www.niddk.nih.gov/health-information/weight-management/healthy-eating-physical-activity-for-life/health-tips-for-pregnant-women
+reviews:
+  likes:
+  - Cheap, helps ease constipation on low-carb or GLP-1 plans, and takes the edge off hunger.
+  - Improves cholesterol labs noticeably.
+  complaints:
+  - Chalky or thick texture if not stirred and drunk right away.
+  - Bloating and gas if starting too quickly without enough water.
+  sentiment: positive
+  sources:
+  - title: NIH Office of Dietary Supplements - Weight Loss Fact Sheet
+    url: https://ods.od.nih.gov/factsheets/WeightLoss-HealthProfessional/
+cautions:
+- Always mix with at least 240 ml (8 oz) of water and drink immediately; dry or poorly mixed fiber can swell in the throat.
+- Take prescription medicines 1 to 2 hours apart from psyllium so it does not block absorption.
+sideEffects:
+  common:
+  - Bloating, gas or mild belly cramps
+  serious:
+  - Esophageal or bowel blockage if taken without adequate water
+research:
+- title: NIH ODS Review of Dietary Fiber Supplements for Weight Loss
+  year: 2024
+  finding: Soluble fiber supplements yield small average weight reductions (~1 to 2 kg) while offering proven benefits for LDL cholesterol and satiety.
+  url: https://ods.od.nih.gov/factsheets/WeightLoss-HealthProfessional/
+media:
+  videos: []
+compare:
+- plant-based-diet
+- calorie-deficit
+- berberine
+lastChecked: 2026-11

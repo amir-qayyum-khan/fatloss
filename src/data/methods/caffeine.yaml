@@ -1,0 +1,87 @@
+name: Caffeine
+aka:
+- Coffee or caffeine tablets
+- Pre-workout caffeine
+category: supplement
+summary: Plain black coffee, unsweetened tea or mild caffeine temporarily curbs appetite slightly and adds a tiny energy boost. Alone it gives minimal weight loss (under 1% to 2%).
+howItWorks:
+- Mildly increases alertness and exercise effort during workouts.
+- Temporarily raises resting calorie burn by roughly 50 to 100 kcal a day, though tolerance builds quickly.
+- Replacing sugary coffee drinks with plain black coffee cuts hundreds of liquid calories.
+isNew: false
+status:
+  fda: not-applicable
+  ema: not-applicable
+  checked: 2026-11
+effect:
+  avgLossPct: 1
+  range: Typically under 1% to 2% over months; tolerance blunts the small metabolic boost within weeks
+  timeframe: 4 to 12 weeks
+safety:
+  score: 4
+  reason: Moderate coffee/tea (up to ~400 mg caffeine/day in healthy adults) is safe; high-dose pills or energy drinks risk rapid heartbeat, anxiety and insomnia.
+  source: https://ods.od.nih.gov/factsheets/WeightLoss-HealthProfessional/
+price:
+  minUsd: 5
+  maxUsd: 30
+  unit: month
+  drivers: Home-brewed black coffee or tea is cheap; coffeehouse specialty drinks add sugar and cost much more.
+audience:
+  women:
+    fit: careful
+    note: Safe in moderate amounts for healthy adults; limit caffeine carefully during pregnancy (commonly under 200 mg/day).
+  men:
+    fit: careful
+    note: Fine in moderate coffee/tea amounts; avoid concentrated caffeine powders or excessive energy drinks.
+  kids:
+    fit: avoid
+    note: Pediatric guidelines advise against caffeine supplements and energy drinks for children and teens.
+conditions:
+  heart-disease:
+    fit: careful
+    reason: Excess caffeine can trigger palpitations or heart rhythm issues in susceptible patients.
+    source: https://ods.od.nih.gov/factsheets/WeightLoss-HealthProfessional/
+  high-blood-pressure:
+    fit: careful
+    reason: Caffeine causes short-term blood pressure spikes; avoid high doses if blood pressure is uncontrolled.
+    source: https://www.nhlbi.nih.gov/health/high-blood-pressure
+  kidney-stones:
+    fit: careful
+    reason: Moderate coffee is generally fine, though balance with plenty of plain water.
+    source: https://www.niddk.nih.gov/health-information/urologic-diseases/kidney-stones/eating-diet-nutrition
+  pregnancy:
+    fit: careful
+    reason: Keep total daily caffeine low (ask your obstetrician; usually 200 mg/day limit) and do not use caffeine for weight loss.
+    source: https://ods.od.nih.gov/factsheets/WeightLoss-HealthProfessional/
+reviews:
+  likes:
+  - Helps morning energy and workout motivation.
+  - Switching sugary lattes to black coffee saves easy calories.
+  complaints:
+  - Afternoon caffeine wrecks sleep, which actually hurts weight loss.
+  - Jitters, heartburn or tolerance after a couple of weeks.
+  sentiment: mixed
+  sources:
+  - title: NIH ODS - Weight Loss Fact Sheet (Caffeine)
+    url: https://ods.od.nih.gov/factsheets/WeightLoss-HealthProfessional/
+cautions:
+- Stop caffeine 8 to 10 hours before bedtime so poor sleep does not raise hunger hormones.
+- Never use bulk pure caffeine powders, which can cause fatal overdoses from tiny measuring errors.
+sideEffects:
+  common:
+  - Jitteriness, anxiety or acid reflux
+  - Insomnia if taken late in the day
+  serious:
+  - Rapid or irregular heartbeat and high blood pressure at high doses
+research:
+- title: NIH ODS Fact Sheet - Caffeine for Weight Loss
+  year: 2024
+  finding: Caffeine produces very modest, short-lived increases in energy expenditure and minimal standalone weight loss once tolerance develops.
+  url: https://ods.od.nih.gov/factsheets/WeightLoss-HealthProfessional/
+media:
+  videos: []
+compare:
+- sleep-improvement
+- green-tea-extract
+- fat-burner-pills
+lastChecked: 2026-11

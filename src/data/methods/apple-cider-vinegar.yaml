@@ -1,0 +1,88 @@
+name: Apple cider vinegar
+aka:
+- ACV
+- Diluted vinegar before meals
+category: supplement
+summary: A tablespoon of vinegar diluted in water before meals. Small short trials hint at 1 to 2 kg loss over 12 weeks, but strong proof is lacking and acid can harm tooth enamel.
+howItWorks:
+- Acetic acid slows stomach emptying slightly and blunts blood sugar spikes after starchy meals.
+- Mild nausea or tartness may reduce appetite briefly for some people.
+- Effects on actual body fat are very small without broader diet changes.
+isNew: false
+status:
+  fda: not-applicable
+  ema: not-applicable
+  checked: 2026-11
+effect:
+  avgLossPct: 1.5
+  range: Typically 1 to 2 kg over 12 weeks in small trials; larger claims in social-media studies have faced scientific retraction or scrutiny
+  timeframe: 12 weeks
+safety:
+  score: 4
+  reason: Generally safe in small culinary amounts when well diluted in water; undiluted shots burn throat tissue, wear down tooth enamel and can interact with insulin or diuretics.
+  source: https://pubmed.ncbi.nlm.nih.gov/19661687/
+price:
+  minUsd: 5
+  maxUsd: 20
+  unit: month
+  drivers: Liquid grocery apple cider vinegar is very cheap; commercial ACV gummies cost more and often add sugar.
+audience:
+  women:
+    fit: careful
+    note: Fine as salad dressing or well-diluted culinary vinegar; unproven as a weight-loss remedy.
+  men:
+    fit: careful
+    note: Minor blood sugar helper at best; do not expect meaningful fat loss from vinegar alone.
+  kids:
+    fit: avoid
+    note: No reason to give acidic vinegar weight-loss shots or diet gummies to children.
+conditions:
+  type-2-diabetes:
+    fit: careful
+    reason: Can slightly blunt post-meal blood sugar spikes, so watch for additive low blood sugar if on insulin; slow stomach emptying worsens gastroparesis.
+    source: https://pubmed.ncbi.nlm.nih.gov/19661687/
+  type-1-diabetes:
+    fit: careful
+    reason: Slowing stomach emptying can misalign rapid-acting insulin timing in type 1 diabetes.
+    source: https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/low-blood-glucose-hypoglycemia
+  kidney-stones:
+    fit: careful
+    reason: Large daily amounts of vinegar can strain potassium balance in people with kidney disease.
+    source: https://www.niddk.nih.gov/health-information/urologic-diseases/kidney-stones/eating-diet-nutrition
+  pregnancy:
+    fit: careful
+    reason: Normal pasteurized vinegar in food is safe; avoid unpasteurized vinegar and skip unproven supplement doses.
+    source: https://www.niddk.nih.gov/health-information/weight-management/healthy-eating-physical-activity-for-life/health-tips-for-pregnant-women
+reviews:
+  likes:
+  - Cheap, easy to add as a salad dressing or diluted before carb-heavy meals.
+  - Some users notice flatter post-meal blood sugar curves.
+  complaints:
+  - Sharp sour taste, throat irritation and heartburn.
+  - Tooth sensitivity when drunk daily without rinsing.
+  sentiment: mixed
+  sources:
+  - title: Kondo et al. Vinegar Intake Trial (Bioscience, Biotechnology, and Biochemistry)
+    url: https://pubmed.ncbi.nlm.nih.gov/19661687/
+cautions:
+- Never drink apple cider vinegar straight; always dilute 1 tablespoon in a full glass of water or use it in salad dressing.
+- Rinse your mouth with plain water afterward to protect tooth enamel.
+sideEffects:
+  common:
+  - Heartburn or nausea
+  - Tooth enamel erosion if sipped undiluted
+  serious:
+  - Throat burns from concentrated vinegar pills or straight shots
+  - Low potassium with excessive long-term intake
+research:
+- title: Vinegar intake reduces body weight, body fat mass, and serum triglyceride levels in obese Japanese subjects
+  year: 2009
+  finding: Daily diluted vinegar produced ~1.2 to 1.9 kg weight reduction over 12 weeks compared with placebo, though effects disappeared shortly after stopping.
+  url: https://pubmed.ncbi.nlm.nih.gov/19661687/
+media:
+  videos: []
+compare:
+- fiber-psyllium
+- berberine
+- portion-control
+lastChecked: 2026-11

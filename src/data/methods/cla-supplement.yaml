@@ -1,0 +1,81 @@
+name: CLA (conjugated linoleic acid)
+aka:
+- CLA softgels
+- Safflower-derived fatty acid supplement
+category: supplement
+summary: A fatty-acid pill marketed to burn fat and keep muscle. Meta-analyses show roughly 0.5 to 1 kg of weight loss over months, while raising insulin resistance and stomach upset concerns.
+howItWorks:
+- Marketed to increase fat breakdown in fat cells slightly.
+- In human studies, average fat loss over 6 months is about half a kilogram—barely measurable.
+- Animal-study hype has not translated into meaningful human weight loss.
+isNew: false
+status:
+  fda: not-approved
+  ema: not-approved
+  checked: 2026-11
+effect:
+  avgLossPct: 0.8
+  range: About 0.5 to 1.3 kg over 6 months compared with placebo—not clinically meaningful
+  timeframe: 12 to 24 weeks
+safety:
+  score: 3
+  reason: Digestive upset is common, and some trials observed worsened insulin resistance, liver fat buildup and lower HDL cholesterol.
+  source: https://ods.od.nih.gov/factsheets/WeightLoss-HealthProfessional/
+price:
+  minUsd: 15
+  maxUsd: 40
+  unit: month
+  drivers: Softgel bottles cost $15 to $40 per month for minimal effect.
+audience:
+  women:
+    fit: careful
+    note: Minimal benefit for the cost; avoid in pregnancy and breastfeeding.
+  men:
+    fit: careful
+    note: Negligible fat loss in human trials; focus on protein and strength training instead.
+  kids:
+    fit: avoid
+    note: Not recommended for children or adolescents.
+conditions:
+  type-2-diabetes:
+    fit: avoid
+    reason: Some CLA isomers have been shown to worsen insulin sensitivity and raise fasting blood sugar.
+    source: https://ods.od.nih.gov/factsheets/WeightLoss-HealthProfessional/
+  heart-disease:
+    fit: careful
+    reason: Mixed effects on HDL cholesterol and inflammation markers; not recommended for heart patients.
+    source: https://ods.od.nih.gov/factsheets/WeightLoss-HealthProfessional/
+  pregnancy:
+    fit: avoid
+    reason: Safety is unproven in pregnancy and breastfeeding.
+    source: https://ods.od.nih.gov/factsheets/WeightLoss-HealthProfessional/
+reviews:
+  likes:
+  - Non-stimulant (does not cause caffeine jitters).
+  complaints:
+  - Large softgels often cause burps, loose stools or stomach discomfort.
+  - Barely noticeable change on the scale even after months of taking pills.
+  sentiment: negative
+  sources:
+  - title: NIH ODS - Weight Loss Fact Sheet (CLA)
+    url: https://ods.od.nih.gov/factsheets/WeightLoss-HealthProfessional/
+cautions:
+- Skip CLA if you have prediabetes, type 2 diabetes or fatty liver disease.
+sideEffects:
+  common:
+  - Stomach upset, diarrhea and nausea
+  - Fatigue
+  serious:
+  - Worsened insulin resistance and elevated inflammatory markers in some studies
+research:
+- title: NIH ODS Review of Conjugated Linoleic Acid for Weight Loss
+  year: 2024
+  finding: Long-term studies show small fat losses (~0.7 kg over 6 months) paired with potential adverse metabolic effects on insulin sensitivity and blood lipids.
+  url: https://ods.od.nih.gov/factsheets/WeightLoss-HealthProfessional/
+media:
+  videos: []
+compare:
+- strength-training
+- garcinia-cambogia
+- fiber-psyllium
+lastChecked: 2026-11

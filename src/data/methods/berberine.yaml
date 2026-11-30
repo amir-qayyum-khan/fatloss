@@ -1,0 +1,92 @@
+name: Berberine
+aka:
+- Nature's Ozempic (social media nickname)
+- Plant alkaloid supplement
+category: supplement
+summary: A bitter plant compound sold as a supplement. Despite the "nature's Ozempic" nickname, it does NOT work like GLP-1 shots—studies show modest blood sugar help and only ~2 kg weight loss.
+howItWorks:
+- Activates an energy enzyme (AMPK) inside cells, modestly improving insulin sensitivity and liver sugar output.
+- Does not strongly copy GLP-1 gut hormones or produce 15% weight loss.
+- Often causes mild stomach cramping or loose stools, and supplement quality varies widely by brand.
+isNew: false
+status:
+  fda: not-approved
+  ema: not-approved
+  checked: 2026-11
+effect:
+  avgLossPct: 2
+  range: Typically 1 to 2.5 kg in small short-term reviews; far weaker than prescription GLP-1 medicines
+  timeframe: 8 to 24 weeks
+safety:
+  score: 3
+  reason: Stomach upset is common, supplements lack strict FDA pre-market testing for purity, and berberine interacts with liver enzymes (CYP) and diabetes or blood-pressure drugs.
+  source: https://www.nccih.nih.gov/health/berberine-and-weight-loss-what-you-need-to-know
+price:
+  minUsd: 20
+  maxUsd: 55
+  unit: month
+  drivers: Capsule prices vary across supplement brands; look for third-party testing (USP, NSF or ConsumerLab) if used.
+audience:
+  women:
+    fit: careful
+    note: Strictly avoid during pregnancy and breastfeeding; ask a doctor if trying to conceive or taking PCOS medicines.
+  men:
+    fit: careful
+    note: Modest blood-sugar/lipid supplement at best; not a true substitute for GLP-1 medications or diet changes.
+  kids:
+    fit: avoid
+    note: Unsafe in newborns and not studied or recommended for weight loss in children.
+conditions:
+  type-2-diabetes:
+    fit: careful
+    reason: Can lower blood sugar slightly; combining with metformin or insulin risks low blood sugar and gut upset, so ask your doctor first.
+    source: https://www.nccih.nih.gov/health/berberine-and-weight-loss-what-you-need-to-know
+  pcos:
+    fit: careful
+    reason: Small studies tested berberine for insulin resistance in PCOS, though metformin and lifestyle have far stronger safety data.
+    source: https://www.nccih.nih.gov/health/berberine-and-weight-loss-what-you-need-to-know
+  heart-disease:
+    fit: careful
+    reason: Interacts with liver enzymes that process statins, blood thinners and blood-pressure drugs; review with a pharmacist.
+    source: https://www.nccih.nih.gov/health/berberine-and-weight-loss-what-you-need-to-know
+  high-blood-pressure:
+    fit: careful
+    reason: Can mildly lower blood pressure and interact with calcium-channel blockers or beta-blockers.
+    source: https://www.nccih.nih.gov/health/berberine-and-weight-loss-what-you-need-to-know
+  pregnancy:
+    fit: avoid
+    reason: Berberine can cross the placenta and harm a fetus or cause jaundice in newborns; never use in pregnancy or breastfeeding.
+    source: https://www.nccih.nih.gov/health/berberine-and-weight-loss-what-you-need-to-know
+reviews:
+  likes:
+  - Mild improvements in fasting blood sugar and cholesterol for some users.
+  - Available over the counter without a prescription.
+  complaints:
+  - Cramping, diarrhea, constipation and bitter burps.
+  - Disappointing weight loss compared with viral "nature's Ozempic" hype.
+  sentiment: mixed
+  sources:
+  - title: NCCIH - Berberine and Weight Loss, What You Need to Know
+    url: https://www.nccih.nih.gov/health/berberine-and-weight-loss-what-you-need-to-know
+cautions:
+- Do not take with prescription medicines without checking drug interactions with your doctor or pharmacist.
+- Never use during pregnancy or while breastfeeding.
+sideEffects:
+  common:
+  - Stomach cramps, gas or nausea
+  - Diarrhea or constipation
+  serious:
+  - Drug interactions raising or lowering levels of statins, blood thinners or transplant drugs
+  - Low blood sugar when stacked with diabetes medicines
+research:
+- title: NCCIH Evidence Summary - Berberine and Weight Loss
+  year: 2024
+  finding: Small, mostly short-term studies suggest roughly 2 kg average weight reduction; NCCIH notes strong evidence is lacking and drug interactions require caution.
+  url: https://www.nccih.nih.gov/health/berberine-and-weight-loss-what-you-need-to-know
+media:
+  videos: []
+compare:
+- metformin
+- semaglutide
+- fiber-psyllium
+lastChecked: 2026-11

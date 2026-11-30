@@ -1,0 +1,88 @@
+name: Cryolipolysis (fat freezing)
+aka:
+- CoolSculpting
+- Non-surgical body contouring
+category: fad
+summary: A cosmetic clinic device that freezes small pockets of pinchable fat (like love handles). Removes ~20% of fat thickness in the treated spot, NOT whole-body weight or visceral fat.
+howItWorks:
+- A suction applicator cools targeted under-skin fat cells to near-freezing for 35 to 60 minutes.
+- Frozen fat cells die gradually and are cleared by the body over 2 to 3 months.
+- Shapes localized bulges without improving overall weight, blood sugar or heart health.
+isNew: false
+status:
+  fda: approved
+  ema: approved
+  checked: 2026-11
+effect:
+  avgLossPct: 0
+  range: About 20% to 25% fat-layer reduction in the treated small spot only; near 0% total body-weight change
+  timeframe: 2 to 4 months
+safety:
+  score: 3
+  reason: Temporary numbness, bruising and cramping are common; rare paradoxical adipose hyperplasia (PAH) causes a firm, enlarged fat lump needing surgery to remove.
+  source: https://pubmed.ncbi.nlm.nih.gov/25884505/
+price:
+  minUsd: 1500
+  maxUsd: 4000
+  unit: one-time
+  drivers: Cosmetic self-pay only (never covered by insurance), priced per applicator cycle and body area ($600 to $1,500+ per area, often needing 2 to 4 sessions).
+audience:
+  women:
+    fit: careful
+    note: Cosmetic spot-contouring only for adults near their goal weight; not a weight-loss method and avoid in pregnancy.
+  men:
+    fit: careful
+    note: Cosmetic contouring only (e.g., flanks or under-chin); does not reduce deep visceral belly fat or health risks.
+  kids:
+    fit: avoid
+    note: Cosmetic body-contouring devices are not intended for children or teens.
+conditions:
+  type-2-diabetes:
+    fit: avoid
+    reason: Removing small under-skin fat pockets does not improve insulin resistance or blood sugar.
+    source: https://pubmed.ncbi.nlm.nih.gov/25884505/
+  heart-disease:
+    fit: avoid
+    reason: Offers zero cardiovascular or visceral-fat health benefit.
+    source: https://pubmed.ncbi.nlm.nih.gov/25884505/
+  hernia:
+    fit: avoid
+    reason: Strong vacuum suction applicators must never be placed over an abdominal or groin hernia.
+    source: https://pubmed.ncbi.nlm.nih.gov/25884505/
+  pregnancy:
+    fit: avoid
+    reason: Elective cosmetic fat-freezing is contraindicated during pregnancy.
+    source: https://pubmed.ncbi.nlm.nih.gov/25884505/
+reviews:
+  likes:
+  - No needles, anesthesia or surgical scars for stubborn small pockets.
+  - Back to normal errands the same afternoon.
+  complaints:
+  - High price for subtle cosmetic changes that disappear if you gain weight.
+  - Sharp nerve tingling for weeks after treatment, plus fear of rare PAH firm fat lumps.
+  sentiment: mixed
+  sources:
+  - title: Systematic review of cryolipolysis safety and efficacy (Plastic and Reconstructive Surgery)
+    url: https://pubmed.ncbi.nlm.nih.gov/25884505/
+cautions:
+- Understand upfront that cryolipolysis is cosmetic shaping, NOT a weight-loss or health treatment.
+- Ask your provider specifically about the risk and correction policy for paradoxical adipose hyperplasia (PAH).
+sideEffects:
+  common:
+  - Temporary redness, bruising and swelling
+  - Numbness, tingling or aching for 1 to 4 weeks
+  serious:
+  - Paradoxical adipose hyperplasia (PAH)—a firm, permanent enlargement of fat at the treated spot needing liposuction
+  - Rare cold burns (frostbite) if gel pads fail
+research:
+- title: Safety and efficacy of cryolipolysis - A systematic review of available literature
+  year: 2015
+  finding: Fat-layer thickness fell by ~15% to 28% in treated localized areas with no significant change in overall body weight or blood lipids.
+  url: https://pubmed.ncbi.nlm.nih.gov/25884505/
+media:
+  videos: []
+compare:
+- liposuction
+- body-wraps
+- calorie-deficit
+lastChecked: 2026-11

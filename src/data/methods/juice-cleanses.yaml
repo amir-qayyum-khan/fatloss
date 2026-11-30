@@ -1,0 +1,89 @@
+name: Juice cleanses
+aka:
+- Liquid juice fasts
+- 3-to-7 day juice detoxes
+category: fad
+summary: Drinking only fruit and vegetable juices for several days while eating no solid food. Drops water and glycogen weight fast, then rebounds once normal eating resumes, with high sugar load.
+howItWorks:
+- Cuts solid food, protein and fiber out for 3 to 7 days, slashing calories sharply.
+- Initial scale drop comes mostly from water, gut contents and muscle glycogen—not lasting fat loss.
+- Stripping out whole-fruit fiber lets fruit sugar spike blood glucose rapidly.
+isNew: false
+status:
+  fda: not-applicable
+  ema: not-applicable
+  checked: 2026-11
+effect:
+  avgLossPct: 1
+  range: Rapid 2 to 4 kg water/glycogen drop during the fast that typically returns within a week or two
+  timeframe: 3 to 7 days
+safety:
+  score: 2
+  reason: Lacks protein, healthy fats and fiber; causes blood sugar spikes, fatigue and muscle loss, and high-oxalate green juices have caused acute kidney injury.
+  source: https://www.nccih.nih.gov/health/detoxes-and-cleanses-what-you-need-to-know
+price:
+  minUsd: 60
+  maxUsd: 300
+  unit: one-time
+  drivers: Commercial cold-pressed 3-to-7 day juice cleanse boxes cost $100 to $300; homemade juicing costs less.
+audience:
+  women:
+    fit: avoid
+    note: Unbalanced crash fast that loses water and muscle rather than lasting fat; unsafe in pregnancy.
+  men:
+    fit: avoid
+    note: Deprives the body of protein and causes rebound hunger once finished.
+  kids:
+    fit: avoid
+    note: Fasting on juice is unsafe for growing children and teens.
+conditions:
+  type-2-diabetes:
+    fit: avoid
+    reason: Concentrated fruit juices spike blood sugar sharply while diabetes drugs risk dangerous lows without solid meals.
+    source: https://www.nccih.nih.gov/health/detoxes-and-cleanses-what-you-need-to-know
+  type-1-diabetes:
+    fit: avoid
+    reason: Liquid sugar swings and lack of protein/fat make insulin dosing hazardous.
+    source: https://www.nccih.nih.gov/health/detoxes-and-cleanses-what-you-need-to-know
+  kidney-stones:
+    fit: avoid
+    reason: Concentrated spinach, beet and celery juices pack huge oxalate loads linked to kidney stone attacks and acute oxalate nephropathy.
+    source: https://www.nccih.nih.gov/health/detoxes-and-cleanses-what-you-need-to-know
+  pregnancy:
+    fit: avoid
+    reason: Nutrient-poor liquid fasts are unsafe during pregnancy, and unpasteurized juices carry infection risk.
+    source: https://www.nccih.nih.gov/health/detoxes-and-cleanses-what-you-need-to-know
+reviews:
+  likes:
+  - Short-term feeling of "resetting" after heavy holiday meals.
+  - Convenient pre-bottled drinks for a few days.
+  complaints:
+  - Intense hunger, headaches, cold hands, brain fog and diarrhea.
+  - Expensive, and every lost pound returns as soon as solid food restarts.
+  sentiment: negative
+  sources:
+  - title: NCCIH - Detoxes and Cleanses
+    url: https://www.nccih.nih.gov/health/detoxes-and-cleanses-what-you-need-to-know
+cautions:
+- Eating whole vegetables and fruit gives you filling fiber, far less blood sugar spike and much lower cost.
+- Never drink large daily amounts of raw spinach/beet juices if you have any history of kidney stones or kidney disease.
+sideEffects:
+  common:
+  - Fatigue, dizziness and headaches
+  - Hunger and irritability
+  - Loose stools
+  serious:
+  - Acute kidney injury from high-oxalate juices
+  - Severe blood sugar swings
+research:
+- title: NCCIH Review of Juice Cleanses and Detox Diets
+  year: 2023
+  finding: Very-low-calorie juice fasts lead to temporary water weight loss and quick regain, with documented cases of oxalate kidney injury from concentrated green juices.
+  url: https://www.nccih.nih.gov/health/detoxes-and-cleanses-what-you-need-to-know
+media:
+  videos: []
+compare:
+- detox-teas
+- plant-based-diet
+- calorie-deficit
+lastChecked: 2026-11

@@ -1,0 +1,83 @@
+name: Green tea extract
+aka:
+- EGCG supplements
+- Concentrated green tea pills
+category: supplement
+summary: Concentrated catechin (EGCG) and caffeine pills from green tea. Weight loss is tiny (about 1 kg or less), while high-dose extract pills carry a rare risk of serious liver injury.
+howItWorks:
+- Catechins and caffeine slightly raise daily calorie burn by a few dozen calories.
+- Brewed green tea is a safe zero-calorie drink, whereas concentrated extract pills deliver much higher chemical doses.
+- Clinical trials show minimal, inconsistent impact on body weight.
+isNew: false
+status:
+  fda: not-approved
+  ema: not-approved
+  checked: 2026-11
+effect:
+  avgLossPct: 1
+  range: Typically 0 to 1.5 kg over 12 weeks—usually too small to notice clinically
+  timeframe: 12 weeks
+safety:
+  score: 2
+  reason: Brewed tea is safe, but concentrated green tea extract pills have caused rare cases of acute liver damage, especially when taken fasting.
+  source: https://ods.od.nih.gov/factsheets/WeightLoss-HealthProfessional/
+price:
+  minUsd: 10
+  maxUsd: 35
+  unit: month
+  drivers: Capsule supplements vary by brand; plain brewed tea bags cost pennies.
+audience:
+  women:
+    fit: careful
+    note: Stick to brewed green tea as a low-calorie drink rather than high-dose extract pills; avoid extracts in pregnancy.
+  men:
+    fit: careful
+    note: Concentrated extract capsules offer almost no weight loss while risking liver irritation.
+  kids:
+    fit: avoid
+    note: Concentrated caffeinated herbal extracts are not appropriate for children or teens.
+conditions:
+  heart-disease:
+    fit: careful
+    reason: Caffeinated extracts can raise heart rate and blood pressure or interact with blood thinners and heart drugs.
+    source: https://www.nccih.nih.gov/health/green-tea
+  high-blood-pressure:
+    fit: careful
+    reason: Caffeine content in extracts can temporarily raise blood pressure.
+    source: https://ods.od.nih.gov/factsheets/WeightLoss-HealthProfessional/
+  pregnancy:
+    fit: avoid
+    reason: Concentrated extracts and excess caffeine are not safe during pregnancy.
+    source: https://www.nccih.nih.gov/health/green-tea
+reviews:
+  likes:
+  - Brewed green tea is refreshing and replaces sugary sodas.
+  - Some people notice a mild caffeine energy lift.
+  complaints:
+  - Weight-loss pills made virtually no difference on the scale.
+  - Stomach upset or jitteriness when taken on an empty stomach.
+  sentiment: negative
+  sources:
+  - title: NIH ODS - Weight Loss Supplements Fact Sheet
+    url: https://ods.od.nih.gov/factsheets/WeightLoss-HealthProfessional/
+cautions:
+- Stop immediately and seek medical care if you notice dark urine, yellowing skin/eyes or upper belly pain.
+- Plain brewed green tea (1 to 3 cups daily) is far safer than concentrated extract capsules.
+sideEffects:
+  common:
+  - Stomach nausea when taken without food
+  - Jitteriness or poor sleep from caffeine
+  serious:
+  - Rare acute liver injury (hepatotoxicity) from high-dose extracts
+research:
+- title: NIH ODS & NCCIH Evidence Summary on Green Tea Extract for Weight Loss
+  year: 2024
+  finding: Meta-analyses show green tea preparations produce statistically tiny, clinically unimportant weight loss (~0.2 to 1.5 kg), while concentrated extracts carry rare hepatotoxicity warnings.
+  url: https://ods.od.nih.gov/factsheets/WeightLoss-HealthProfessional/
+media:
+  videos: []
+compare:
+- caffeine
+- fat-burner-pills
+- calorie-deficit
+lastChecked: 2026-11

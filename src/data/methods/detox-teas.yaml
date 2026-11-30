@@ -1,0 +1,92 @@
+name: Detox and laxative teas
+aka:
+- Skinny teas and teatoxes
+- Senna herbal slimming teas
+category: fad
+summary: Herbal teas spiked with laxatives (like senna) and diuretics. They flush out water and stool—not body fat—causing cramping, dehydration and rebound weight within days.
+howItWorks:
+- Senna irritates the colon lining to force bowel movements; herbs like dandelion pull out water.
+- Scale drops come from lost water and waste, while body fat stays unchanged.
+- Some imported slimming teas have been caught with hidden prescription stimulants.
+isNew: false
+status:
+  fda: not-approved
+  ema: not-approved
+  checked: 2026-11
+effect:
+  avgLossPct: 0
+  range: Temporary water and stool loss only; zero proven lasting body-fat reduction
+  timeframe: 1 to 2 weeks (rebounds immediately)
+safety:
+  score: 1
+  reason: Frequent painful cramps, diarrhea and dehydration; chronic laxative use harms potassium balance, weakens bowel function and can interfere with birth control pills.
+  source: https://www.nccih.nih.gov/health/detoxes-and-cleanses-what-you-need-to-know
+price:
+  minUsd: 20
+  maxUsd: 60
+  unit: month
+  drivers: Social-media "teatox" kits charge $25 to $60 a month for cheap laxative herbs.
+audience:
+  women:
+    fit: avoid
+    note: Unsafe and ineffective; severe diarrhea can reduce absorption of oral contraceptive pills, and senna is unsafe in pregnancy.
+  men:
+    fit: avoid
+    note: Causes dehydration and cramps without burning fat.
+  kids:
+    fit: avoid
+    note: Laxative teas are dangerous for children and teens and linked with disordered-eating harm.
+conditions:
+  type-2-diabetes:
+    fit: avoid
+    reason: Dehydration and electrolyte shifts stress kidneys and worsen blood sugar stability.
+    source: https://www.nccih.nih.gov/health/detoxes-and-cleanses-what-you-need-to-know
+  type-1-diabetes:
+    fit: avoid
+    reason: Diarrhea and dehydration can trigger dangerous ketoacidosis in type 1 diabetes.
+    source: https://www.nccih.nih.gov/health/detoxes-and-cleanses-what-you-need-to-know
+  kidney-stones:
+    fit: avoid
+    reason: Chronic fluid loss concentrates urine and strongly raises kidney stone risk.
+    source: https://www.niddk.nih.gov/health-information/urologic-diseases/kidney-stones/eating-diet-nutrition
+  heart-disease:
+    fit: avoid
+    reason: Low potassium from laxative diarrhea can trigger dangerous heart rhythm disturbances.
+    source: https://www.nccih.nih.gov/health/detoxes-and-cleanses-what-you-need-to-know
+  pregnancy:
+    fit: avoid
+    reason: Stimulant laxatives like senna can provoke cramping and dehydration during pregnancy.
+    source: https://www.nccih.nih.gov/health/detoxes-and-cleanses-what-you-need-to-know
+reviews:
+  likes:
+  - Temporary flatter stomach feeling for a day or two from clearing the bowel.
+  complaints:
+  - Sudden urgent diarrhea, painful stomach cramps and dehydration headaches.
+  - Weight jumps right back up as soon as you drink water and eat normally.
+  sentiment: negative
+  sources:
+  - title: NCCIH - Detoxes and Cleanses, What You Need to Know
+    url: https://www.nccih.nih.gov/health/detoxes-and-cleanses-what-you-need-to-know
+cautions:
+- Your liver and kidneys already detox your body; teas cannot wash away fat.
+- Seek medical help if laxative tea causes dizziness, muscle weakness or bloody stools.
+sideEffects:
+  common:
+  - Severe belly cramps and urgent diarrhea
+  - Dehydration and fatigue
+  serious:
+  - Low potassium and electrolyte imbalance affecting the heart
+  - Reduced effectiveness of birth control pills or prescription medicines
+  - Laxative dependency
+research:
+- title: NCCIH Fact Sheet - Detoxes and Cleanses
+  year: 2023
+  finding: No high-quality clinical evidence supports detox teas for lasting weight loss; laxative and diuretic ingredients carry dehydration and electrolyte risks.
+  url: https://www.nccih.nih.gov/health/detoxes-and-cleanses-what-you-need-to-know
+media:
+  videos: []
+compare:
+- juice-cleanses
+- fat-burner-pills
+- fiber-psyllium
+lastChecked: 2026-11
