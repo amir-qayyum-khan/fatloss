@@ -1,0 +1,25 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import MethodCard from '../components/MethodCard.astro';
+
+const items = (await getCollection('methods')).filter((m) => m.data.isNew)
+  .sort((a, b) => a.data.name.localeCompare(b.data.name));
+const label = (c: string) => ({ medication: 'Drugs', surgery: 'Surgery', 'endoscopic-device': 'Endoscopic/devices' })[c] ?? 'Other';
+const groups = ['Drugs', 'Surgery', 'Endoscopic/devices', 'Other'].map((g) => [g, items.filter((m) => label(m.data.category) === g)] as const);
+---
+<Base title="New and emerging weight-loss methods" description="Recently approved and still-experimental weight-loss drugs, surgeries and devices, with their approval status.">
+  <h1>New &amp; Emerging</h1>
+  <p>Recent and upcoming methods, with their approval status in the US (FDA) and Europe (EMA).</p>
+  {groups.map(([g, ms]) => (
+    <section>
+      <h2>{g}</h2>
+      {ms.length ? (
+        <div class="grid">{ms.map((m) => <MethodCard method={m.data} slug={m.id} />)}</div>
+      ) : <p>Nothing new here yet.</p>}
+    </section>
+  ))}
+</Base>
+<style>
+  .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+</style>

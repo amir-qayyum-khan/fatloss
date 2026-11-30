@@ -1,6 +1,50 @@
 ---
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import GuideForm from '../components/GuideForm.astro';
+import MethodCard from '../components/MethodCard.astro';
+
+const emerging = (await getCollection('methods'))
+  .filter((m) => m.data.isNew)
+  .sort((a, b) => b.data.status.checked.localeCompare(a.data.status.checked))
+  .slice(0, 6);
+const news = (await getCollection('news'))
+  .sort((a, b) => b.data.date.localeCompare(a.data.date))
+  .slice(0, 5);
+const fmt = (d: string) => new Date(d).toLocaleDateString('en-US', { dateStyle: 'medium', timeZone: 'UTC' });
 ---
-<Base title="Fat Loss Guide" description="A plain-language guide to weight-loss methods.">
-  <h1>Fat Loss Guide</h1>
+<Base title="Fat Loss Guide" description="A plain-language guide to weight-loss methods. Answer four quick questions to see what fits you.">
+  <h1>Find weight-loss methods that fit you</h1>
+  <p>Answer four quick questions. Your answers stay in your browser and are never sent anywhere.</p>
+  <GuideForm />
+  <p><a href="/methods/">Browse all methods</a> · <a href="/search/">Search</a></p>
+
+  <section>
+    <h2>New &amp; Emerging</h2>
+    {emerging.length ? (
+      <div class="grid">{emerging.map((m) => <MethodCard method={m.data} slug={m.id} />)}</div>
+    ) : <p>Nothing new right now.</p>}
+    <p><a href="/emerging/">See all new and emerging methods →</a></p>
+  </section>
+
+  <section>
+    <h2>Latest news</h2>
+    {news.length ? (
+      <ul>{news.map((n) => <li><a href={n.data.url}>{n.data.title}</a> <small>{n.data.source}, {fmt(n.data.date)}</small></li>)}</ul>
+    ) : <p>No news yet.</p>}
+    <p><a href="/news/">All news →</a></p>
+  </section>
+
+  <section>
+    <h2>Guides for your situation</h2>
+    <ul>
+      <li><a href="/women/">Women</a></li>
+      <li><a href="/men/">Men</a></li>
+      <li><a href="/kids/">Kids</a></li>
+      <li><a href="/conditions/">Health conditions</a></li>
+    </ul>
+  </section>
 </Base>
+<style>
+  .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+</style>

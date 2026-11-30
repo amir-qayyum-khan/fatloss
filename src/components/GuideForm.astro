@@ -1,0 +1,133 @@
+---
+import { getCollection } from 'astro:content';
+
+const conditions = (await getCollection('conditions')).sort((a, b) => a.data.name.localeCompare(b.data.name));
+const prefs: [string, string][] = [
+  ['diet', 'Diet'], ['exercise', 'Exercise'], ['medication', 'Medicine'], ['surgery', 'Surgery'], ['endoscopic-device', 'Devices'],
+];
+const groups = [['best', 'Best fit'], ['careful', 'Careful'], ['avoid', 'Avoid'], ['other', 'Other']];
+---
+<form id="guide" aria-label="Personal guide">
+  <fieldset>
+    <legend>1. I am</legend>
+    <label><input type="radio" name="sex" value="woman" checked /> Woman</label>
+    <label><input type="radio" name="sex" value="man" /> Man</label>
+    <label><input type="radio" name="sex" value="child" /> Child (under 18)</label>
+  </fieldset>
+  <fieldset>
+    <legend>2. About me</legend>
+    <label>Age <input type="number" name="age" min="1" max="120" inputmode="numeric" /></label>
+    <label>Height (cm), optional <input type="number" name="height" min="50" max="250" inputmode="decimal" /></label>
+    <label>Weight (kg), optional <input type="number" name="weight" min="10" max="400" inputmode="decimal" /></label>
+    <p id="bmi" hidden></p>
+  </fieldset>
+  <fieldset>
+    <legend>3. Health conditions</legend>
+    {conditions.map((c) => (
+      <label data-condition={c.id}><input type="checkbox" name="condition" value={c.id} /> {c.data.name}</label>
+    ))}
+  </fieldset>
+  <fieldset>
+    <legend>4. Preferences (pick any, or none for all)</legend>
+    {prefs.map(([v, l]) => <label><input type="checkbox" name="pref" value={v} /> {l}</label>)}
+    <label>Budget
+      <select name="budget">
+        <option value="">Any</option><option value="$">$ Low</option><option value="$$">$$ Medium</option><option value="$$$">$$$ High</option>
+      </select>
+    </label>
+  </fieldset>
+  <button type="submit">Show my results</button>
+</form>
+<div id="guide-results" aria-live="polite">
+  {groups.map(([k, label]) => (
+    <section data-group={k} hidden>
+      <h3>{label}</h3>
+      <ul></ul>
+    </section>
+  ))}
+  <p id="guide-error" hidden>The guide couldn't load. <a href="/methods/">Browse all methods →</a></p>
+</div>
+<style>
+  form { display: grid; gap: 1rem; }
+  fieldset { border: 1px solid var(--border); border-radius: var(--radius); padding: 0.75rem 1rem; display: grid; gap: 0.4rem; background: var(--surface); }
+  legend { font-weight: 700; padding: 0 0.4rem; }
+  label { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+  input[type='number'], select { font: inherit; padding: 0.35rem 0.5rem; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); }
+  input:focus-visible, select:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  button { font: inherit; font-weight: 700; padding: 0.6rem 1.2rem; border: 0; border-radius: var(--radius); background: var(--accent); color: var(--accent-text); cursor: pointer; justify-self: start; }
+  [hidden] { display: none !important; }
+  #guide-results { margin-top: 1.25rem; }
+  section[data-group] h3 { margin-bottom: 0.25rem; }
+  section[data-group='best'] h3 { color: var(--fit-best); }
+  section[data-group='careful'] h3 { color: var(--fit-careful); }
+  section[data-group='avoid'] h3 { color: var(--fit-avoid); }
+  :global(#guide-results li) { margin: 0.25rem 0; }
+</style>
+<script>
+  import { bmi, evaluate, type GuideMethod, type Profile } from '../lib/guide';
+
+  const form = document.querySelector<HTMLFormElement>('#guide')!;
+  const results = document.querySelector('#guide-results')!;
+  const bmiEl = document.querySelector<HTMLElement>('#bmi')!;
+  const errEl = document.querySelector<HTMLElement>('#guide-error')!;
+  const preg = form.querySelector<HTMLElement>('[data-condition="pregnancy"]');
+  const num = (v: FormDataEntryValue | null) => (v === null || v === '' ? null : Number(v));
+  let methods: GuideMethod[] | null = null;
+
+  function profile(): Profile {
+    const f = new FormData(form);
+    return {
+      sex: f.get('sex') as Profile['sex'],
+      age: num(f.get('age')),
+      heightCm: num(f.get('height')),
+      weightKg: num(f.get('weight')),
+      conditions: f.getAll('condition') as string[],
+      prefs: f.getAll('pref') as Profile['prefs'],
+      budget: (f.get('budget') || null) as Profile['budget'],
+    };
+  }
+
+  // Pregnancy only applies to women; clear it when hidden so it can't affect results.
+  function sync() {
+    const p = profile();
+    if (preg) {
+      preg.hidden = p.sex !== 'woman';
+      if (preg.hidden) preg.querySelector('input')!.checked = false;
+    }
+    const b = bmi(p.heightCm, p.weightKg);
+    bmiEl.hidden = b === null;
+    if (b !== null) bmiEl.textContent = `Your BMI is ${b}.`;
+  }
+
+  async function show() {
+    if (!methods) {
+      try {
+        const res = await fetch('/guide-data.json');
+        if (!res.ok) throw new Error(String(res.status));
+        methods = await res.json();
+      } catch {
+        errEl.hidden = false;
+        return;
+      }
+    }
+    errEl.hidden = true;
+    const out = evaluate(profile(), methods!);
+    for (const sec of results.querySelectorAll<HTMLElement>('section[data-group]')) {
+      const ul = sec.querySelector('ul')!;
+      ul.replaceChildren(...(out[sec.dataset.group as keyof typeof out]).map((m) => {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = `/methods/${m.slug}/`;
+        a.textContent = m.name;
+        li.append(a, ` — ${m.reason}`);
+        return li;
+      }));
+      if (!ul.children.length) ul.innerHTML = '<li>None</li>';
+      sec.hidden = false;
+    }
+  }
+
+  form.addEventListener('input', sync);
+  form.addEventListener('submit', (e) => { e.preventDefault(); show(); });
+  sync();
+</script>
