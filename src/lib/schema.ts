@@ -61,8 +61,9 @@ export const methodSchema = z
     if (kids.fit === 'best') {
       ctx.addIssue({ code: 'custom', path: ['audience', 'kids', 'fit'], message: 'Medication and surgery are never best for kids' });
     }
-    if (kids.fit === 'careful' && kids.minAge === undefined) {
-      ctx.addIssue({ code: 'custom', path: ['audience', 'kids', 'minAge'], message: 'minAge is required when kids fit is careful' });
+    const floor = m.category === 'medication' ? 12 : 13;
+    if (kids.fit === 'careful' && (kids.minAge === undefined || kids.minAge < floor)) {
+      ctx.addIssue({ code: 'custom', path: ['audience', 'kids', 'minAge'], message: `minAge of at least ${floor} is required when kids fit is careful` });
     }
   });
 

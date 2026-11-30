@@ -23,6 +23,37 @@ describe('methodSchema', () => {
     expect(methodSchema.safeParse(m).success).toBe(false);
   });
 
+  it('rejects medication kids minAge 5', () => {
+    const m = semaglutide();
+    m.audience.kids.minAge = 5;
+    expect(methodSchema.safeParse(m).success).toBe(false);
+  });
+
+  it('rejects surgery kids minAge 12', () => {
+    const m = semaglutide();
+    m.category = 'surgery';
+    m.audience.kids.minAge = 12;
+    expect(methodSchema.safeParse(m).success).toBe(false);
+  });
+
+  it('accepts surgery kids minAge 13', () => {
+    const m = semaglutide();
+    m.category = 'surgery';
+    m.audience.kids.minAge = 13;
+    expect(methodSchema.safeParse(m).success).toBe(true);
+  });
+
+  it('every method condition key is a known condition slug', () => {
+    const known = readdirSync(new URL('../src/data/conditions', import.meta.url)).map((f) => f.replace(/\.yaml$/, ''));
+    const files = readdirSync(new URL('../src/data/methods', import.meta.url)).filter((f) => f.endsWith('.yaml'));
+    expect(files.length).toBeGreaterThan(0);
+    for (const f of files) {
+      for (const key of Object.keys(load(`src/data/methods/${f}`).conditions)) {
+        expect(known, `${f}: ${key}`).toContain(key);
+      }
+    }
+  });
+
   it('rejects condition rule without source', () => {
     const m = semaglutide();
     delete m.conditions['type-2-diabetes'].source;

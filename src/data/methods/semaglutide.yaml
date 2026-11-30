@@ -66,8 +66,8 @@ conditions:
     reason: Not for use in pregnancy. Stop at least 2 months before a planned pregnancy.
     source: https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/215256s000lbl.pdf
   joint-problems:
-    fit: best
-    reason: In people with knee arthritis and obesity, it cut weight and knee pain more than placebo.
+    fit: careful
+    reason: One trial in people with knee arthritis and obesity found less knee pain than placebo. More studies are needed.
     source: https://pubmed.ncbi.nlm.nih.gov/39476339/
 reviews:
   likes:
