@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import GuideForm from '../components/GuideForm.astro';
+import NewsList from '../components/NewsList.astro';
 import MethodCard from '../components/MethodCard.astro';
 
 const emerging = (await getCollection('methods'))
@@ -9,9 +10,9 @@ const emerging = (await getCollection('methods'))
   .sort((a, b) => b.data.status.checked.localeCompare(a.data.status.checked))
   .slice(0, 6);
 const news = (await getCollection('news'))
-  .sort((a, b) => b.data.date.localeCompare(a.data.date))
+  .map((n) => n.data)
+  .sort((a, b) => b.date.localeCompare(a.date))
   .slice(0, 5);
-const fmt = (d: string) => new Date(d).toLocaleDateString('en-US', { dateStyle: 'medium', timeZone: 'UTC' });
 ---
 <Base title="Fat Loss Guide" description="A plain-language guide to weight-loss methods. Answer four quick questions to see what fits you.">
   <h1>Find weight-loss methods that fit you</h1>
@@ -29,9 +30,7 @@ const fmt = (d: string) => new Date(d).toLocaleDateString('en-US', { dateStyle: 
 
   <section>
     <h2>Latest news</h2>
-    {news.length ? (
-      <ul>{news.map((n) => <li><a href={n.data.url}>{n.data.title}</a> <small>{n.data.source}, {fmt(n.data.date)}</small></li>)}</ul>
-    ) : <p>No news yet.</p>}
+    <NewsList items={news} />
     <p><a href="/news/">All news →</a></p>
   </section>
 

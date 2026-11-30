@@ -1,0 +1,12 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import NewsList from '../components/NewsList.astro';
+
+const news = (await getCollection('news')).map((n) => n.data).sort((a, b) => b.date.localeCompare(a.date));
+---
+<Base title="News" description="Recent headlines on obesity, weight loss and related research, from public health and science sources.">
+  <h1>News</h1>
+  <p>Headlines only. Each link goes to the original publisher. Select sources to filter; none selected shows all.</p>
+  <NewsList items={news} filters />
+</Base>

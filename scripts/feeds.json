@@ -1,0 +1,11 @@
+{
+  "keywords": ["obes", "weight", "GLP-1", "semaglutide", "tirzepatide", "bariatric", "diet", "fat loss"],
+  "feeds": [
+    { "source": "FDA", "url": "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/press-releases/rss.xml", "filter": true },
+    { "source": "WHO", "url": "https://www.who.int/rss-feeds/news-english.xml", "filter": true },
+    { "source": "ScienceDaily", "url": "https://www.sciencedaily.com/rss/health_medicine/obesity.xml", "filter": false },
+    { "source": "ScienceDaily", "url": "https://www.sciencedaily.com/rss/health_medicine/diet_and_weight_loss.xml", "filter": false },
+    { "source": "News-Medical", "url": "https://www.news-medical.net/tag/feed/Obesity.aspx", "filter": false },
+    { "source": "Nature", "url": "https://www.nature.com/subjects/obesity.rss", "filter": false }
+  ]
+}

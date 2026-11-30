@@ -1,1 +1,794 @@
-[]
+[
+  {
+    "title": "Yale scientists may have found a shortcut to the anti-aging benefits of eating less",
+    "url": "https://www.sciencedaily.com/releases/2026/11/261128010416.htm",
+    "source": "ScienceDaily",
+    "date": "2026-11-28T13:44:12.000Z"
+  },
+  {
+    "title": "Tailoring diet and temperature to enable sex-aware modelling of MASLD in mice",
+    "url": "https://www.nature.com/articles/s41467-026-79878-8",
+    "source": "Nature",
+    "date": "2026-11-28T00:00:00.000Z"
+  },
+  {
+    "title": "Are antidepressants before fatherhood a risk to children?",
+    "url": "https://www.news-medical.net/news/20261127/Are-antidepressants-before-fatherhood-a-risk-to-children.aspx",
+    "source": "News-Medical",
+    "date": "2026-11-27T13:09:00.000Z"
+  },
+  {
+    "title": "How your weight may shape your experience of perimenopause",
+    "url": "https://www.news-medical.net/news/20261127/How-your-weight-may-shape-your-experience-of-perimenopause.aspx",
+    "source": "News-Medical",
+    "date": "2026-11-27T12:47:00.000Z"
+  },
+  {
+    "title": "Pregnancy or childhood: When does diet matter most for later metabolic health?",
+    "url": "https://www.news-medical.net/news/20261126/Pregnancy-or-childhood-When-does-diet-matter-most-for-later-metabolic-health.aspx",
+    "source": "News-Medical",
+    "date": "2026-11-27T02:11:00.000Z"
+  },
+  {
+    "title": "Looking beyond the weight loss effects of obesity medications",
+    "url": "https://www.nature.com/articles/s41574-026-01340-y",
+    "source": "Nature",
+    "date": "2026-11-27T00:00:00.000Z"
+  },
+  {
+    "title": "Scientists map a hidden layer of genetic risk for heart disease",
+    "url": "https://www.news-medical.net/news/20261126/Scientists-map-a-hidden-layer-of-genetic-risk-for-heart-disease.aspx",
+    "source": "News-Medical",
+    "date": "2026-11-26T23:14:00.000Z"
+  },
+  {
+    "title": "Paternal antidepressant use before conception linked to children's metabolic risks",
+    "url": "https://www.news-medical.net/news/20261125/Paternal-antidepressant-use-before-conception-linked-to-childrens-metabolic-risks.aspx",
+    "source": "News-Medical",
+    "date": "2026-11-26T04:51:00.000Z"
+  },
+  {
+    "title": "New obesity definition identifies more older adults at dementia risk",
+    "url": "https://www.news-medical.net/news/20261125/New-obesity-definition-identifies-more-older-adults-at-dementia-risk.aspx",
+    "source": "News-Medical",
+    "date": "2026-11-26T04:00:00.000Z"
+  },
+  {
+    "title": "Spatial and multi-omics technologies offer insights into liver disease progression",
+    "url": "https://www.news-medical.net/news/20261125/Spatial-and-multi-omics-technologies-offer-insights-into-liver-disease-progression.aspx",
+    "source": "News-Medical",
+    "date": "2026-11-26T02:43:29.000Z"
+  },
+  {
+    "title": "New diagnostic tools transform heart failure detection and treatment",
+    "url": "https://www.news-medical.net/news/20261125/New-diagnostic-tools-transform-heart-failure-detection-and-treatment.aspx",
+    "source": "News-Medical",
+    "date": "2026-11-26T02:36:48.000Z"
+  },
+  {
+    "title": "Can social media actually help young people eat healthier?",
+    "url": "https://www.news-medical.net/news/20261125/Can-social-media-actually-help-young-people-eat-healthier.aspx",
+    "source": "News-Medical",
+    "date": "2026-11-26T01:49:00.000Z"
+  },
+  {
+    "title": "Four cities, 12,500 teenagers and a troubling picture of adolescent health",
+    "url": "https://www.news-medical.net/news/20261125/Four-cities-12500-teenagers-and-a-troubling-picture-of-adolescent-health.aspx",
+    "source": "News-Medical",
+    "date": "2026-11-26T00:35:00.000Z"
+  },
+  {
+    "title": "A tiny injectable sensor could change how millions of people monitor blood sugar",
+    "url": "https://www.sciencedaily.com/releases/2026/11/261125045256.htm",
+    "source": "ScienceDaily",
+    "date": "2026-11-25T09:52:56.000Z"
+  },
+  {
+    "title": "STEP Young trial shows semaglutide benefits in children",
+    "url": "https://www.nature.com/articles/d41591-026-00059-7",
+    "source": "Nature",
+    "date": "2026-11-25T00:00:00.000Z"
+  },
+  {
+    "title": "Metabolic memory in adipose tissue",
+    "url": "https://www.nature.com/articles/s42255-026-01665-y",
+    "source": "Nature",
+    "date": "2026-11-25T00:00:00.000Z"
+  },
+  {
+    "title": "Associations of visceral adipose tissue with osteoporosis, gait speed, and all-cause mortality among adults in central Taiwan",
+    "url": "https://www.nature.com/articles/s41366-026-02258-1",
+    "source": "Nature",
+    "date": "2026-11-24T00:00:00.000Z"
+  },
+  {
+    "title": "Diet leaves a memory",
+    "url": "https://www.nature.com/articles/s41590-026-02733-x",
+    "source": "Nature",
+    "date": "2026-11-23T00:00:00.000Z"
+  },
+  {
+    "title": "A leptin receptor–LRP1 complex in the choroid plexus and tanycytes mediates leptin entry into the mouse brain",
+    "url": "https://www.nature.com/articles/s41467-026-79556-9",
+    "source": "Nature",
+    "date": "2026-11-23T00:00:00.000Z"
+  },
+  {
+    "title": "Keto diet slashes liver fat by 67% in just 4 months",
+    "url": "https://www.sciencedaily.com/releases/2026/11/261120070904.htm",
+    "source": "ScienceDaily",
+    "date": "2026-11-20T12:44:39.000Z"
+  },
+  {
+    "title": "Experimental compound burns fat without sacrificing muscle",
+    "url": "https://www.sciencedaily.com/releases/2026/11/261118073918.htm",
+    "source": "ScienceDaily",
+    "date": "2026-11-20T00:19:49.000Z"
+  },
+  {
+    "title": "Genome-wide association study identifies a functional myostatin variant increasing lean mass in humans",
+    "url": "https://www.nature.com/articles/s41467-026-77766-9",
+    "source": "Nature",
+    "date": "2026-11-20T00:00:00.000Z"
+  },
+  {
+    "title": "Why don&#039;t weight-loss drugs like Ozempic and Wegovy work for everyone?",
+    "url": "https://www.sciencedaily.com/releases/2026/11/261118065518.htm",
+    "source": "ScienceDaily",
+    "date": "2026-11-19T08:43:56.000Z"
+  },
+  {
+    "title": "Macrophages shape healthy adipose expansion",
+    "url": "https://www.nature.com/articles/s42255-026-01644-3",
+    "source": "Nature",
+    "date": "2026-11-19T00:00:00.000Z"
+  },
+  {
+    "title": "Therapeutic potential of GLP1RAs in diabetic sensorimotor polyneuropathy",
+    "url": "https://www.nature.com/articles/s41574-026-01338-6",
+    "source": "Nature",
+    "date": "2026-11-19T00:00:00.000Z"
+  },
+  {
+    "title": "Managing post-bariatric weight recurrence with new obesity management medications",
+    "url": "https://www.nature.com/articles/s41574-026-01324-y",
+    "source": "Nature",
+    "date": "2026-11-19T00:00:00.000Z"
+  },
+  {
+    "title": "The histone demethylase KDM6B preserves adipogenic balance by restraining hypermetabolic LYVE1+ perivascular macrophages",
+    "url": "https://www.nature.com/articles/s42255-026-01639-0",
+    "source": "Nature",
+    "date": "2026-11-19T00:00:00.000Z"
+  },
+  {
+    "title": "Correlation between BMI, waist circumference, body roundness index, and a body shape index with visceral adipose tissue in the older adults: Bushehr Elderly Health Program",
+    "url": "https://www.nature.com/articles/s41366-026-02247-4",
+    "source": "Nature",
+    "date": "2026-11-19T00:00:00.000Z"
+  },
+  {
+    "title": "Longitudinal metabolomic changes in adolescents with obesity: efficacy of a one-year ketogenic nutritional intervention",
+    "url": "https://www.nature.com/articles/s41366-026-02244-7",
+    "source": "Nature",
+    "date": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "title": "What is the association between mode of delivery at birth and childhood adiposity? Findings from the Southampton Women’s Survey",
+    "url": "https://www.nature.com/articles/s41366-026-02246-5",
+    "source": "Nature",
+    "date": "2026-11-17T00:00:00.000Z"
+  },
+  {
+    "title": "A 6-month randomized clinical trial to test the effect of different dietary interventions on abdominal fat components and cardiometabolic profile in overweight adults",
+    "url": "https://www.nature.com/articles/s41430-026-01845-9",
+    "source": "Nature",
+    "date": "2026-11-16T00:00:00.000Z"
+  },
+  {
+    "title": "Yale scientists reveal what really slows aging and what doesn&#039;t",
+    "url": "https://www.sciencedaily.com/releases/2026/11/261112230452.htm",
+    "source": "ScienceDaily",
+    "date": "2026-11-14T04:26:12.000Z"
+  },
+  {
+    "title": "Disordered eating, emotional eating, and nutritional status in patients with recurrent weight gain after metabolic and bariatric surgery",
+    "url": "https://www.nature.com/articles/s41366-026-02261-6",
+    "source": "Nature",
+    "date": "2026-11-14T00:00:00.000Z"
+  },
+  {
+    "title": "Disruptions in and continued absence of different social ties and the risk of central obesity: a prospective investigation of women and men in the CLSA (2011–2021)",
+    "url": "https://www.nature.com/articles/s41366-026-02249-2",
+    "source": "Nature",
+    "date": "2026-11-14T00:00:00.000Z"
+  },
+  {
+    "title": "Diet impacts glucose uptake in BAT thermogenesis",
+    "url": "https://www.nature.com/articles/s42255-026-01658-x",
+    "source": "Nature",
+    "date": "2026-11-13T00:00:00.000Z"
+  },
+  {
+    "title": "Analyses of plasma protein levels in relation to body composition in the UK Biobank",
+    "url": "https://www.nature.com/articles/s43856-026-01964-1",
+    "source": "Nature",
+    "date": "2026-11-13T00:00:00.000Z"
+  },
+  {
+    "title": "Rare GLP1R variants diminish the weight loss effect of semaglutide but not of tirzepatide",
+    "url": "https://www.nature.com/articles/s42255-026-01661-2",
+    "source": "Nature",
+    "date": "2026-11-13T00:00:00.000Z"
+  },
+  {
+    "title": "Scientists discover a common sugar may help cancer cells break free and spread",
+    "url": "https://www.sciencedaily.com/releases/2026/11/261111221501.htm",
+    "source": "ScienceDaily",
+    "date": "2026-11-12T04:39:31.000Z"
+  },
+  {
+    "title": "Insomnia versus daytime sleepiness: distinct behavioural phenotypes of mood and binge eating in adults with clinical obesity",
+    "url": "https://www.nature.com/articles/s41366-026-02252-7",
+    "source": "Nature",
+    "date": "2026-11-12T00:00:00.000Z"
+  },
+  {
+    "title": "Obesity linked to up to 27% lower risk of death in dementia",
+    "url": "https://www.sciencedaily.com/releases/2026/11/261109205401.htm",
+    "source": "ScienceDaily",
+    "date": "2026-11-11T12:59:57.000Z"
+  },
+  {
+    "title": "Too dry for cacti: extreme droughts could push iconic species to extinction",
+    "url": "https://www.nature.com/articles/d41586-026-03671-2",
+    "source": "Nature",
+    "date": "2026-11-11T00:00:00.000Z"
+  },
+  {
+    "title": "Move over BMI: new obesity definition is better for predicting your health",
+    "url": "https://www.nature.com/articles/d41586-026-03636-5",
+    "source": "Nature",
+    "date": "2026-11-11T00:00:00.000Z"
+  },
+  {
+    "title": "Proposed approach for diagnosing obesity outperforms old method",
+    "url": "https://www.nature.com/articles/d41586-026-03425-0",
+    "source": "Nature",
+    "date": "2026-11-11T00:00:00.000Z"
+  },
+  {
+    "title": "Validation of clinical and preclinical obesity across global cohorts",
+    "url": "https://www.nature.com/articles/s41586-026-11237-5",
+    "source": "Nature",
+    "date": "2026-11-11T00:00:00.000Z"
+  },
+  {
+    "title": "Effect of subnormal estimated glomerular filtration rate on mortality varies by obesity metrics: a two-dimensional exposure–response analysis",
+    "url": "https://www.nature.com/articles/s41366-026-02256-3",
+    "source": "Nature",
+    "date": "2026-11-11T00:00:00.000Z"
+  },
+  {
+    "title": "Rare GLP1R variants attenuate weight loss with semaglutide but not tirzepatide",
+    "url": "https://www.nature.com/articles/s42255-026-01656-z",
+    "source": "Nature",
+    "date": "2026-11-11T00:00:00.000Z"
+  },
+  {
+    "title": "Effects of resistance training on neuronal response to visual food cues in adults with overweight/obesity",
+    "url": "https://www.nature.com/articles/s41366-026-02248-3",
+    "source": "Nature",
+    "date": "2026-11-11T00:00:00.000Z"
+  },
+  {
+    "title": "Eating less protein could slow aging, review of 350 studies finds",
+    "url": "https://www.sciencedaily.com/releases/2026/11/261108203714.htm",
+    "source": "ScienceDaily",
+    "date": "2026-11-10T12:48:16.000Z"
+  },
+  {
+    "title": "Why heart attacks can still happen even when bad cholesterol is low",
+    "url": "https://www.sciencedaily.com/releases/2026/11/261109205415.htm",
+    "source": "ScienceDaily",
+    "date": "2026-11-10T01:54:15.000Z"
+  },
+  {
+    "title": "When your gut bacteria run out of fiber, they may start eating your gut lining",
+    "url": "https://www.sciencedaily.com/releases/2026/11/261105083622.htm",
+    "source": "ScienceDaily",
+    "date": "2026-11-09T11:32:00.000Z"
+  },
+  {
+    "title": "A DiRECT route to type 2 diabetes mellitus remission",
+    "url": "https://www.nature.com/articles/s41574-026-01334-w",
+    "source": "Nature",
+    "date": "2026-11-09T00:00:00.000Z"
+  },
+  {
+    "title": "For decades, we were told to avoid full-fat dairy. New research says otherwise",
+    "url": "https://www.sciencedaily.com/releases/2026/11/261105081000.htm",
+    "source": "ScienceDaily",
+    "date": "2026-11-06T05:51:36.000Z"
+  },
+  {
+    "title": "AI helps Stanford scientists discover a “natural Ozempic” with a surprising advantage",
+    "url": "https://www.sciencedaily.com/releases/2026/11/261104004909.htm",
+    "source": "ScienceDaily",
+    "date": "2026-11-04T06:57:06.000Z"
+  },
+  {
+    "title": "Kids who eat more ultra-processed foods show a troubling brain response",
+    "url": "https://www.sciencedaily.com/releases/2026/11/261101010549.htm",
+    "source": "ScienceDaily",
+    "date": "2026-11-04T01:00:13.000Z"
+  },
+  {
+    "title": "Scientists discover surprising heart benefits of eating avocado and mango every day",
+    "url": "https://www.sciencedaily.com/releases/2026/10/261031221215.htm",
+    "source": "ScienceDaily",
+    "date": "2026-11-03T12:27:14.000Z"
+  },
+  {
+    "title": "Experts say high blood pressure guidelines are missing half the equation",
+    "url": "https://www.sciencedaily.com/releases/2026/11/261102075553.htm",
+    "source": "ScienceDaily",
+    "date": "2026-11-02T13:10:42.000Z"
+  },
+  {
+    "title": "New diabetes implant uses electricity to lower blood sugar and promote weight loss",
+    "url": "https://www.sciencedaily.com/releases/2026/10/261031221151.htm",
+    "source": "ScienceDaily",
+    "date": "2026-11-02T12:47:18.000Z"
+  },
+  {
+    "title": "Type 2 diabetes breakthrough as 54% achieve remission in just 6 months",
+    "url": "https://www.sciencedaily.com/releases/2026/10/261029072129.htm",
+    "source": "ScienceDaily",
+    "date": "2026-10-30T12:12:46.000Z"
+  },
+  {
+    "title": "Six popular sugar substitutes linked to faster brain aging",
+    "url": "https://www.sciencedaily.com/releases/2026/10/261028234238.htm",
+    "source": "ScienceDaily",
+    "date": "2026-10-29T13:04:04.000Z"
+  },
+  {
+    "title": "A simple daily fiber supplement reduced arthritis pain and improved strength",
+    "url": "https://www.sciencedaily.com/releases/2026/10/261027230715.htm",
+    "source": "ScienceDaily",
+    "date": "2026-10-28T03:56:09.000Z"
+  },
+  {
+    "title": "Mediterranean diet may boost tiny proteins that protect the heart and brain",
+    "url": "https://www.sciencedaily.com/releases/2026/10/261023003337.htm",
+    "source": "ScienceDaily",
+    "date": "2026-10-25T01:38:38.000Z"
+  },
+  {
+    "title": "Scientists discover a hidden switch that burns fat and blocks new fat cells",
+    "url": "https://www.sciencedaily.com/releases/2026/10/261023002905.htm",
+    "source": "ScienceDaily",
+    "date": "2026-10-24T11:16:08.000Z"
+  },
+  {
+    "title": "Millions take fish oil for brain health. A two-year study found no benefit",
+    "url": "https://www.sciencedaily.com/releases/2026/10/261020085427.htm",
+    "source": "ScienceDaily",
+    "date": "2026-10-22T12:46:24.000Z"
+  },
+  {
+    "title": "Coffee calories have jumped nearly 40%. Sugar isn&#039;t the biggest culprit",
+    "url": "https://www.sciencedaily.com/releases/2026/10/261021231224.htm",
+    "source": "ScienceDaily",
+    "date": "2026-10-22T10:52:18.000Z"
+  },
+  {
+    "title": "Massive study of 460,000 people challenges ultra-processed food cancer fears",
+    "url": "https://www.sciencedaily.com/releases/2026/10/261020085014.htm",
+    "source": "ScienceDaily",
+    "date": "2026-10-21T13:22:17.000Z"
+  },
+  {
+    "title": "Scientists find 10 different diets linked to slower aging",
+    "url": "https://www.sciencedaily.com/releases/2026/10/261019093439.htm",
+    "source": "ScienceDaily",
+    "date": "2026-10-21T01:58:07.000Z"
+  },
+  {
+    "title": "Scientists link a strange sugar in red meat to a 63% higher diabetes risk",
+    "url": "https://www.sciencedaily.com/releases/2026/10/261017230031.htm",
+    "source": "ScienceDaily",
+    "date": "2026-10-18T13:09:01.000Z"
+  },
+  {
+    "title": "Eating late at night linked to up to 30% higher risk of liver disease",
+    "url": "https://www.sciencedaily.com/releases/2026/10/261014015503.htm",
+    "source": "ScienceDaily",
+    "date": "2026-10-15T12:26:16.000Z"
+  },
+  {
+    "title": "Scientists reveal why some workout recovery tricks can backfire",
+    "url": "https://www.sciencedaily.com/releases/2026/10/261013015805.htm",
+    "source": "ScienceDaily",
+    "date": "2026-10-14T12:04:20.000Z"
+  },
+  {
+    "title": "Your gut bacteria could be changing how many calories you absorb",
+    "url": "https://www.sciencedaily.com/releases/2026/10/261011211613.htm",
+    "source": "ScienceDaily",
+    "date": "2026-10-12T21:44:16.000Z"
+  },
+  {
+    "title": "New injection makes fat cells self-destruct",
+    "url": "https://www.sciencedaily.com/releases/2026/10/261008102713.htm",
+    "source": "ScienceDaily",
+    "date": "2026-10-11T15:08:28.000Z"
+  },
+  {
+    "title": "Eating olive oil before carbs has a surprising effect on blood sugar",
+    "url": "https://www.sciencedaily.com/releases/2026/10/261008102700.htm",
+    "source": "ScienceDaily",
+    "date": "2026-10-11T04:32:03.000Z"
+  },
+  {
+    "title": "Only one workout helped older adults lose fat and keep muscle",
+    "url": "https://www.sciencedaily.com/releases/2026/10/261007233348.htm",
+    "source": "ScienceDaily",
+    "date": "2026-10-09T10:57:40.000Z"
+  },
+  {
+    "title": "Just 7 days of strength training started shrinking fat cells in mice",
+    "url": "https://www.sciencedaily.com/releases/2026/10/261006234509.htm",
+    "source": "ScienceDaily",
+    "date": "2026-10-08T08:33:40.000Z"
+  },
+  {
+    "title": "MIT scientists find a hidden cancer risk of the keto diet",
+    "url": "https://www.sciencedaily.com/releases/2026/10/261002080037.htm",
+    "source": "ScienceDaily",
+    "date": "2026-10-06T01:18:45.000Z"
+  },
+  {
+    "title": "Scientists reveal what seven days of fasting does to the human body",
+    "url": "https://www.sciencedaily.com/releases/2026/10/261005012444.htm",
+    "source": "ScienceDaily",
+    "date": "2026-10-05T12:26:03.000Z"
+  },
+  {
+    "title": "Diabetes study finds keeping blood sugar too steady may come at a price",
+    "url": "https://www.sciencedaily.com/releases/2026/09/260927225019.htm",
+    "source": "ScienceDaily",
+    "date": "2026-09-28T13:53:25.000Z"
+  },
+  {
+    "title": "Pomegranate compound improves heart function by up to 80% in study",
+    "url": "https://www.sciencedaily.com/releases/2026/09/260925093157.htm",
+    "source": "ScienceDaily",
+    "date": "2026-09-28T10:49:22.000Z"
+  },
+  {
+    "title": "Glucosamine, a popular joint supplement, linked to faster Alzheimer’s progression",
+    "url": "https://www.sciencedaily.com/releases/2026/09/260927033754.htm",
+    "source": "ScienceDaily",
+    "date": "2026-09-27T13:53:39.000Z"
+  },
+  {
+    "title": "Zepbound and Mounjaro may turn on the body’s calorie-burning brown fat",
+    "url": "https://www.sciencedaily.com/releases/2026/09/260925093210.htm",
+    "source": "ScienceDaily",
+    "date": "2026-09-26T12:31:07.000Z"
+  },
+  {
+    "title": "Scientists find the whole grain “sweet spot” for better heart health",
+    "url": "https://www.sciencedaily.com/releases/2026/09/260915232126.htm",
+    "source": "ScienceDaily",
+    "date": "2026-09-16T12:52:48.000Z"
+  },
+  {
+    "title": "Ultra-processed foods linked to hidden muscle fat that may threaten your knees",
+    "url": "https://www.sciencedaily.com/releases/2026/09/260914102452.htm",
+    "source": "ScienceDaily",
+    "date": "2026-09-16T03:00:57.000Z"
+  },
+  {
+    "title": "Smelling chocolate helped men complete more reps without feeling more tired",
+    "url": "https://www.sciencedaily.com/releases/2026/09/260914102445.htm",
+    "source": "ScienceDaily",
+    "date": "2026-09-15T15:03:54.000Z"
+  },
+  {
+    "title": "Scientists find Ozempic may slow aging itself",
+    "url": "https://www.sciencedaily.com/releases/2026/09/260911214238.htm",
+    "source": "ScienceDaily",
+    "date": "2026-09-12T13:52:50.000Z"
+  },
+  {
+    "title": "Scientists discover a hidden problem with this popular sugar substitute",
+    "url": "https://www.sciencedaily.com/releases/2026/09/260903064251.htm",
+    "source": "ScienceDaily",
+    "date": "2026-09-06T15:44:48.000Z"
+  },
+  {
+    "title": "High blood sugar may help cancer cells hide from the immune system",
+    "url": "https://www.sciencedaily.com/releases/2026/08/260829235950.htm",
+    "source": "ScienceDaily",
+    "date": "2026-09-01T02:39:55.000Z"
+  },
+  {
+    "title": "Popular sweeteners may leave effects that last for generations",
+    "url": "https://www.sciencedaily.com/releases/2026/08/260830000019.htm",
+    "source": "ScienceDaily",
+    "date": "2026-08-31T14:04:01.000Z"
+  },
+  {
+    "title": "Keto diet cut liver fat by 67% in a clinical trial",
+    "url": "https://www.sciencedaily.com/releases/2026/08/260828082327.htm",
+    "source": "ScienceDaily",
+    "date": "2026-08-29T13:32:50.000Z"
+  },
+  {
+    "title": "Scientists may have found a shortcut to calorie restriction’s anti-aging benefits",
+    "url": "https://www.sciencedaily.com/releases/2026/08/260826055508.htm",
+    "source": "ScienceDaily",
+    "date": "2026-08-26T13:00:53.000Z"
+  },
+  {
+    "title": "What you eat before age 2 may affect your health 70 years later",
+    "url": "https://www.sciencedaily.com/releases/2026/08/260824065522.htm",
+    "source": "ScienceDaily",
+    "date": "2026-08-26T11:30:35.000Z"
+  },
+  {
+    "title": "Your genes may decide whether a low-carb diet sends cholesterol soaring",
+    "url": "https://www.sciencedaily.com/releases/2026/08/260823015009.htm",
+    "source": "ScienceDaily",
+    "date": "2026-08-26T01:31:50.000Z"
+  },
+  {
+    "title": "Exercise may work better for keeping weight off than losing it",
+    "url": "https://www.sciencedaily.com/releases/2026/08/260821012240.htm",
+    "source": "ScienceDaily",
+    "date": "2026-08-22T13:55:11.000Z"
+  },
+  {
+    "title": "This weight-loss hormone may protect the liver even without weight loss",
+    "url": "https://www.sciencedaily.com/releases/2026/08/260820202854.htm",
+    "source": "ScienceDaily",
+    "date": "2026-08-21T11:38:41.000Z"
+  },
+  {
+    "title": "Low-fat vegan diet helps people lose weight without eating less",
+    "url": "https://www.sciencedaily.com/releases/2026/08/260815064825.htm",
+    "source": "ScienceDaily",
+    "date": "2026-08-17T13:07:03.000Z"
+  },
+  {
+    "title": "When gut microbes run low on fiber, they may start eating you",
+    "url": "https://www.sciencedaily.com/releases/2026/08/260814235842.htm",
+    "source": "ScienceDaily",
+    "date": "2026-08-15T14:30:28.000Z"
+  },
+  {
+    "title": "This common vitamin deficiency becomes far more dangerous when paired with belly fat",
+    "url": "https://www.sciencedaily.com/releases/2026/08/260813045554.htm",
+    "source": "ScienceDaily",
+    "date": "2026-08-14T02:29:03.000Z"
+  },
+  {
+    "title": "Drinking orange juice every day may change thousands of genes",
+    "url": "https://www.sciencedaily.com/releases/2026/08/260813045548.htm",
+    "source": "ScienceDaily",
+    "date": "2026-08-13T12:15:50.000Z"
+  },
+  {
+    "title": "A surprising brain discovery could help explain why we overeat fatty foods",
+    "url": "https://www.sciencedaily.com/releases/2026/08/260813045531.htm",
+    "source": "ScienceDaily",
+    "date": "2026-08-13T09:42:51.000Z"
+  },
+  {
+    "title": "A daily glass of fruit juice was linked to lower depression scores",
+    "url": "https://www.sciencedaily.com/releases/2026/08/260808235003.htm",
+    "source": "ScienceDaily",
+    "date": "2026-08-10T02:09:47.000Z"
+  },
+  {
+    "title": "For decades, we were told to choose low-fat dairy. New research says otherwise",
+    "url": "https://www.sciencedaily.com/releases/2026/08/260808234948.htm",
+    "source": "ScienceDaily",
+    "date": "2026-08-09T12:12:46.000Z"
+  },
+  {
+    "title": "Cutting sweet foods doesn’t curb cravings or improve health",
+    "url": "https://www.sciencedaily.com/releases/2026/08/260807235103.htm",
+    "source": "ScienceDaily",
+    "date": "2026-08-08T12:55:19.000Z"
+  },
+  {
+    "title": "Eating less protein could slow aging, major review finds",
+    "url": "https://www.sciencedaily.com/releases/2026/08/260801042811.htm",
+    "source": "ScienceDaily",
+    "date": "2026-08-02T04:52:01.000Z"
+  },
+  {
+    "title": "A 42-year-old childhood obesity theory may be wrong",
+    "url": "https://www.sciencedaily.com/releases/2026/07/260729051534.htm",
+    "source": "ScienceDaily",
+    "date": "2026-07-31T11:28:32.000Z"
+  },
+  {
+    "title": "Experts say blood pressure guidelines are missing half the equation",
+    "url": "https://www.sciencedaily.com/releases/2026/07/260731034135.htm",
+    "source": "ScienceDaily",
+    "date": "2026-07-31T07:41:35.000Z"
+  },
+  {
+    "title": "4 in 5 toddler foods are ultra-processed",
+    "url": "https://www.sciencedaily.com/releases/2026/07/260727012128.htm",
+    "source": "ScienceDaily",
+    "date": "2026-07-29T03:13:38.000Z"
+  },
+  {
+    "title": "Eating within 8 hours may help keep the aging brain sharp",
+    "url": "https://www.sciencedaily.com/releases/2026/07/260727012125.htm",
+    "source": "ScienceDaily",
+    "date": "2026-07-27T09:02:45.000Z"
+  },
+  {
+    "title": "Your AI calorie-tracking app may be off by 345 calories",
+    "url": "https://www.sciencedaily.com/releases/2026/07/260726015237.htm",
+    "source": "ScienceDaily",
+    "date": "2026-07-26T13:06:15.000Z"
+  },
+  {
+    "title": "AI helps Stanford scientists discover “natural Ozempic” without the usual side effects",
+    "url": "https://www.sciencedaily.com/releases/2026/07/260719230608.htm",
+    "source": "ScienceDaily",
+    "date": "2026-07-24T13:44:43.000Z"
+  },
+  {
+    "title": "Popular childhood drinks may raise blood pressure decades later",
+    "url": "https://www.sciencedaily.com/releases/2026/07/260722032121.htm",
+    "source": "ScienceDaily",
+    "date": "2026-07-23T12:34:58.000Z"
+  },
+  {
+    "title": "Can&#039;t stick to a diet? Intermittent fasting may be easier than counting calories for weight loss",
+    "url": "https://www.sciencedaily.com/releases/2026/07/260701015247.htm",
+    "source": "ScienceDaily",
+    "date": "2026-07-08T08:46:47.000Z"
+  },
+  {
+    "title": "One fat helped pancreatic cancer grow while another cut disease in half",
+    "url": "https://www.sciencedaily.com/releases/2026/06/260601025349.htm",
+    "source": "ScienceDaily",
+    "date": "2026-06-02T05:55:31.000Z"
+  },
+  {
+    "title": "Intermittent fasting triggers surprising changes in the brain",
+    "url": "https://www.sciencedaily.com/releases/2026/05/260530004622.htm",
+    "source": "ScienceDaily",
+    "date": "2026-05-31T09:01:44.000Z"
+  },
+  {
+    "title": "Omega-3 fish oil shows promise against type 2 diabetes",
+    "url": "https://www.sciencedaily.com/releases/2026/05/260530004626.htm",
+    "source": "ScienceDaily",
+    "date": "2026-05-31T05:15:13.000Z"
+  },
+  {
+    "title": "Scientists found a smarter Mediterranean diet that slashes diabetes risk by 31%",
+    "url": "https://www.sciencedaily.com/releases/2026/05/260519003103.htm",
+    "source": "ScienceDaily",
+    "date": "2026-05-19T07:02:22.000Z"
+  },
+  {
+    "title": "New obesity discovery rewrites decades of fat science",
+    "url": "https://www.sciencedaily.com/releases/2026/05/260508171123.htm",
+    "source": "ScienceDaily",
+    "date": "2026-05-08T21:21:20.000Z"
+  },
+  {
+    "title": "Scientists discover why Ozempic works better for some people",
+    "url": "https://www.sciencedaily.com/releases/2026/05/260506225233.htm",
+    "source": "ScienceDaily",
+    "date": "2026-05-07T10:11:48.000Z"
+  },
+  {
+    "title": "Scientists find a way to stop dangerous belly fat as we age",
+    "url": "https://www.sciencedaily.com/releases/2026/05/260506225235.htm",
+    "source": "ScienceDaily",
+    "date": "2026-05-07T09:25:59.000Z"
+  },
+  {
+    "title": "Scientists discover why bread can cause weight gain without extra calories",
+    "url": "https://www.sciencedaily.com/releases/2026/04/260414075637.htm",
+    "source": "ScienceDaily",
+    "date": "2026-04-14T13:21:12.000Z"
+  },
+  {
+    "title": "Men and women with obesity face very different hidden health risks",
+    "url": "https://www.sciencedaily.com/releases/2026/04/260413043129.htm",
+    "source": "ScienceDaily",
+    "date": "2026-04-13T13:29:20.000Z"
+  },
+  {
+    "title": "Stanford scientists discover “natural Ozempic” without side effects",
+    "url": "https://www.sciencedaily.com/releases/2026/04/260412221946.htm",
+    "source": "ScienceDaily",
+    "date": "2026-04-13T02:34:37.000Z"
+  },
+  {
+    "title": "Two simple eating habits linked to lower weight, study finds",
+    "url": "https://www.sciencedaily.com/releases/2026/04/260411090018.htm",
+    "source": "ScienceDaily",
+    "date": "2026-04-11T13:24:37.000Z"
+  },
+  {
+    "title": "Scientists discover hidden brain switch that tells you to stop eating",
+    "url": "https://www.sciencedaily.com/releases/2026/04/260406192811.htm",
+    "source": "ScienceDaily",
+    "date": "2026-04-06T23:28:11.000Z"
+  },
+  {
+    "title": "Scientists say BMI gets it wrong for over one third of adults",
+    "url": "https://www.sciencedaily.com/releases/2026/04/260402000229.htm",
+    "source": "ScienceDaily",
+    "date": "2026-04-03T04:19:13.000Z"
+  },
+  {
+    "title": "This simple Japanese eating habit could help you live longer without dieting",
+    "url": "https://www.sciencedaily.com/releases/2026/04/260401071940.htm",
+    "source": "ScienceDaily",
+    "date": "2026-04-01T11:19:40.000Z"
+  },
+  {
+    "title": "Scientists say this simple habit may help you lose more weight",
+    "url": "https://www.sciencedaily.com/releases/2026/03/260330233357.htm",
+    "source": "ScienceDaily",
+    "date": "2026-03-31T03:45:16.000Z"
+  },
+  {
+    "title": "Belly fat linked to heart failure risk even in people with normal weight",
+    "url": "https://www.sciencedaily.com/releases/2026/03/260319074558.htm",
+    "source": "ScienceDaily",
+    "date": "2026-03-19T23:40:51.000Z"
+  },
+  {
+    "title": "You don’t need to lose weight to reverse prediabetes, study finds",
+    "url": "https://www.sciencedaily.com/releases/2026/03/260318033129.htm",
+    "source": "ScienceDaily",
+    "date": "2026-03-18T07:31:29.000Z"
+  },
+  {
+    "title": "Parents’ stress may be quietly driving childhood obesity, Yale study finds",
+    "url": "https://www.sciencedaily.com/releases/2026/03/260307213228.htm",
+    "source": "ScienceDaily",
+    "date": "2026-03-09T00:28:48.000Z"
+  },
+  {
+    "title": "Pecans found to improve cholesterol and boost heart health",
+    "url": "https://www.sciencedaily.com/releases/2026/02/260221000317.htm",
+    "source": "ScienceDaily",
+    "date": "2026-02-22T13:52:17.000Z"
+  },
+  {
+    "title": "Nearly 200,000 people reveal the real key to heart health",
+    "url": "https://www.sciencedaily.com/releases/2026/02/260216084521.htm",
+    "source": "ScienceDaily",
+    "date": "2026-02-17T05:29:36.000Z"
+  },
+  {
+    "title": "Changing when you eat dramatically reduced Crohn’s disease symptoms",
+    "url": "https://www.sciencedaily.com/releases/2026/02/260211204204.htm",
+    "source": "ScienceDaily",
+    "date": "2026-02-12T02:25:28.000Z"
+  },
+  {
+    "title": "World hunger is still not going down after three years and obesity is still growing – UN report",
+    "url": "https://www.who.int/news/item/15-07-2019-world-hunger-is-still-not-going-down-after-three-years-and-obesity-is-still-growing-un-report",
+    "source": "WHO",
+    "date": "2019-07-15T12:27:11.000Z"
+  }
+]
