@@ -1,0 +1,91 @@
+name: Swallowable gastric balloon
+aka:
+- Allurion balloon
+- Elipse procedureless balloon
+category: endoscopic-device
+summary: A capsule balloon swallowed with water and filled via a thin tube without sedation. It deflates and passes naturally at 4 months, with 10% to 14% weight loss.
+howItWorks:
+- You swallow a vegetarian capsule holding a folded balloon attached to a hair-thin tube.
+- An X-ray confirms it is in the stomach, and a doctor fills it with fluid before gently pulling out the tube.
+- After about 16 weeks a valve opens, the balloon empties, and it passes out in the stool.
+isNew: true
+status:
+  fda: trials
+  ema: approved
+  checked: 2026-11
+effect:
+  avgLossPct: 12
+  range: About 10% to 14% of total body weight over 4 months in observational and trial reports
+  timeframe: 4 months
+safety:
+  score: 3
+  reason: Avoids endoscopy and anesthesia, but carries early nausea, dehydration, and a small risk of balloon intolerance or bowel obstruction when deflating.
+  source: https://pubmed.ncbi.nlm.nih.gov/32578028/
+price:
+  minUsd: 3500
+  maxUsd: 7000
+  unit: one-time
+  drivers: Widely offered self-pay in Europe, the Middle East and Latin America; not yet commercially approved by the FDA in the US.
+audience:
+  women:
+    fit: careful
+    note: Procedure-free short-term option where approved (outside US); avoid if pregnant or planning pregnancy within 6 months.
+  men:
+    fit: careful
+    note: Convenient 4-month jump-start where approved, though maintaining weight after it passes requires habit or medical follow-up.
+  kids:
+    fit: avoid
+    note: Intended for adults; not studied or approved for routine pediatric use.
+conditions:
+  type-2-diabetes:
+    fit: careful
+    reason: Short-term weight drop can ease blood sugar, but effects may fade after the balloon passes at 4 months.
+    source: https://pubmed.ncbi.nlm.nih.gov/32578028/
+  hernia:
+    fit: avoid
+    reason: Large hiatal hernias, prior abdominal surgery or bowel disease increase obstruction risk when the balloon passes.
+    source: https://pubmed.ncbi.nlm.nih.gov/32578028/
+  pregnancy:
+    fit: avoid
+    reason: Not safe during pregnancy or when trying to conceive.
+    source: https://www.fda.gov/medical-devices/weight-loss-and-weight-management-devices
+  kidney-stones:
+    fit: careful
+    reason: Early vomiting can dehydrate you and irritate kidneys unless fluids are kept up.
+    source: https://pubmed.ncbi.nlm.nih.gov/32578028/
+reviews:
+  likes:
+  - No anesthesia, no endoscopy and a 15-minute clinic visit.
+  - Passes on its own without a removal procedure in most cases.
+  complaints:
+  - Several days of nausea, cramps and difficulty keeping liquids down right after filling.
+  - Weight regain is common after month 4 without a structured follow-up plan.
+  sentiment: mixed
+  sources:
+  - title: Multicenter study of 1,770 swallowable balloon patients (Obesity Surgery)
+    url: https://pubmed.ncbi.nlm.nih.gov/32578028/
+cautions:
+- Do not use if you have had prior stomach or bowel surgery, Crohn's disease, or swallowing difficulties.
+- Seek urgent medical help for severe belly pain or persistent vomiting, as rare bowel blockages require endoscopic or surgical removal.
+sideEffects:
+  common:
+  - Nausea and vomiting for 2 to 5 days
+  - Abdominal cramping
+  - Acid reflux
+  serious:
+  - Small bowel obstruction during passage
+  - Severe intolerance requiring early endoscopic removal
+  - Stomach ulceration or pancreatitis (rare)
+research:
+- title: International multicenter experience with the Elipse swallowable balloon (1,770 patients)
+  year: 2020
+  finding: Mean weight loss was 14.2% at 4 months, with 2.9% intolerance requiring removal and 3 small-bowel obstructions reported.
+  url: https://pubmed.ncbi.nlm.nih.gov/32578028/
+media:
+  diagram: /diagrams/endoscopic-device.svg
+  videos: []
+compare:
+- intragastric-balloon
+- endoscopic-sleeve-gastroplasty
+- semaglutide
+lastChecked: 2026-11

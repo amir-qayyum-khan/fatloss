@@ -1,0 +1,86 @@
+name: Gastric aspiration device
+aka:
+- Aspiration therapy
+- AspireAssist (discontinued)
+category: endoscopic-device
+summary: A stomach tube and skin port that lets users drain about 30% of a meal after eating. It averaged 12% to 14% weight loss in trials, but the maker withdrew it from sale in 2022.
+howItWorks:
+- A doctor places a thin tube from the stomach to a small valve button on the belly skin.
+- About 20 to 30 minutes after a meal, the user attaches a small pump to drain part of the food into a toilet.
+- Slow, thorough chewing and drinking water are required for food to pass through the tube.
+isNew: false
+status:
+  fda: not-approved
+  ema: not-approved
+  checked: 2026-11
+effect:
+  avgLossPct: 12.1
+  range: 12% to 14% total body weight loss in the 1-year PATHWAY trial
+  timeframe: 12 months
+safety:
+  score: 2
+  reason: Skin-port irritation, infections, electrolyte shifts and tube leaks are notable risks, and the sole commercial system is no longer sold.
+  source: https://pubmed.ncbi.nlm.nih.gov/28640736/
+price:
+  minUsd: 0
+  maxUsd: 0
+  unit: one-time
+  drivers: Historically ~$8,000 to $13,000 self-pay; the US/EU maker ceased commercial sales in 2022, so new placements are generally unavailable.
+audience:
+  women:
+    fit: avoid
+    note: No longer commercially marketed; modern GLP-1 medicines, ESG and surgery offer safer or better-supported options.
+  men:
+    fit: avoid
+    note: Discontinued commercially in 2022; existing users need ongoing medical follow-up for tube maintenance or removal.
+  kids:
+    fit: avoid
+    note: Never approved for children or adolescents.
+conditions:
+  type-2-diabetes:
+    fit: avoid
+    reason: Discontinued device; standard nutrition, GLP-1 medicines or bariatric surgery are preferred.
+    source: https://www.fda.gov/medical-devices/weight-loss-and-weight-management-devices
+  hernia:
+    fit: avoid
+    reason: Requires placing a tube through the abdominal wall; not suitable with abdominal wall defects and no longer sold.
+    source: https://www.fda.gov/medical-devices/weight-loss-and-weight-management-devices
+  pregnancy:
+    fit: avoid
+    reason: Not safe during pregnancy.
+    source: https://www.fda.gov/medical-devices/weight-loss-and-weight-management-devices
+reviews:
+  likes:
+  - Allowed eating regular meals without changing stomach anatomy permanently.
+  - Forced slower eating and better chewing habits.
+  complaints:
+  - Daily draining into a toilet felt unpleasant or stigmatizing.
+  - Skin redness, leakage or soreness around the belly port; spare parts became hard to get after discontinuation.
+  sentiment: negative
+  sources:
+  - title: PATHWAY randomized trial (American Journal of Gastroenterology)
+    url: https://pubmed.ncbi.nlm.nih.gov/28640736/
+cautions:
+- The AspireAssist device was voluntarily withdrawn from the market in 2022 for commercial reasons; replacement parts are scarce.
+- Anyone with an existing tube should consult a gastroenterologist about safe removal or maintenance.
+sideEffects:
+  common:
+  - Irritation or granulation tissue at the skin port
+  - Abdominal cramping or nausea
+  - Tube clogs
+  serious:
+  - Deep abdominal wall infection or buried bumper
+  - Low potassium or electrolyte imbalance
+  - Gastric leakage or bleeding
+research:
+- title: PATHWAY 52-week randomized trial of aspiration therapy
+  year: 2017
+  finding: Produced 12.1% total weight loss at 1 year vs 3.5% with lifestyle counseling alone, though stoma-site adverse events were frequent.
+  url: https://pubmed.ncbi.nlm.nih.gov/28640736/
+media:
+  diagram: /diagrams/endoscopic-device.svg
+  videos: []
+compare:
+- endoscopic-sleeve-gastroplasty
+- intragastric-balloon
+lastChecked: 2026-11

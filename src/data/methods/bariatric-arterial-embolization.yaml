@@ -1,0 +1,86 @@
+name: Bariatric arterial embolization
+aka:
+- Left gastric artery embolization
+- BAE
+category: endoscopic-device
+summary: An experimental catheter procedure that blocks tiny arteries feeding the hunger-hormone area of the stomach. Early trials show roughly 7% to 10% weight loss; not FDA approved.
+howItWorks:
+- An interventional radiologist threads a tiny catheter from a wrist or groin artery to the left gastric artery.
+- Microscopic beads slow blood flow to the upper stomach (fundus), where ghrelin is made.
+- Lower ghrelin levels are meant to reduce hunger signals over the following months.
+isNew: true
+status:
+  fda: trials
+  ema: experimental
+  checked: 2026-11
+effect:
+  avgLossPct: 8
+  range: About 7% to 11% excess/total weight loss in small pilot trials
+  timeframe: 6 to 12 months
+safety:
+  score: 2
+  reason: Experimental vascular procedure with risks of stomach ulcers, unintended bead placement and artery injury; long-term safety is still under study.
+  source: https://pubmed.ncbi.nlm.nih.gov/30938605/
+price:
+  minUsd: 0
+  maxUsd: 10000
+  unit: one-time
+  drivers: Currently done primarily inside clinical trials (often free to enrolled volunteers); not a routine commercial treatment.
+audience:
+  women:
+    fit: careful
+    note: Experimental only; ask whether clinical trials are appropriate before considering unproven procedures.
+  men:
+    fit: careful
+    note: Experimental only; long-term effectiveness and durability remain unproven outside research studies.
+  kids:
+    fit: avoid
+    note: Experimental procedure studied only in adults.
+conditions:
+  type-2-diabetes:
+    fit: careful
+    reason: Insufficient long-term trial data; established medicines or surgery have far stronger evidence.
+    source: https://pubmed.ncbi.nlm.nih.gov/30938605/
+  heart-disease:
+    fit: careful
+    reason: Uses arterial catheterization and contrast dye; vascular risks need careful specialist review.
+    source: https://pubmed.ncbi.nlm.nih.gov/30938605/
+  pregnancy:
+    fit: avoid
+    reason: Uses X-ray fluoroscopy and experimental embolization; unsafe in pregnancy.
+    source: https://pubmed.ncbi.nlm.nih.gov/30938605/
+reviews:
+  likes:
+  - Minimally invasive outpatient catheter approach with no stomach incisions.
+  - Brief recovery compared with surgery.
+  complaints:
+  - Only available through specialized research trials.
+  - Smaller and less predictable weight loss than GLP-1 drugs or ESG.
+  sentiment: mixed
+  sources:
+  - title: BEAT Obesity 1-year trial (Radiology)
+    url: https://pubmed.ncbi.nlm.nih.gov/30938605/
+cautions:
+- Still investigational and not approved by the FDA or EMA as a standard obesity treatment.
+- Stomach mucosal ulcers occurred in early pilot patients; acid-blocking medicine is typically given around the procedure.
+sideEffects:
+  common:
+  - Mild upper abdominal pain or nausea
+  - Groin or wrist catheter-site bruising
+  - Shallow stomach lining irritation
+  serious:
+  - Deep stomach ulcers or bleeding
+  - Off-target embolization to spleen or pancreas
+  - Arterial dissection or contrast kidney injury
+research:
+- title: BEAT Obesity 1-year clinical trial of bariatric arterial embolization
+  year: 2019
+  finding: Achieved 11.5% excess weight loss at 12 months in 20 adults with severe obesity, with asymptomatic superficial gastric ulcers in 8 participants that healed.
+  url: https://pubmed.ncbi.nlm.nih.gov/30938605/
+media:
+  diagram: /diagrams/endoscopic-device.svg
+  videos: []
+compare:
+- endoscopic-sleeve-gastroplasty
+- semaglutide
+lastChecked: 2026-11

@@ -1,0 +1,100 @@
+name: Adjustable gastric band
+aka:
+- Lap-Band
+- Stomach band
+category: surgery
+summary: A silicone ring placed around the upper stomach and adjusted with saline. Now rarely used because weight loss is lower (about 14%) and many bands need removal.
+howItWorks:
+- Surgeons wrap an inflatable silicone band around the top of the stomach.
+- A port under the skin lets a doctor add or remove saline to tighten or loosen the band.
+- A tighter band slows food leaving the upper pouch, though it does not change gut hormones.
+isNew: false
+status:
+  fda: approved
+  ema: approved
+  checked: 2026-11
+effect:
+  avgLossPct: 14
+  range: Typically 10% to 17% of total body weight, with wide variation
+  timeframe: 12 to 24 months
+safety:
+  score: 2
+  reason: Lower immediate surgical risk than bypass, but high long-term rates of band slippage, erosion into the stomach, and reoperation for removal.
+  source: https://www.niddk.nih.gov/health-information/weight-management/bariatric-surgery/types
+price:
+  minUsd: 8000
+  maxUsd: 20000
+  unit: one-time
+  drivers: Initial surgery plus repeated clinic visits for band fills, and potential future surgery to remove or revise the band.
+audience:
+  women:
+    fit: careful
+    note: Largely replaced by sleeve gastrectomy and modern medicines; bands can be loosened during pregnancy if already in place.
+  men:
+    fit: careful
+    note: Rarely recommended today compared with sleeve, bypass or GLP-1 medicines due to high reoperation rates.
+  kids:
+    fit: avoid
+    note: Not FDA-approved for pediatric use; modern teen guidelines favor sleeve gastrectomy or RYGB when surgery is needed.
+conditions:
+  type-2-diabetes:
+    fit: careful
+    reason: Improves blood sugar mainly through weight loss, much less reliably than sleeve or bypass.
+    source: https://pubmed.ncbi.nlm.nih.gov/36280539/
+  hernia:
+    fit: careful
+    reason: Hiatal hernias often need repair at placement, and bands can worsen reflux or esophageal dilation.
+    source: https://www.niddk.nih.gov/health-information/weight-management/bariatric-surgery/side-effects
+  gallstones:
+    fit: careful
+    reason: Weight loss can still trigger gallstones, though usually at lower rates than rapid-loss surgeries.
+    source: https://www.niddk.nih.gov/health-information/weight-management/bariatric-surgery/side-effects
+  heart-disease:
+    fit: careful
+    reason: Anesthesia carries risk in heart disease, while weight-loss benefit is less predictable than modern options.
+    source: https://pubmed.ncbi.nlm.nih.gov/36280539/
+  pregnancy:
+    fit: avoid
+    reason: Do not implant a band during pregnancy; existing bands often need fluid removed to protect nutrition.
+    source: https://www.niddk.nih.gov/health-information/weight-management/bariatric-surgery/side-effects
+  joint-problems:
+    fit: careful
+    reason: Modest weight loss can ease joint load, though long-term durability is poorer than other surgeries.
+    source: https://pubmed.ncbi.nlm.nih.gov/36280539/
+reviews:
+  likes:
+  - Reversible without cutting or removing stomach tissue.
+  - Short initial hospital stay.
+  complaints:
+  - Frequent vomiting or food getting stuck if eaten too fast.
+  - Many people regain weight or need surgery years later to remove the band.
+  - Ongoing clinic trips for saline adjustments.
+  sentiment: negative
+  sources:
+  - title: NIDDK - Types of Weight-loss Surgery
+    url: https://www.niddk.nih.gov/health-information/weight-management/bariatric-surgery/types
+cautions:
+- Ask your surgeon why a band would be chosen over sleeve gastrectomy or GLP-1 therapy; most centers rarely place new bands now.
+- Seek prompt care for new trouble swallowing, reflux or port pain.
+sideEffects:
+  common:
+  - Regurgitation or food sticking
+  - Reflux and heartburn
+  - Port site soreness
+  serious:
+  - Band slippage or pouch enlargement
+  - Band erosion into the stomach wall
+  - Esophageal dilation requiring removal
+research:
+- title: ASMBS/IFSO 2022 Guideline on Indications for Metabolic and Bariatric Surgery
+  year: 2022
+  finding: Notes that gastric banding has declined sharply worldwide due to high long-term complication and explantation rates compared with sleeve and bypass.
+  url: https://pubmed.ncbi.nlm.nih.gov/36280539/
+media:
+  diagram: /diagrams/bariatric-surgery.svg
+  videos: []
+compare:
+- sleeve-gastrectomy
+- endoscopic-sleeve-gastroplasty
+- revision-bariatric-surgery
+lastChecked: 2026-11

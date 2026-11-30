@@ -1,0 +1,102 @@
+name: Intragastric balloon (endoscopic)
+aka:
+- Stomach balloon
+- Orbera / Spatz3 balloon
+category: endoscopic-device
+summary: A temporary fluid-filled silicone balloon placed in the stomach via a scope for 6 to 8 months. Average weight loss is around 10% to 15%, though regain is common after removal.
+howItWorks:
+- Under sedation, a doctor places a deflated silicone balloon down the throat into the stomach.
+- The balloon is filled with sterile saline (sometimes with blue dye to warn of leaks).
+- Taking up stomach space limits meal size until an endoscope removes it months later.
+isNew: false
+status:
+  fda: approved
+  ema: approved
+  checked: 2026-11
+effect:
+  avgLossPct: 12
+  range: Typically 10% to 15% of total body weight while in place
+  timeframe: 6 to 12 months
+safety:
+  score: 2
+  reason: Very common nausea and vomiting in the first week; FDA safety alerts warn of rare spontaneous over-inflation, pancreatitis and stomach ulcers or tears.
+  source: https://www.fda.gov/medical-devices/weight-loss-and-weight-management-devices
+price:
+  minUsd: 6000
+  maxUsd: 10000
+  unit: one-time
+  drivers: Almost always self-pay in the US, covering placement, nutrition coaching and endoscopic removal; cheaper in Europe and Mexico.
+audience:
+  women:
+    fit: careful
+    note: Temporary option for adults with BMI 30 to 40, or as a bridge before surgery; avoid if planning pregnancy soon.
+  men:
+    fit: careful
+    note: Temporary tool for adults with BMI 30 to 40; long-term weight keeping depends on habits or follow-up therapy after removal.
+  kids:
+    fit: avoid
+    note: FDA-approved for adults aged 22 and older; not standard care for children.
+conditions:
+  type-2-diabetes:
+    fit: careful
+    reason: Short-term weight loss improves blood sugar, but weight regain after removal can reverse gains unless paired with ongoing care.
+    source: https://www.fda.gov/medical-devices/weight-loss-and-weight-management-devices
+  hernia:
+    fit: avoid
+    reason: Large hiatal hernias and prior stomach surgery are standard contraindications for fluid-filled gastric balloons.
+    source: https://www.fda.gov/medical-devices/weight-loss-and-weight-management-devices
+  pregnancy:
+    fit: avoid
+    reason: Must not be placed during pregnancy and should be removed if pregnancy occurs.
+    source: https://www.fda.gov/medical-devices/weight-loss-and-weight-management-devices
+  heart-disease:
+    fit: careful
+    reason: Early dehydration from vomiting can strain the heart and kidneys; needs medical clearance.
+    source: https://www.fda.gov/medical-devices/weight-loss-and-weight-management-devices
+  kidney-stones:
+    fit: careful
+    reason: First-week nausea and poor fluid intake can trigger dehydration and kidney stone flares.
+    source: https://www.fda.gov/medical-devices/weight-loss-and-weight-management-devices
+  joint-problems:
+    fit: careful
+    reason: Temporary weight drop can help prepare for joint surgery, though lasting benefit requires keeping the weight off.
+    source: https://www.fda.gov/medical-devices/weight-loss-and-weight-management-devices
+reviews:
+  likes:
+  - Reversible, temporary and involves no cutting or permanent stomach changes.
+  - Can jump-start weight loss before a planned knee or hip surgery.
+  complaints:
+  - Intense nausea, cramping and vomiting during the first 3 to 7 days.
+  - Weight often creeps back once the balloon is taken out.
+  - Self-pay cost for a short-term device.
+  sentiment: mixed
+  sources:
+  - title: FDA - Weight-Loss and Weight-Management Devices
+    url: https://www.fda.gov/medical-devices/weight-loss-and-weight-management-devices
+cautions:
+- Never leave a balloon in beyond its approved removal window (6 to 8 months), as deflation and bowel blockage risk rises sharply.
+- Seek immediate care for severe belly pain, worsening reflux, or blue-green urine (a leak warning).
+- Not safe if you have had prior stomach or esophageal surgery or large hiatal hernias.
+sideEffects:
+  common:
+  - Strong nausea and vomiting in week 1
+  - Belly cramping and bloating
+  - Acid reflux
+  serious:
+  - Acute pancreatitis or stomach ulcers
+  - Spontaneous balloon over-inflation
+  - Balloon deflation causing bowel blockage
+  - Stomach or esophageal perforation
+research:
+- title: FDA Safety Updates and Pivotal Trial Summary for Liquid-Filled Intragastric Balloons
+  year: 2020
+  finding: Balloons produced ~10% to 15% weight loss over 6 to 8 months, while FDA required boxed warnings for rare deaths, pancreatitis and hyperinflation.
+  url: https://www.fda.gov/medical-devices/weight-loss-and-weight-management-devices
+media:
+  diagram: /diagrams/endoscopic-device.svg
+  videos: []
+compare:
+- swallowable-gastric-balloon
+- endoscopic-sleeve-gastroplasty
+- semaglutide
+lastChecked: 2026-11

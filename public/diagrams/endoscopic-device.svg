@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-labelledby="t d">
+  <title id="t">How endoscopic weight-loss procedures work</title>
+  <desc id="d">A doctor passes a thin flexible tube through the mouth into the stomach without skin cuts, then places a balloon or stitches the stomach smaller.</desc>
+  <style>
+    .bg{fill:#f0f3ef}.box{fill:#ffffff;stroke:#d9ded9;stroke-width:2}.main{fill:#1f6f5c}.mt{fill:#ffffff;font:600 16px system-ui,sans-serif}
+    .t{fill:#1c2421;font:600 16px system-ui,sans-serif}.s{fill:#4a5651;font:14px system-ui,sans-serif}.ln{stroke:#1f6f5c;stroke-width:3;fill:none}
+    @media (prefers-color-scheme:dark){.bg{fill:#242d28}.box{fill:#1b221e;stroke:#33403a}.main{fill:#4fb89c}.mt{fill:#0c1411}.t{fill:#e8ede9}.s{fill:#aab6af}.ln{stroke:#4fb89c}}
+  </style>
+  <rect class="bg" width="640" height="300" rx="14"/>
+  <rect class="main" x="20" y="115" width="160" height="70" rx="12"/>
+  <text class="mt" x="100" y="145" text-anchor="middle">Endoscopic tool</text>
+  <text class="mt" x="100" y="168" text-anchor="middle">via the mouth</text>
+  <path class="ln" d="M180 135 C235 135 235 55 290 55"/>
+  <path class="ln" d="M180 150 L290 150"/>
+  <path class="ln" d="M180 165 C235 165 235 245 290 245"/>
+  <rect class="box" x="290" y="20" width="330" height="70" rx="12"/>
+  <text class="t" x="306" y="48">No abdominal cuts</text><text class="s" x="306" y="72">Done through the throat under sedation</text>
+  <rect class="box" x="290" y="115" width="330" height="70" rx="12"/>
+  <text class="t" x="306" y="143">Less room in stomach</text><text class="s" x="306" y="167">Balloon takes up space or stitches narrow stomach</text>
+  <rect class="box" x="290" y="210" width="330" height="70" rx="12"/>
+  <text class="t" x="306" y="238">Earlier fullness</text><text class="s" x="306" y="262">Smaller portions feel satisfying with shorter recovery</text>
+</svg>

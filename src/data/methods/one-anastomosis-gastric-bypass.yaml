@@ -1,0 +1,108 @@
+name: One-anastomosis gastric bypass
+aka:
+- OAGB
+- Mini-gastric bypass
+category: surgery
+summary: A single-connection gastric bypass using a long narrow pouch connected to a loop of small intestine. Weight loss matches or slightly exceeds RYGB, with bile reflux risk.
+howItWorks:
+- Surgeons shape a long, narrow stomach pouch rather than a tiny round one.
+- One surgical connection joins the pouch to a loop of the small intestine.
+- Less stomach capacity and bypassed bowel cut calories and hunger hormones.
+isNew: false
+status:
+  fda: approved
+  ema: approved
+  checked: 2026-11
+effect:
+  avgLossPct: 28
+  range: Roughly 25% to 32% of total body weight at 1 to 2 years
+  timeframe: 12 to 24 months
+safety:
+  score: 2
+  reason: Major surgery with risks of malnutrition, diarrhea, marginal ulcers and bile reflux into the stomach pouch or esophagus.
+  source: https://pubmed.ncbi.nlm.nih.gov/30851879/
+price:
+  minUsd: 8000
+  maxUsd: 28000
+  unit: one-time
+  drivers: Widely performed in Europe, Asia and Latin America; less common in the US, where self-pay costs align with standard bypass.
+audience:
+  women:
+    fit: careful
+    note: Effective bariatric option for adults, though higher risk of iron and nutrient deficiency means strict pre-pregnancy monitoring is vital.
+  men:
+    fit: best
+    note: Effective for adults meeting surgical criteria, particularly with severe obesity or type 2 diabetes.
+  kids:
+    fit: avoid
+    note: Standard teen guidelines focus on sleeve gastrectomy and RYGB rather than OAGB due to limited pediatric long-term data.
+conditions:
+  type-2-diabetes:
+    fit: best
+    reason: In the YOMEGA randomized trial, OAGB matched or exceeded RYGB for diabetes improvement.
+    source: https://pubmed.ncbi.nlm.nih.gov/30851879/
+  type-1-diabetes:
+    fit: careful
+    reason: Malabsorption and changing meal size make insulin dosing harder and require specialist diabetes care.
+    source: https://pubmed.ncbi.nlm.nih.gov/36280539/
+  gallstones:
+    fit: careful
+    reason: Rapid weight loss raises gallstone risk, similar to other bypass operations.
+    source: https://www.niddk.nih.gov/health-information/weight-management/bariatric-surgery/side-effects
+  kidney-stones:
+    fit: careful
+    reason: Bypassed bowel increases oxalate absorption and kidney stone risk.
+    source: https://www.niddk.nih.gov/health-information/weight-management/bariatric-surgery/side-effects
+  heart-disease:
+    fit: careful
+    reason: Improves metabolic risk factors long term, but requires cardiac evaluation before surgery.
+    source: https://pubmed.ncbi.nlm.nih.gov/36280539/
+  high-blood-pressure:
+    fit: best
+    reason: Substantial weight loss frequently lowers blood pressure.
+    source: https://pubmed.ncbi.nlm.nih.gov/30851879/
+  pregnancy:
+    fit: avoid
+    reason: Unsafe during pregnancy; avoid conceiving until weight stabilizes and nutrient levels are checked.
+    source: https://www.niddk.nih.gov/health-information/weight-management/bariatric-surgery/side-effects
+  joint-problems:
+    fit: best
+    reason: Significant weight loss relieves stress on weight-bearing joints.
+    source: https://pubmed.ncbi.nlm.nih.gov/36280539/
+reviews:
+  likes:
+  - Shorter operating time than classic two-connection bypass.
+  - Strong weight loss and blood-sugar control.
+  complaints:
+  - Bile reflux and foul-smelling loose stools in some patients.
+  - Higher rate of iron, vitamin and protein deficiency than sleeve gastrectomy.
+  sentiment: mixed
+  sources:
+  - title: YOMEGA randomized trial (Lancet)
+    url: https://pubmed.ncbi.nlm.nih.gov/30851879/
+cautions:
+- Lifelong vitamin, mineral and protein tracking is mandatory.
+- Report persistent heartburn or bitter bile taste; severe bile reflux sometimes requires conversion to RYGB.
+- Avoid NSAID painkillers and smoking.
+sideEffects:
+  common:
+  - Loose stools or steatorrhea
+  - Bile reflux or heartburn
+  - Iron and vitamin deficiencies
+  serious:
+  - Severe protein-calorie malnutrition
+  - Marginal ulcers or leaks
+  - Chronic esophageal irritation from bile reflux
+research:
+- title: YOMEGA randomized non-inferiority trial (OAGB vs RYGB)
+  year: 2019
+  finding: OAGB matched RYGB for weight loss at 2 years, but had more diarrhea, steatorrhea and nutritional adverse events.
+  url: https://pubmed.ncbi.nlm.nih.gov/30851879/
+media:
+  diagram: /diagrams/bariatric-surgery.svg
+  videos: []
+compare:
+- gastric-bypass-rygb
+- sadi-s-duodenal-switch
+- sleeve-gastrectomy
+lastChecked: 2026-11

@@ -1,0 +1,107 @@
+name: SADI-S / duodenal switch
+aka:
+- Single-anastomosis duodeno-ileal bypass with sleeve
+- BPD/DS
+category: surgery
+summary: A combined sleeve gastrectomy and intestinal bypass for very high BMI. It delivers the largest surgical weight loss (30% to 40%), with the highest nutrient risk.
+howItWorks:
+- Surgeons first create a gastric sleeve, then bypass a long stretch of small intestine.
+- Far fewer calories and fats are absorbed from food.
+- Strong shifts in gut hormones suppress appetite and improve blood sugar.
+isNew: true
+status:
+  fda: approved
+  ema: approved
+  checked: 2026-11
+effect:
+  avgLossPct: 35
+  range: Often 30% to 40% of total body weight
+  timeframe: 12 to 24 months
+safety:
+  score: 2
+  reason: Complex surgery with the highest rates of vitamin, mineral and protein deficiencies plus chronic loose stools; requires strict specialist follow-up.
+  source: https://pubmed.ncbi.nlm.nih.gov/32067948/
+price:
+  minUsd: 15000
+  maxUsd: 38000
+  unit: one-time
+  drivers: Higher operating time and hospital stay raise self-pay costs; often reserved for BMI 40+ or 50+ or two-stage surgery.
+audience:
+  women:
+    fit: careful
+    note: Powerful option for very severe obesity, but high malabsorption makes strict supplement use essential, especially before any future pregnancy.
+  men:
+    fit: best
+    note: Strong option for adults with very severe obesity (often BMI 50+) or hard-to-control diabetes.
+  kids:
+    fit: avoid
+    note: Rarely used in adolescents because lifelong malabsorption risks interfere with growth and bone density.
+conditions:
+  type-2-diabetes:
+    fit: best
+    reason: Achieves the highest rates of type 2 diabetes remission among bariatric operations.
+    source: https://pubmed.ncbi.nlm.nih.gov/32067948/
+  type-1-diabetes:
+    fit: careful
+    reason: Severe malabsorption makes blood sugar swings unpredictable and requires intensive endocrine care.
+    source: https://pubmed.ncbi.nlm.nih.gov/36280539/
+  gallstones:
+    fit: careful
+    reason: Very rapid weight loss raises gallstone risk; preventive care or gallbladder removal is sometimes discussed.
+    source: https://www.niddk.nih.gov/health-information/weight-management/bariatric-surgery/side-effects
+  kidney-stones:
+    fit: careful
+    reason: Fat malabsorption increases gut oxalate absorption and calcium-oxalate kidney stones.
+    source: https://www.niddk.nih.gov/health-information/weight-management/bariatric-surgery/side-effects
+  heart-disease:
+    fit: careful
+    reason: Strongly reduces cardiometabolic risk long term, but longer anesthesia requires strict pre-op heart screening.
+    source: https://pubmed.ncbi.nlm.nih.gov/36280539/
+  high-blood-pressure:
+    fit: best
+    reason: High rates of blood pressure improvement accompany the large weight loss.
+    source: https://pubmed.ncbi.nlm.nih.gov/32067948/
+  pregnancy:
+    fit: avoid
+    reason: High nutrient malabsorption poses serious risks in pregnancy unless tightly monitored well after weight stabilizes.
+    source: https://www.niddk.nih.gov/health-information/weight-management/bariatric-surgery/side-effects
+  joint-problems:
+    fit: best
+    reason: Large weight reductions markedly improve mobility in severe obesity.
+    source: https://pubmed.ncbi.nlm.nih.gov/36280539/
+reviews:
+  likes:
+  - Highest sustained weight loss and diabetes remission rates.
+  - SADI-S simplifies the classic duodenal switch to one bowel connection.
+  complaints:
+  - Frequent loose, oily or foul-smelling stools and gas.
+  - Expensive lifelong regimen of fat-soluble vitamins (A, D, E, K), iron, zinc and protein.
+  sentiment: mixed
+  sources:
+  - title: ASMBS Updated Statement on SADI-S
+    url: https://pubmed.ncbi.nlm.nih.gov/32067948/
+cautions:
+- Lifelong high-dose fat-soluble vitamins, minerals and high protein intake are non-negotiable.
+- Only choose a surgical center experienced in SADI-S and duodenal switch follow-up.
+sideEffects:
+  common:
+  - Frequent bowel movements or oily stools
+  - Bloating and foul-smelling gas
+  - Low vitamin D, A, E, K, iron or zinc
+  serious:
+  - Severe protein malnutrition
+  - Bone thinning or night blindness from vitamin shortages
+  - Surgical leaks or bowel obstruction
+research:
+- title: ASMBS Position Statement on Single-Anastomosis Duodeno-Ileal Bypass with Sleeve
+  year: 2020
+  finding: Recognized SADI-S as an appropriate metabolic procedure providing strong weight loss with fewer bowel connections than traditional duodenal switch.
+  url: https://pubmed.ncbi.nlm.nih.gov/32067948/
+media:
+  diagram: /diagrams/bariatric-surgery.svg
+  videos: []
+compare:
+- gastric-bypass-rygb
+- sleeve-gastrectomy
+- one-anastomosis-gastric-bypass
+lastChecked: 2026-11

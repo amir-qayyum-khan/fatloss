@@ -1,0 +1,103 @@
+name: Endoscopic sleeve gastroplasty (ESG)
+aka:
+- Accordion procedure
+- Non-surgical stomach stitching
+category: endoscopic-device
+summary: An outpatient procedure that stitches the stomach smaller from the inside using a scope through the mouth. Average weight loss is about 13% to 16% at 1 year without skin cuts.
+howItWorks:
+- Under sedation, a doctor guides a flexible endoscope down the throat into the stomach.
+- Internal stitches fold the stomach walls into a narrower tube, cutting volume by roughly 70%.
+- Food stays longer, so you feel full after smaller meals without removing stomach tissue.
+isNew: true
+status:
+  fda: approved
+  ema: approved
+  checked: 2026-11
+effect:
+  avgLossPct: 13.6
+  range: Typically 12% to 18% of total body weight at 1 year (MERIT trial averaged 13.6%)
+  timeframe: 12 months
+safety:
+  score: 3
+  reason: Lower serious risk than bariatric surgery (about 2% serious adverse events in the MERIT trial), though abdominal cramping and nausea are common early on.
+  source: https://pubmed.ncbi.nlm.nih.gov/35908571/
+price:
+  minUsd: 8000
+  maxUsd: 14000
+  unit: one-time
+  drivers: Usually self-pay in the US ($9,000 to $14,000) because many insurers still exclude endoscopic weight-loss procedures; lower in Europe and Latin America.
+audience:
+  women:
+    fit: best
+    note: FDA-authorized for adults with BMI 30 to 50 who have not succeeded with lifestyle changes alone.
+  men:
+    fit: best
+    note: Outpatient option for adults with BMI 30 to 50 wanting an option between medication and surgery.
+  kids:
+    fit: avoid
+    note: FDA authorization is for adults; long-term pediatric growth data are still limited.
+conditions:
+  type-2-diabetes:
+    fit: careful
+    reason: Weight loss improves blood sugar and insulin resistance, though long-term diabetes remission data are less extensive than for surgery.
+    source: https://pubmed.ncbi.nlm.nih.gov/35908571/
+  hernia:
+    fit: careful
+    reason: Large hiatal hernias usually need pre-procedure evaluation because ESG does not repair the diaphragm opening.
+    source: https://pubmed.ncbi.nlm.nih.gov/35908571/
+  gallstones:
+    fit: careful
+    reason: Faster weight loss can trigger gallstones, though at lower rates than sleeve surgery.
+    source: https://www.niddk.nih.gov/health-information/weight-management/bariatric-surgery/side-effects
+  heart-disease:
+    fit: careful
+    reason: Requires anesthesia clearance; less invasive than open or laparoscopic surgery.
+    source: https://pubmed.ncbi.nlm.nih.gov/35908571/
+  high-blood-pressure:
+    fit: best
+    reason: Weight reduction after ESG improved blood pressure and metabolic markers in the MERIT trial.
+    source: https://pubmed.ncbi.nlm.nih.gov/35908571/
+  pregnancy:
+    fit: avoid
+    reason: Elective endoscopic stomach stitching is not done during pregnancy.
+    source: https://www.fda.gov/medical-devices/weight-loss-and-weight-management-devices
+  joint-problems:
+    fit: best
+    reason: Moderate-to-large weight loss helps relieve pressure on hips and knees.
+    source: https://pubmed.ncbi.nlm.nih.gov/35908571/
+reviews:
+  likes:
+  - No external scars, same-day discharge, and fast return to desk work in days.
+  - Fewer long-term vitamin shortages and reflux than surgical sleeve gastrectomy.
+  complaints:
+  - Usually not covered by insurance, leading to high out-of-pocket bills.
+  - Cramping and nausea during the first week; stitches can loosen over time if portions grow.
+  sentiment: positive
+  sources:
+  - title: MERIT randomized trial (The Lancet)
+    url: https://pubmed.ncbi.nlm.nih.gov/35908571/
+cautions:
+- Follow the staged liquid-to-soft-food diet after the procedure so internal stitches heal securely.
+- Ongoing nutrition and lifestyle support is essential to avoid stretching the stitched pouch.
+sideEffects:
+  common:
+  - Upper belly cramping for a few days
+  - Nausea and sore throat
+  - Heartburn or constipation
+  serious:
+  - Gastrointestinal bleeding
+  - Fluid collection or infection near the stomach
+  - Tears needing surgical repair (rare)
+research:
+- title: MERIT multicenter randomized trial of ESG plus lifestyle vs lifestyle alone
+  year: 2022
+  finding: ESG achieved 13.6% total body weight loss at 52 weeks vs 0.8% with lifestyle changes alone, with a 2% serious adverse event rate.
+  url: https://pubmed.ncbi.nlm.nih.gov/35908571/
+media:
+  diagram: /diagrams/endoscopic-device.svg
+  videos: []
+compare:
+- sleeve-gastrectomy
+- intragastric-balloon
+- semaglutide
+lastChecked: 2026-11

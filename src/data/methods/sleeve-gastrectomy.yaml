@@ -1,0 +1,120 @@
+name: Sleeve gastrectomy
+aka:
+- Gastric sleeve
+- Vertical sleeve gastrectomy (VSG)
+category: surgery
+summary: Keyhole surgery that removes about 80% of the stomach, leaving a narrow tube. It is the most common bariatric surgery, with about 20% to 25% weight loss.
+howItWorks:
+- Surgeons remove the curved outer part of the stomach permanently.
+- The smaller sleeve holds much less food at each meal.
+- Removing that stomach tissue also lowers ghrelin, a hunger hormone.
+isNew: false
+status:
+  fda: approved
+  ema: approved
+  checked: 2026-11
+effect:
+  avgLossPct: 22
+  range: Often 20% to 25% of total body weight at 1 to 2 years
+  timeframe: 12 to 24 months
+safety:
+  score: 2
+  reason: Major surgery with general anesthesia. Staple-line leaks, bleeding, reflux and blood clots are uncommon but serious, so lifelong surgical follow-up is needed.
+  source: https://www.niddk.nih.gov/health-information/weight-management/bariatric-surgery/side-effects
+price:
+  minUsd: 9000
+  maxUsd: 25000
+  unit: one-time
+  drivers: US self-pay prices often run $10,000 to $25,000; insurance may cover it at BMI 35+ (or 30+ with diabetes). Costs are lower in many other countries.
+audience:
+  women:
+    fit: best
+    note: Effective for adults who meet surgical BMI criteria. Wait 12 to 18 months after surgery before pregnancy so weight and nutrition stabilize.
+  men:
+    fit: best
+    note: Effective for adults who meet surgical BMI criteria, with strong benefits for sleep apnea and blood pressure.
+  kids:
+    fit: careful
+    minAge: 13
+    note: Guidelines allow bariatric surgery for teens 13+ with severe obesity at specialized pediatric centers with family support.
+conditions:
+  type-2-diabetes:
+    fit: best
+    reason: Strongly improves blood sugar and often brings diabetes remission, though slightly less often than gastric bypass.
+    source: https://pubmed.ncbi.nlm.nih.gov/28199805/
+  type-1-diabetes:
+    fit: careful
+    reason: Can help obesity alongside type 1 diabetes, but insulin doses and hypoglycemia risk need close endocrinology follow-up.
+    source: https://pubmed.ncbi.nlm.nih.gov/36280539/
+  hernia:
+    fit: careful
+    reason: Surgeons often repair a hiatal or abdominal wall hernia at the same time; untreated hiatal hernias can worsen reflux after a sleeve.
+    source: https://www.niddk.nih.gov/health-information/weight-management/bariatric-surgery/types
+  gallstones:
+    fit: careful
+    reason: Rapid weight loss after sleeve surgery raises gallstone risk; doctors sometimes prescribe preventive bile-acid medicine.
+    source: https://www.niddk.nih.gov/health-information/weight-management/bariatric-surgery/side-effects
+  kidney-stones:
+    fit: careful
+    reason: Fluid intake is harder right after surgery, so dehydration can raise stone risk unless you sip water regularly.
+    source: https://www.niddk.nih.gov/health-information/weight-management/bariatric-surgery/side-effects
+  pcos:
+    fit: best
+    reason: Substantial weight loss often restores regular periods and improves insulin resistance in people with PCOS.
+    source: https://pubmed.ncbi.nlm.nih.gov/36280539/
+  heart-disease:
+    fit: careful
+    reason: Cuts long-term heart risk, though surgery itself requires pre-operative heart clearance.
+    source: https://pubmed.ncbi.nlm.nih.gov/36280539/
+  high-blood-pressure:
+    fit: best
+    reason: Weight loss after sleeve surgery commonly lowers blood pressure and cuts medication needs.
+    source: https://pubmed.ncbi.nlm.nih.gov/29340677/
+  pregnancy:
+    fit: avoid
+    reason: Never performed during pregnancy; guidelines advise delaying pregnancy 12 to 18 months after surgery.
+    source: https://www.niddk.nih.gov/health-information/weight-management/bariatric-surgery/side-effects
+  joint-problems:
+    fit: best
+    reason: Large weight loss takes pressure off knees and hips and can make joint replacement safer if needed.
+    source: https://pubmed.ncbi.nlm.nih.gov/36280539/
+reviews:
+  likes:
+  - Steady, large weight loss without keeping a foreign device inside the body.
+  - Hunger drops sharply in the first year.
+  - Simpler anatomy than intestinal bypass, with fewer severe vitamin deficiencies.
+  complaints:
+  - Heartburn and acid reflux can start or get worse after surgery.
+  - Permanent change to the stomach; some weight regain happens after a few years.
+  - Strict small-meal eating and daily vitamins for life.
+  sentiment: positive
+  sources:
+  - title: NIDDK - Types of Weight-loss Surgery
+    url: https://www.niddk.nih.gov/health-information/weight-management/bariatric-surgery/types
+cautions:
+- This surgery cannot be reversed.
+- Take daily multivitamins and get yearly blood tests for life.
+- Tell your surgeon if you already have severe acid reflux, as bypass may suit you better.
+sideEffects:
+  common:
+  - Heartburn or acid reflux
+  - Nausea when eating too fast
+  - Hair thinning during fast weight loss
+  - Mild vitamin or iron deficiencies
+  serious:
+  - Staple-line leak or internal bleeding
+  - Blood clots in legs or lungs
+  - Severe reflux or narrowing of the sleeve
+research:
+- title: SLEEVEPASS 5-year randomized trial (sleeve vs gastric bypass)
+  year: 2018
+  finding: Sleeve gastrectomy produced substantial, durable weight loss at 5 years, slightly less than gastric bypass, with less reflux in bypass patients.
+  url: https://pubmed.ncbi.nlm.nih.gov/29340677/
+media:
+  diagram: /diagrams/bariatric-surgery.svg
+  videos: []
+compare:
+- gastric-bypass-rygb
+- endoscopic-sleeve-gastroplasty
+- tirzepatide
+lastChecked: 2026-11

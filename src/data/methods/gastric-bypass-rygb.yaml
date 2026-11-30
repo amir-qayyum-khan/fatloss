@@ -1,0 +1,118 @@
+name: Gastric bypass (RYGB)
+aka:
+- Roux-en-Y gastric bypass
+- Stomach bypass
+category: surgery
+summary: Surgery that makes a small stomach pouch and routes food past the upper small intestine. Average weight loss is about 25% to 30%, with strong diabetes benefits.
+howItWorks:
+- Surgeons staple a walnut-sized pouch at the top of the stomach.
+- The pouch connects directly to the middle part of the small intestine.
+- Food skips the lower stomach and first part of the bowel, cutting appetite and calorie uptake.
+isNew: false
+status:
+  fda: approved
+  ema: approved
+  checked: 2026-11
+effect:
+  avgLossPct: 27
+  range: Often 25% to 30% of total body weight at 1 to 2 years
+  timeframe: 12 to 24 months
+safety:
+  score: 2
+  reason: Major surgery with risks of leaks, bowel blockage, ulcers and lifelong vitamin deficiencies; requires lifelong medical monitoring.
+  source: https://www.niddk.nih.gov/health-information/weight-management/bariatric-surgery/side-effects
+price:
+  minUsd: 12000
+  maxUsd: 35000
+  unit: one-time
+  drivers: US self-pay ranges roughly $15,000 to $35,000; insurance often covers it when BMI criteria are met. Lower in Europe, India and Mexico.
+audience:
+  women:
+    fit: best
+    note: Gold-standard surgery for adults meeting BMI criteria, especially with reflux or type 2 diabetes. Delay pregnancy 12 to 18 months after surgery.
+  men:
+    fit: best
+    note: Strongly effective for adults with severe obesity, reflux or type 2 diabetes.
+  kids:
+    fit: careful
+    minAge: 13
+    note: Reserved for teens 13+ with severe obesity at experienced pediatric bariatric centers.
+conditions:
+  type-2-diabetes:
+    fit: best
+    reason: Produces high rates of diabetes improvement and remission in randomized trials.
+    source: https://pubmed.ncbi.nlm.nih.gov/28199805/
+  type-1-diabetes:
+    fit: careful
+    reason: Alters food absorption speed, which can complicate mealtime insulin timing and raise low-sugar risk.
+    source: https://pubmed.ncbi.nlm.nih.gov/36280539/
+  hernia:
+    fit: careful
+    reason: Often relieves hiatal-hernia reflux, though surgeons must watch for internal hernias years after bypass.
+    source: https://www.niddk.nih.gov/health-information/weight-management/bariatric-surgery/side-effects
+  gallstones:
+    fit: careful
+    reason: Rapid weight loss increases gallstone risk; preventive medicine may be prescribed during the first 6 months.
+    source: https://www.niddk.nih.gov/health-information/weight-management/bariatric-surgery/side-effects
+  kidney-stones:
+    fit: careful
+    reason: Bypass can raise oxalate absorption in the gut, increasing calcium-oxalate kidney stone risk.
+    source: https://www.niddk.nih.gov/health-information/weight-management/bariatric-surgery/side-effects
+  pcos:
+    fit: best
+    reason: Marked weight loss improves insulin sensitivity and hormone balance in PCOS.
+    source: https://pubmed.ncbi.nlm.nih.gov/36280539/
+  heart-disease:
+    fit: careful
+    reason: Lowers long-term cardiovascular events, though heart clearance is required before major surgery.
+    source: https://pubmed.ncbi.nlm.nih.gov/36280539/
+  high-blood-pressure:
+    fit: best
+    reason: Blood pressure commonly improves significantly within months after surgery.
+    source: https://pubmed.ncbi.nlm.nih.gov/28199805/
+  pregnancy:
+    fit: avoid
+    reason: Not done during pregnancy, and pregnancy after bypass needs careful nutrition monitoring and a 12 to 18 month wait.
+    source: https://www.niddk.nih.gov/health-information/weight-management/bariatric-surgery/side-effects
+  joint-problems:
+    fit: best
+    reason: Substantial weight reduction eases pain and load on weight-bearing joints.
+    source: https://pubmed.ncbi.nlm.nih.gov/36280539/
+reviews:
+  likes:
+  - Largest long-term track record of durable weight loss.
+  - Often resolves existing acid reflux and improves type 2 diabetes fast.
+  complaints:
+  - Dumping syndrome (nausea, sweating, cramps) after sugary or fatty foods.
+  - Strict lifelong need for vitamin B12, iron, calcium and vitamin D supplements.
+  - Higher risk of ulcers if smoking or taking NSAID painkillers like ibuprofen.
+  sentiment: positive
+  sources:
+  - title: NIDDK - Side Effects of Weight-loss Surgery
+    url: https://www.niddk.nih.gov/health-information/weight-management/bariatric-surgery/side-effects
+cautions:
+- Avoid NSAID painkillers (such as ibuprofen or naproxen) and smoking to prevent stomach ulcers.
+- Take lifelong daily bariatric vitamins and get regular blood checks.
+- Oral pills may absorb differently after bypass; review all medicines with your doctor.
+sideEffects:
+  common:
+  - Dumping syndrome after sugary meals
+  - Vitamin B12, iron or vitamin D deficiency
+  - Nausea or food intolerance early on
+  serious:
+  - Anastomotic leak or bleeding
+  - Marginal ulcers or internal bowel hernia
+  - Severe malnutrition if supplements are skipped
+research:
+- title: STAMPEDE 5-year trial of bariatric surgery vs intensive medical therapy
+  year: 2017
+  finding: Gastric bypass kept blood sugar controlled far better than medical therapy alone over 5 years, with about 23% weight loss.
+  url: https://pubmed.ncbi.nlm.nih.gov/28199805/
+media:
+  diagram: /diagrams/bariatric-surgery.svg
+  videos: []
+compare:
+- sleeve-gastrectomy
+- one-anastomosis-gastric-bypass
+- sadi-s-duodenal-switch
+lastChecked: 2026-11

@@ -1,0 +1,99 @@
+name: Revision bariatric surgery
+aka:
+- Revisional weight-loss surgery
+- Band-to-sleeve or sleeve-to-bypass conversion
+category: surgery
+summary: Follow-up surgery to fix complications (like severe reflux or a slipped band) or restart weight loss after an earlier bariatric operation. Carries higher risk than a first surgery.
+howItWorks:
+- Surgeons convert an older procedure, such as removing a gastric band or turning a sleeve into a gastric bypass.
+- Fixes anatomical problems like severe acid reflux, stretched pouches or ulcers.
+- Restores portion control or adds intestinal bypass to boost metabolic effects.
+isNew: true
+status:
+  fda: approved
+  ema: approved
+  checked: 2026-11
+effect:
+  avgLossPct: 18
+  range: Typically 12% to 22% additional weight loss, depending on the conversion
+  timeframe: 12 to 24 months
+safety:
+  score: 2
+  reason: Scar tissue from the first operation makes revision surgery technically harder, with higher leak, bleeding and infection rates than primary surgery.
+  source: https://pubmed.ncbi.nlm.nih.gov/36280539/
+price:
+  minUsd: 12000
+  maxUsd: 40000
+  unit: one-time
+  drivers: More complex operating time and hospital care raise costs; insurance often covers revisions for medical complications like severe reflux.
+audience:
+  women:
+    fit: careful
+    note: Reserved for adults with complications or weight recurrence after prior bariatric surgery, after trying nutrition and GLP-1 medicines.
+  men:
+    fit: careful
+    note: Reserved for adults with complications or inadequate weight loss after an earlier surgery.
+  kids:
+    fit: avoid
+    note: Rarely needed in under-18s; adolescents should be evaluated at specialized tertiary pediatric centers.
+conditions:
+  type-2-diabetes:
+    fit: careful
+    reason: Converting a sleeve or band to bypass can help return diabetes control, though surgical risk is higher.
+    source: https://pubmed.ncbi.nlm.nih.gov/36280539/
+  hernia:
+    fit: careful
+    reason: Hiatal hernia repair is often performed during sleeve-to-bypass revision for severe reflux.
+    source: https://pubmed.ncbi.nlm.nih.gov/36280539/
+  gallstones:
+    fit: careful
+    reason: Further rapid weight loss can trigger gallstones if the gallbladder is still present.
+    source: https://www.niddk.nih.gov/health-information/weight-management/bariatric-surgery/side-effects
+  kidney-stones:
+    fit: careful
+    reason: Converting to an intestinal bypass increases oxalate absorption and kidney stone risk.
+    source: https://www.niddk.nih.gov/health-information/weight-management/bariatric-surgery/side-effects
+  heart-disease:
+    fit: careful
+    reason: Higher surgical complication rates require thorough heart evaluation before proceeding.
+    source: https://pubmed.ncbi.nlm.nih.gov/36280539/
+  pregnancy:
+    fit: avoid
+    reason: Elective revision surgery is never done during pregnancy; wait 12 to 18 months after surgery to conceive.
+    source: https://www.niddk.nih.gov/health-information/weight-management/bariatric-surgery/side-effects
+reviews:
+  likes:
+  - Can resolve debilitating reflux after a sleeve or problems from an old gastric band.
+  - Offers a second chance when weight returns despite lifestyle changes.
+  complaints:
+  - Harder recovery and higher complication risk than the original surgery.
+  - Weight loss is often smaller than after a first-time bypass.
+  sentiment: mixed
+  sources:
+  - title: ASMBS/IFSO 2022 Guideline on Metabolic and Bariatric Surgery
+    url: https://pubmed.ncbi.nlm.nih.gov/36280539/
+cautions:
+- Discuss non-surgical alternatives first, such as GLP-1 medicines or endoscopic TORe, before repeat surgery.
+- Choose a high-volume bariatric center experienced in revisional operations.
+sideEffects:
+  common:
+  - Vitamin and mineral deficiencies
+  - Nausea or food intolerance
+  - Longer fatigue during recovery
+  serious:
+  - Staple-line or anastomosis leak
+  - Severe bleeding or wound infection
+  - Bowel obstruction from scar tissue
+research:
+- title: ASMBS/IFSO 2022 Guidelines - Revisional Bariatric Surgery
+  year: 2022
+  finding: Recommends multidisciplinary review before revision surgery and notes higher perioperative complication rates than primary procedures.
+  url: https://pubmed.ncbi.nlm.nih.gov/36280539/
+media:
+  diagram: /diagrams/bariatric-surgery.svg
+  videos: []
+compare:
+- transoral-outlet-reduction
+- gastric-bypass-rygb
+- gastric-band
+lastChecked: 2026-11

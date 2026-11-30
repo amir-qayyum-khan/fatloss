@@ -1,0 +1,87 @@
+name: Transoral outlet reduction (TORe)
+aka:
+- Endoscopic pouch tightening
+- TORe after gastric bypass
+category: endoscopic-device
+summary: An endoscopic stitching procedure for people who regain weight years after gastric bypass. It narrows the stretched pouch outlet without repeat surgery, giving about 8% to 10% weight loss.
+howItWorks:
+- Years after RYGB gastric bypass, the opening between the stomach pouch and bowel can stretch wider.
+- Through an endoscope, a doctor places stitches to narrow that outlet back down.
+- Food leaves the pouch more slowly again, helping fullness return with small meals.
+isNew: true
+status:
+  fda: approved
+  ema: approved
+  checked: 2026-11
+effect:
+  avgLossPct: 8.5
+  range: Typically 8% to 10% of total body weight at 1 year after prior bypass
+  timeframe: 12 months
+safety:
+  score: 3
+  reason: Much safer than open or laparoscopic revision surgery, though nausea, sore throat, outlet narrowing and rare bleeding can occur.
+  source: https://pubmed.ncbi.nlm.nih.gov/32325108/
+price:
+  minUsd: 6000
+  maxUsd: 12000
+  unit: one-time
+  drivers: Often self-pay because insurance frequently denies endoscopic revision even when bypass was covered; done as an outpatient procedure.
+audience:
+  women:
+    fit: careful
+    note: Only for adults who previously had RYGB gastric bypass and experienced weight regain from a widened outlet.
+  men:
+    fit: careful
+    note: Only applies to adults with prior RYGB gastric bypass; first check whether GLP-1 medicine alone achieves the goal.
+  kids:
+    fit: avoid
+    note: Adult post-bypass revision procedure; not used in children.
+conditions:
+  type-2-diabetes:
+    fit: careful
+    reason: Restoring weight loss after bypass helps blood sugar, though medicines like GLP-1s may be tried first.
+    source: https://pubmed.ncbi.nlm.nih.gov/32325108/
+  heart-disease:
+    fit: careful
+    reason: Lower procedural stress than repeat abdominal surgery, but still requires sedation clearance.
+    source: https://pubmed.ncbi.nlm.nih.gov/32325108/
+  pregnancy:
+    fit: avoid
+    reason: Elective endoscopic procedures are deferred until after pregnancy.
+    source: https://www.fda.gov/medical-devices/weight-loss-and-weight-management-devices
+reviews:
+  likes:
+  - Avoids the high complication rate of repeat surgical bypass revision.
+  - Same-day outpatient recovery.
+  complaints:
+  - Out-of-pocket cost is high when insurance refuses coverage.
+  - Weight loss is modest compared with primary surgery or GLP-1 drugs.
+  sentiment: positive
+  sources:
+  - title: 5-year outcomes of TORe after Roux-en-Y gastric bypass
+    url: https://pubmed.ncbi.nlm.nih.gov/32325108/
+cautions:
+- Only works for people who previously had Roux-en-Y gastric bypass and a confirmed dilated stoma on endoscopy.
+- Follow the post-procedure liquid diet strictly so sutures stay intact.
+sideEffects:
+  common:
+  - Mild throat or belly soreness
+  - Nausea for a few days
+  - Constipation
+  serious:
+  - Outlet narrowing (stricture) needing balloon stretching
+  - Gastrointestinal bleeding
+  - Stomach pouch perforation (rare)
+research:
+- title: Five-year multicenter outcomes of transoral outlet reduction (TORe)
+  year: 2020
+  finding: Patients maintained an average 8.8% total body weight loss at 5 years with low serious complication rates.
+  url: https://pubmed.ncbi.nlm.nih.gov/32325108/
+media:
+  diagram: /diagrams/endoscopic-device.svg
+  videos: []
+compare:
+- revision-bariatric-surgery
+- gastric-bypass-rygb
+- endoscopic-sleeve-gastroplasty
+lastChecked: 2026-11
