@@ -266,10 +266,10 @@ After Task 12, write the homepage "What's new this month" strip copy, and replac
 - [ ] **Step 1:** Write `docs/updating.md`, the monthly procedure. Open Claude Code in the repo and ask it to "run the monthly refresh per docs/updating.md". It then, for each method with `lastChecked` older than 1 month: checks FDA and EMA status, new studies and prices; updates the YAML and `lastChecked`; adds newly found methods; runs `npm test && npm run build`; and shows a summary diff for owner review before commit and push. The README describes the project, the commands, how news updates automatically, and the DNS setup.
 - [ ] **Step 2:** Commit `docs: add monthly update procedure`.
 
-### Task 14: CI, deploy, launch
+### Task 14: CI, link checks, deploy, launch
 
 **Files:**
-- Create: `.github/workflows/site.yml`
+- Create: `.github/workflows/site.yml`, `.github/workflows/links.yml`
 
 - [ ] **Step 1:** Write `site.yml`.
   - Triggers: `push` to `main`, `schedule: cron '0 6 * * *'` and `workflow_dispatch`.
@@ -277,8 +277,17 @@ After Task 12, write the homepage "What's new this month" strip copy, and replac
   - Job `build`: checkout, `setup-node@v4` (node 22, npm cache), `npm ci`, `npm test`. Only for scheduled or dispatch runs, run `npm run news`, then commit `src/data/news.json` if it changed (`chore: update news`, using the github-actions bot identity). Then `npm run build` and `actions/upload-pages-artifact` (path `dist`).
   - Job `deploy`: `actions/deploy-pages`.
   - A commit made with `GITHUB_TOKEN` does not retrigger the workflow, so the scheduled run deploys in the same run.
-- [ ] **Step 2:** Run `npm test && npm run build` locally. Expected: PASS.
-- [ ] **Step 3: Owner review gate.** Run `npm run preview` and ask the owner to review the site, especially the safety ratings and guide results. Apply their fixes. Do not push before the owner approves.
+- [ ] **Step 2: Broken-link checks.**
+  - In `site.yml`, after `npm run build`, add `lycheeverse/lychee-action@v2` with args `--offline --no-progress 'dist/**/*.html'` and `fail: true`. This checks internal links and blocks the deploy if any are broken.
+  - Create `.github/workflows/links.yml` for external links.
+    - Triggers: `schedule: cron '0 7 * * 1'` (weekly) and `workflow_dispatch`.
+    - Permissions: `issues: write`.
+    - Steps: checkout, set up Node, `npm ci`, `npm run build`, then lychee with args `--no-progress --max-retries 2 --accept 200..=299,403,429 --exclude-path dist/pagefind 'dist/**/*.html'`, `fail: false`, and `output: ./lychee/out.md`.
+    - Then, if `steps.lychee.outputs.exit_code != 0`, run `peter-evans/create-issue-from-file@v5` with the title "Broken links report" and the content file `./lychee/out.md`.
+    - Uses only the built-in `GITHUB_TOKEN`.
+  - Run locally: `npx --yes @lychee/lychee` is not on npm, so install it with `cargo install lychee` or the release binary if it's available. Otherwise rely on CI, and say so.
+- [ ] **Step 3:** Run `npm test && npm run build` locally. Expected: PASS.
+- [ ] **Step 3b: Owner review gate.** Run `npm run preview` and ask the owner to review the site, especially the safety ratings and guide results. Apply their fixes. Do not push before the owner approves.
 - [ ] **Step 4:** After approval, run `gh repo create amir-qayyum-khan/fatloss --public --source . --push`, then `gh api -X POST repos/amir-qayyum-khan/fatloss/pages -f build_type=workflow`.
 - [ ] **Step 5:** Tell the owner to add this DNS record at swiftwf.com: `CNAME  fatloss  →  amir-qayyum-khan.github.io`. Once DNS resolves, run `gh api -X PUT repos/amir-qayyum-khan/fatloss/pages -f cname=fatloss.swiftwf.com -F https_enforced=true`.
 - [ ] **Step 6:** Verify. Run `gh run watch` (the workflow must succeed), then `curl -sI https://fatloss.swiftwf.com | head -1`. Expected: `HTTP/2 200` (only after DNS has propagated; before that, check `https://amir-qayyum-khan.github.io/fatloss/` may 404 because of the CNAME redirect, so use `gh api repos/amir-qayyum-khan/fatloss/pages` to confirm the status is `built`).
