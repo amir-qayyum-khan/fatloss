@@ -1,0 +1,102 @@
+name: Strength training
+aka:
+- Resistance training
+- Weight lifting
+category: exercise
+summary: Lifting weights, using resistance bands or doing bodyweight exercises to build and keep muscle. Alone weight drops little (1% to 2%), but it keeps fat loss from burning muscle.
+howItWorks:
+- Challenges muscles with weights, machines, bands or bodyweight 2 to 3 days a week.
+- Tells your body to hold onto lean muscle while a calorie deficit burns stored fat.
+- Stronger muscles support joints, posture, bone density and healthy blood sugar.
+isNew: false
+status:
+  fda: not-applicable
+  ema: not-applicable
+  checked: 2026-11
+effect:
+  avgLossPct: 2
+  range: Typically 1% to 3% scale weight change alone (muscle gain offsets fat loss); strongly improves body composition with diet
+  timeframe: 12 to 24 weeks
+safety:
+  score: 4
+  reason: Very safe when learning proper form with moderate weights; poor form or overly heavy loads can strain the back, shoulders or abdominal wall.
+  source: https://odphp.health.gov/our-work/nutrition-physical-activity/physical-activity-guidelines/current-guidelines
+price:
+  minUsd: 0
+  maxUsd: 60
+  unit: month
+  drivers: Bodyweight and basic bands are free or low-cost at home; gym memberships run $15 to $60 a month.
+audience:
+  women:
+    fit: best
+    note: Essential for preserving muscle and bone density during weight loss and after menopause.
+  men:
+    fit: best
+    note: Helps preserve strength and lean mass while losing fat, especially with GLP-1 drugs or calorie deficits.
+  kids:
+    fit: best
+    note: Age-appropriate bodyweight and light supervised resistance activities safely build strength and bone health in youth.
+conditions:
+  type-2-diabetes:
+    fit: best
+    reason: Muscle tissue absorbs blood sugar without needing as much insulin, improving A1C.
+    source: https://www.niddk.nih.gov/health-information/diabetes/overview/diet-eating-physical-activity
+  type-1-diabetes:
+    fit: careful
+    reason: Heavy lifting can raise blood sugar briefly before dropping it hours later; monitor glucose.
+    source: https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/low-blood-glucose-hypoglycemia
+  hernia:
+    fit: careful
+    reason: Heavy lifting and breath-holding (Valsalva) push out on abdominal and groin hernias; use light loads, exhale on effort and avoid painful core strain until repaired.
+    source: https://odphp.health.gov/our-work/nutrition-physical-activity/physical-activity-guidelines/current-guidelines
+  heart-disease:
+    fit: careful
+    reason: Light-to-moderate resistance training helps heart rehab, but avoid breath-holding and get doctor clearance first.
+    source: https://www.nhlbi.nih.gov/health/heart-healthy-living
+  high-blood-pressure:
+    fit: careful
+    reason: Moderate weights with steady breathing help lower resting blood pressure; avoid straining while holding your breath.
+    source: https://www.nhlbi.nih.gov/health/high-blood-pressure
+  pcos:
+    fit: best
+    reason: Building muscle improves insulin sensitivity in PCOS.
+    source: https://doi.org/10.1210/clinem/dgad463
+  pregnancy:
+    fit: careful
+    reason: Light-to-moderate resistance with good breathing is safe in uncomplicated pregnancy; skip heavy abdominal straining and lying flat on your back later in pregnancy.
+    source: https://www.niddk.nih.gov/health-information/weight-management/healthy-eating-physical-activity-for-life/health-tips-for-pregnant-women
+  joint-problems:
+    fit: best
+    reason: Stronger leg and hip muscles stabilize arthritic joints and reduce pain.
+    source: https://www.nice.org.uk/guidance/ng226
+reviews:
+  likes:
+  - Clothes fit noticeably looser around the waist even when the scale moves slowly.
+  - Everyday tasks like carrying groceries and climbing stairs get much easier.
+  complaints:
+  - Learning free-weight form at a gym can feel intimidating at first.
+  - Scale weight can stall briefly due to water retention in recovering muscles.
+  sentiment: positive
+  sources:
+  - title: ODPHP Physical Activity Guidelines for Americans
+    url: https://odphp.health.gov/our-work/nutrition-physical-activity/physical-activity-guidelines/current-guidelines
+cautions:
+- Learn clean technique with light weights before increasing load, and breathe steadily rather than holding your breath.
+- Pair strength training with adequate protein when using GLP-1 medications or calorie deficits.
+sideEffects:
+  common:
+  - Muscle soreness for 24 to 48 hours after new workouts
+  serious:
+  - Back, shoulder or knee sprains from excessive weight or poor form
+research:
+- title: Resistance training effectiveness on body composition in adults with overweight or obesity
+  year: 2022
+  finding: Resistance training combined with caloric restriction cut fat mass effectively while preserving lean muscle mass better than diet alone.
+  url: https://pubmed.ncbi.nlm.nih.gov/34536199/
+media:
+  videos: []
+compare:
+- high-protein-diet
+- walking
+- aerobic-cardio
+lastChecked: 2026-11

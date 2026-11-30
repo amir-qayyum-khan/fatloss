@@ -1,0 +1,88 @@
+name: Sleep improvement
+aka:
+- Sleep extension and sleep hygiene
+- Fixing short or disrupted sleep
+category: behavior
+summary: Getting 7 to 9 hours of consistent, quality sleep nightly. Alone it won't cause huge loss (1% to 2%), but clinical trials show extra sleep cuts ~270 kcal a day in cravings and intake.
+howItWorks:
+- Short sleep raises hunger hormone ghrelin and lowers fullness hormone leptin, driving sugar cravings.
+- Extending sleep by ~1 hour per night cuts late-night snacking without conscious dieting.
+- Treating sleep apnea and keeping steady bedtimes restore daytime energy for movement.
+isNew: false
+status:
+  fda: not-applicable
+  ema: not-applicable
+  checked: 2026-11
+effect:
+  avgLossPct: 1.5
+  range: Modest direct loss (~0.5 to 2% over months), plus much better calorie control and muscle retention during dieting
+  timeframe: 2 to 12 weeks
+safety:
+  score: 5
+  reason: Zero risk; improving sleep habits benefits mood, blood pressure, immunity and blood sugar simultaneously.
+  source: https://pubmed.ncbi.nlm.nih.gov/35129580/
+price:
+  minUsd: 0
+  maxUsd: 0
+  unit: free
+  drivers: Free sleep habits (dark room, consistent bedtime, caffeine cutoff); CPAP or sleep study if apnea is suspected depends on medical care.
+audience:
+  women:
+    fit: best
+    note: Essential foundation for metabolic health, especially during menopause or postpartum sleep disruption.
+  men:
+    fit: best
+    note: Crucial for men, especially if loud snoring or daytime sleepiness hints at treatable sleep apnea.
+  kids:
+    fit: best
+    note: Age-appropriate sleep schedules (9 to 11 hours for children, 8 to 10 for teens) strongly protect against pediatric weight gain.
+conditions:
+  type-2-diabetes:
+    fit: best
+    reason: Better sleep improves insulin sensitivity and reduces late-night snacking.
+    source: https://pubmed.ncbi.nlm.nih.gov/35129580/
+  heart-disease:
+    fit: best
+    reason: Healthy 7 to 9 hour sleep supports lower cardiovascular stress and inflammation.
+    source: https://www.nhlbi.nih.gov/health/heart-healthy-living
+  high-blood-pressure:
+    fit: best
+    reason: Poor sleep and untreated sleep apnea raise blood pressure; fixing sleep helps lower it.
+    source: https://www.nhlbi.nih.gov/health/high-blood-pressure
+  pcos:
+    fit: best
+    reason: Supports hormone balance and reduces daytime fatigue and sugar cravings.
+    source: https://doi.org/10.1210/clinem/dgad463
+  pregnancy:
+    fit: best
+    reason: Restorative sleep is safe and valuable throughout pregnancy.
+    source: https://www.nhlbi.nih.gov/health/sleep
+reviews:
+  likes:
+  - Noticeably less afternoon craving for sweets and caffeine.
+  - More willpower to cook healthy meals and exercise.
+  complaints:
+  - Shift work, caregiving or insomnia make 7+ hours hard to achieve without help.
+  - Minimal weight drop if diet stays calorie-heavy despite sleeping more.
+  sentiment: positive
+  sources:
+  - title: JAMA Internal Medicine Sleep Extension Trial
+    url: https://pubmed.ncbi.nlm.nih.gov/35129580/
+cautions:
+- If you snore loudly, gasp at night or wake exhausted, ask a doctor about sleep apnea testing.
+- Use behavioral sleep habits (CBT-I) rather than relying on chronic sleeping pills.
+sideEffects:
+  common: []
+  serious: []
+research:
+- title: Effect of Sleep Extension on Objectively Assessed Energy Intake Among Adults With Overweight (JAMA Intern Med)
+  year: 2022
+  finding: Extending sleep by ~1.2 hours per night for 2 weeks cut daily calorie intake by 270 kcal and led to slight weight loss compared with controls.
+  url: https://pubmed.ncbi.nlm.nih.gov/35129580/
+media:
+  videos: []
+compare:
+- stress-management
+- cbt-weight-management
+- neat
+lastChecked: 2026-11

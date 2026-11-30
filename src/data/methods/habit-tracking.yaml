@@ -1,0 +1,82 @@
+name: Self-monitoring and habit tracking
+aka:
+- Food, step and weight logging
+- Digital habit tracking
+category: behavior
+summary: Briefly logging meals, daily steps or weekly weight in a notebook or app. Consistently one of the strongest predictors of losing 4% to 7% weight and keeping it off long term.
+howItWorks:
+- Writing down what you eat or checking step counts reveals hidden snacks and liquid calories.
+- Weekly or daily weigh-ins catch small 1 to 2 kg upward drifts early before they snowball.
+- Building tiny repeatable cues (like walking after lunch) turns effort into automatic habit.
+isNew: false
+status:
+  fda: not-applicable
+  ema: not-applicable
+  checked: 2026-11
+effect:
+  avgLossPct: 5
+  range: Typically 4% to 7% when paired with diet and step goals; strongly improves long-term maintenance
+  timeframe: 3 to 12 months
+safety:
+  score: 5
+  reason: Low-risk behavioral skill; stop or switch to non-scale habits if tracking triggers anxiety or obsessive thoughts about numbers.
+  source: https://pubmed.ncbi.nlm.nih.gov/33627098/
+price:
+  minUsd: 0
+  maxUsd: 15
+  unit: month
+  drivers: Paper notebook or free phone step/food apps cost $0; optional premium app tiers or smart scales cost a small fee.
+audience:
+  women:
+    fit: best
+    note: Proven tool for adult weight loss and maintenance; step away from weight-loss tracking during pregnancy.
+  men:
+    fit: best
+    note: Data-driven feedback (steps, protein, weekly weight average) appeals to many men.
+  kids:
+    fit: careful
+    note: Positive family habit checklists (water, veggies, active play) help kids; avoid strict calorie or daily scale tracking in youth.
+conditions:
+  type-2-diabetes:
+    fit: best
+    reason: Logging food, activity and blood sugar together helps patients and doctors spot clear patterns.
+    source: https://www.niddk.nih.gov/health-information/diabetes/overview/diet-eating-physical-activity
+  high-blood-pressure:
+    fit: best
+    reason: Tracking sodium, steps and home blood pressure readings supports steady improvement.
+    source: https://www.nhlbi.nih.gov/health/high-blood-pressure
+  pregnancy:
+    fit: avoid
+    reason: Weight-loss tracking goals are not appropriate during pregnancy.
+    source: https://www.niddk.nih.gov/health-information/weight-management/healthy-eating-physical-activity-for-life/health-tips-for-pregnant-women
+reviews:
+  likes:
+  - Takes only 5 to 10 minutes a day once common meals are saved.
+  - Eye-opening for spotting mindless afternoon snacks and cooking oils.
+  complaints:
+  - Tedious to log homemade multi-ingredient meals.
+  - Daily scale fluctuations from water weight can feel discouraging.
+  sentiment: positive
+  sources:
+  - title: Digital self-monitoring review in Obesity
+    url: https://pubmed.ncbi.nlm.nih.gov/33627098/
+cautions:
+- Look at weekly average weights rather than reacting to single-day water weight bumps.
+- Do not use calorie or weight tracking if you have a current or past eating disorder.
+sideEffects:
+  common:
+  - Temporary annoyance or logging fatigue
+  serious:
+  - Anxiety around food or scale numbers in people prone to disordered eating
+research:
+- title: Self-monitoring in behavioral weight loss interventions (Obesity)
+  year: 2021
+  finding: Consistent digital tracking of food intake, physical activity and weight was strongly associated with clinically significant weight loss across 39 studies.
+  url: https://pubmed.ncbi.nlm.nih.gov/33627098/
+media:
+  videos: []
+compare:
+- calorie-deficit
+- commercial-weight-programs
+- cbt-weight-management
+lastChecked: 2026-11

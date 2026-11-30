@@ -1,0 +1,100 @@
+name: High-intensity interval training (HIIT)
+aka:
+- Interval sprints
+- Circuit intervals
+category: exercise
+summary: Short bursts of near-all-out effort alternated with brief rest. Saves time and trims belly fat similarly to steady cardio (2% to 4% loss), though injury and strain risks are higher.
+howItWorks:
+- Alternates 20 to 60 seconds of hard effort (cycling, running, rowing) with 1 to 2 minutes of easy recovery.
+- Burns significant energy in 20 to 30 minute sessions and keeps oxygen use elevated briefly afterward.
+- Improves aerobic fitness and insulin sensitivity rapidly in less time than steady cardio.
+isNew: false
+status:
+  fda: not-applicable
+  ema: not-applicable
+  checked: 2026-11
+effect:
+  avgLossPct: 2.5
+  range: About 1.5% to 4% body weight or ~2 kg fat loss alone; stronger when paired with diet changes
+  timeframe: 8 to 16 weeks
+safety:
+  score: 3
+  reason: Higher rates of muscle strains, joint flare-ups and dizziness than moderate cardio; people with heart risk or high blood pressure need medical clearance first.
+  source: https://pubmed.ncbi.nlm.nih.gov/28401638/
+price:
+  minUsd: 0
+  maxUsd: 60
+  unit: month
+  drivers: Free outdoors or at home; optional gym membership or studio HIIT classes cost $20 to $60+ per month.
+audience:
+  women:
+    fit: careful
+    note: Time-efficient for healthy adults; tone intensity down to moderate levels during pregnancy.
+  men:
+    fit: best
+    note: Good fit for healthy men who get bored with long steady cardio and have healthy joints.
+  kids:
+    fit: careful
+    note: Fun active play and sports intervals work well, but avoid rigid adult high-intensity bootcamps without coach supervision.
+conditions:
+  type-2-diabetes:
+    fit: careful
+    reason: Improves insulin sensitivity well, though intense bursts can temporarily spike or drop blood sugar; check glucose around workouts.
+    source: https://www.niddk.nih.gov/health-information/diabetes/overview/diet-eating-physical-activity
+  type-1-diabetes:
+    fit: careful
+    reason: Sprints can cause brief high blood sugar followed by delayed overnight lows; monitor closely.
+    source: https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/low-blood-glucose-hypoglycemia
+  hernia:
+    fit: avoid
+    reason: Explosive jumps, burpees and heavy breathing spikes strain abdominal and groin hernias.
+    source: https://odphp.health.gov/our-work/nutrition-physical-activity/physical-activity-guidelines/current-guidelines
+  heart-disease:
+    fit: careful
+    reason: Maximal heart-rate bursts require cardiologist clearance and supervised cardiac rehab before starting.
+    source: https://www.nhlbi.nih.gov/health/heart-healthy-living
+  high-blood-pressure:
+    fit: careful
+    reason: Moderate steady exercise is preferred initially if blood pressure is uncontrolled, as hard intervals spike blood pressure sharply.
+    source: https://www.nhlbi.nih.gov/health/high-blood-pressure
+  pregnancy:
+    fit: avoid
+    reason: Maximal-effort bursts and overheating are not recommended; stick to moderate exercise in pregnancy.
+    source: https://www.niddk.nih.gov/health-information/weight-management/healthy-eating-physical-activity-for-life/health-tips-for-pregnant-women
+  joint-problems:
+    fit: careful
+    reason: Jumping or running intervals aggravate sore knees and hips; low-impact stationary bike or pool intervals are gentler.
+    source: https://www.nice.org.uk/guidance/ng226
+reviews:
+  likes:
+  - Short 20 to 25 minute workouts fit busy schedules.
+  - Boosts fitness and energy quickly.
+  complaints:
+  - Exhausting if done too many days in a row.
+  - Knee, ankle or lower-back soreness from jumping and burpees.
+  sentiment: positive
+  sources:
+  - title: Meta-analysis of HIIT vs moderate steady cardio (Obesity Reviews)
+    url: https://pubmed.ncbi.nlm.nih.gov/28401638/
+cautions:
+- Limit true high-intensity sessions to 2 or 3 days a week with recovery days between.
+- Build a base of 4 to 6 weeks of walking or steady cardio first if new to exercise.
+sideEffects:
+  common:
+  - Delayed muscle soreness and fatigue
+  - Joint or tendon aches from high-impact moves
+  serious:
+  - Muscle or ligament strains
+  - Rare cardiac events in people with undiagnosed heart disease
+research:
+- title: Effects of HIIT vs moderate-intensity continuous training on body composition (Obesity Reviews)
+  year: 2017
+  finding: HIIT produced similar modest fat and waist reductions to traditional moderate cardio while requiring about 40% less training time.
+  url: https://pubmed.ncbi.nlm.nih.gov/28401638/
+media:
+  videos: []
+compare:
+- aerobic-cardio
+- cycling
+- strength-training
+lastChecked: 2026-11

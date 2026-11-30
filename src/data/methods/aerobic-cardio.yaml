@@ -1,0 +1,99 @@
+name: Aerobic cardio
+aka:
+- Moderate steady cardio
+- Jogging, elliptical or dance cardio
+category: exercise
+summary: Steady heart-pumping movement such as jogging, elliptical, rowing or aerobics for 150 to 300 minutes weekly. Brings 2% to 5% weight loss alone and trims visceral belly fat.
+howItWorks:
+- Keeps your heart rate in a moderate zone where you can talk in short sentences.
+- Burns calories during exercise and improves heart and lung fitness.
+- Reduces deep visceral belly fat even when overall scale change is modest.
+isNew: false
+status:
+  fda: not-applicable
+  ema: not-applicable
+  checked: 2026-11
+effect:
+  avgLossPct: 3
+  range: Typically 2% to 5% alone over 4 to 8 months; doubles when paired with calorie reduction
+  timeframe: 4 to 8 months
+safety:
+  score: 4
+  reason: Very safe for most adults when starting gently; running and high-impact aerobics carry moderate knee or ankle overuse risk compared with cycling or swimming.
+  source: https://odphp.health.gov/our-work/nutrition-physical-activity/physical-activity-guidelines/current-guidelines
+price:
+  minUsd: 0
+  maxUsd: 50
+  unit: month
+  drivers: Jogging or home cardio videos are free; gyms or dance classes cost $15 to $50+ per month.
+audience:
+  women:
+    fit: best
+    note: Guideline-backed foundation for fitness and weight maintenance; keep impact low to moderate in pregnancy.
+  men:
+    fit: best
+    note: Reliably trims visceral belly fat and improves blood pressure and stamina.
+  kids:
+    fit: best
+    note: Active play, sports, dancing and running games support healthy growth and heart fitness.
+conditions:
+  type-2-diabetes:
+    fit: best
+    reason: Improves blood sugar uptake and insulin sensitivity for up to 24 to 48 hours per session.
+    source: https://www.niddk.nih.gov/health-information/diabetes/overview/diet-eating-physical-activity
+  type-1-diabetes:
+    fit: careful
+    reason: Prolonged steady cardio tends to lower blood sugar; check levels before and after and carry fast carbs.
+    source: https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/low-blood-glucose-hypoglycemia
+  hernia:
+    fit: careful
+    reason: Walking, elliptical and stationary cycling are usually fine, while jarring high-impact jumping can irritate a hernia.
+    source: https://odphp.health.gov/our-work/nutrition-physical-activity/physical-activity-guidelines/current-guidelines
+  heart-disease:
+    fit: best
+    reason: Moderate aerobic activity is the cornerstone of heart health and cardiac rehabilitation after medical clearance.
+    source: https://www.nhlbi.nih.gov/health/heart-healthy-living
+  high-blood-pressure:
+    fit: best
+    reason: Regular aerobic exercise lowers systolic blood pressure by roughly 5 to 8 mmHg on average.
+    source: https://www.nhlbi.nih.gov/health/high-blood-pressure
+  pregnancy:
+    fit: careful
+    reason: Moderate low-impact cardio (brisk walking, stationary bike, swimming) is healthy in uncomplicated pregnancy; avoid contact sports or overheating.
+    source: https://www.niddk.nih.gov/health-information/weight-management/healthy-eating-physical-activity-for-life/health-tips-for-pregnant-women
+  joint-problems:
+    fit: careful
+    reason: Low-impact options (elliptical, rowing, water aerobics) protect sore knees better than pavement running.
+    source: https://www.nice.org.uk/guidance/ng226
+reviews:
+  likes:
+  - Huge boost in daily stamina, mood and stress relief.
+  - Helps keep weight off long term after dieting.
+  complaints:
+  - Takes 3 to 5 hours a week to see meaningful weight change without diet changes.
+  - Pavement jogging can cause shin splints or knee soreness.
+  sentiment: positive
+  sources:
+  - title: ODPHP Physical Activity Guidelines
+    url: https://odphp.health.gov/our-work/nutrition-physical-activity/physical-activity-guidelines/current-guidelines
+cautions:
+- Increase weekly minutes by no more than 10% to 15% per week to avoid shin splints and joint overuse.
+- Get medical clearance before vigorous cardio if you have known heart disease or haven't been active.
+sideEffects:
+  common:
+  - Muscle soreness or mild joint aches from repetitive impact
+  - Increased appetite after long sessions
+  serious:
+  - Stress fractures or tendonitis from ramping mileage too quickly
+research:
+- title: Effects of aerobic and/or resistance training on body mass and fat mass (Journal of Applied Physiology)
+  year: 2012
+  finding: Aerobic training burned significantly more fat mass and total body mass than resistance training alone over 8 months, while resistance training added lean mass.
+  url: https://pubmed.ncbi.nlm.nih.gov/23019316/
+media:
+  videos: []
+compare:
+- walking
+- cycling
+- hiit
+lastChecked: 2026-11

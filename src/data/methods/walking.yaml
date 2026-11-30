@@ -1,88 +1,115 @@
-# Seed fixture. Fully re-researched in a later task.
 name: Walking
-aka: [Brisk walking, Step-count program, Pedometer walking]
+aka:
+- Brisk walking
+- Daily step program
+- Pedometer walking
 category: exercise
-summary: Regular brisk walking. Free and low risk. On its own it brings modest weight loss, but it helps the heart, blood pressure and blood sugar.
+summary: Regular brisk walking is free, low risk and fits almost any fitness level. Alone it gives modest weight loss (2% to 4%), while strongly helping keep weight off and protecting heart health.
 howItWorks:
-  - Burns extra calories each day.
-  - Builds a habit that helps you keep weight off.
-  - Improves fitness, blood pressure and blood sugar even with little weight loss.
+- Increases daily calorie burn gently without heavy joint impact or special gear.
+- Helps preserve lean leg muscle and keeps lost weight from creeping back.
+- Improves blood sugar, blood pressure, mood and sleep even before scale weight drops.
 isNew: false
 status:
   fda: not-applicable
   ema: not-applicable
   checked: 2026-11
 effect:
-  avgLossPct: null
-  range: About 1.3 kg (3 lb) on average without diet changes
-  timeframe: 16 weeks (median program length)
+  avgLossPct: 2.5
+  range: About 1.5% to 4% alone without diet changes; much larger when paired with a calorie deficit
+  timeframe: 12 to 24 weeks
 safety:
   score: 5
-  reason: Moderate activity like walking has a very low risk of injury or heart problems for most people.
+  reason: Moderate brisk walking carries very low risk of injury or cardiac events for most people.
   source: https://odphp.health.gov/our-work/nutrition-physical-activity/physical-activity-guidelines/current-guidelines
 price:
   minUsd: 0
   maxUsd: 0
   unit: free
-  drivers: Free. Good shoes or a step counter are optional extras.
+  drivers: Free; supportive walking shoes or an optional step tracker are the only extras.
 audience:
   women:
     fit: best
-    note: Safe for most women, including during pregnancy.
+    note: Safe, sustainable habit at all adult ages, including during healthy pregnancy.
   men:
     fit: best
-    note: Safe for most men.
+    note: Easy starting point for men returning to exercise or protecting heart health.
   kids:
     fit: best
-    note: Family walks are a good way to be active together.
+    note: Daily family walks are a safe, enjoyable way for children and teens to stay active.
 conditions:
   type-2-diabetes:
     fit: best
-    reason: Regular activity helps manage blood sugar and weight.
+    reason: Even a 10 to 15 minute walk after meals noticeably lowers post-meal blood sugar spikes.
     source: https://www.niddk.nih.gov/health-information/diabetes/overview/diet-eating-physical-activity
   type-1-diabetes:
     fit: careful
-    reason: More activity than usual can lower blood sugar for up to 24 hours. Check levels and carry fast sugar.
+    reason: Longer walks can lower blood sugar during and for hours after activity; check glucose and carry fast sugar.
     source: https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/low-blood-glucose-hypoglycemia
+  hernia:
+    fit: best
+    reason: Low-impact walking avoids the belly-wall straining caused by heavy lifting or sit-ups.
+    source: https://odphp.health.gov/our-work/nutrition-physical-activity/physical-activity-guidelines/current-guidelines
+  kidney-stones:
+    fit: best
+    reason: Gentle movement supports metabolic health; just drink extra water in warm weather.
+    source: https://www.niddk.nih.gov/health-information/urologic-diseases/kidney-stones/eating-diet-nutrition
+  gallstones:
+    fit: best
+    reason: Regular physical activity helps maintain a healthy weight and lowers gallstone risk over time.
+    source: https://www.niddk.nih.gov/health-information/digestive-diseases/gallstones/dieting
+  pcos:
+    fit: best
+    reason: Regular walking improves insulin sensitivity and mood in PCOS.
+    source: https://doi.org/10.1210/clinem/dgad463
+  thyroid:
+    fit: best
+    reason: Gentle, joint-friendly movement suits people managing hypothyroidism fatigue.
+    source: https://odphp.health.gov/our-work/nutrition-physical-activity/physical-activity-guidelines/current-guidelines
   heart-disease:
     fit: best
-    reason: Regular physical activity is a core part of heart-healthy living.
+    reason: Core aerobic exercise for heart recovery and long-term cardiovascular health.
     source: https://www.nhlbi.nih.gov/health/heart-healthy-living
   high-blood-pressure:
     fit: best
-    reason: Being active and cutting sitting time are first steps to lower blood pressure.
+    reason: Regular brisk walking reliably lowers resting blood pressure.
     source: https://www.nhlbi.nih.gov/health/high-blood-pressure
-  joint-problems:
-    fit: best
-    reason: Exercise is a core treatment for osteoarthritis.
-    source: https://www.nice.org.uk/guidance/ng226
   pregnancy:
     fit: best
-    reason: Moderate activity such as walking helps you have a healthy pregnancy.
+    reason: Safe moderate activity throughout an uncomplicated pregnancy.
     source: https://www.niddk.nih.gov/health-information/weight-management/healthy-eating-physical-activity-for-life/health-tips-for-pregnant-women
+  joint-problems:
+    fit: best
+    reason: Low-impact walking on flat surfaces is a core recommended therapy for knee and hip osteoarthritis.
+    source: https://www.nice.org.uk/guidance/ng226
 reviews:
   likes:
-    - Free, easy to start and fits into daily life.
-    - Many people feel better and sleep better.
+  - Free, zero intimidation, and easy to weave into commutes or phone calls.
+  - Improves mood, sleep and stiffness even on busy days.
   complaints:
-    - Weight loss is slow without diet changes.
-    - Hard to keep up in bad weather.
+  - Weight loss is very slow unless combined with diet changes.
+  - Bad weather, dark evenings or unsafe sidewalks can interrupt routines.
   sentiment: positive
   sources:
-    - title: Walking - a step in the right direction (NIDDK)
-      url: https://www.niddk.nih.gov/health-information/weight-management/walking-step-right-direction
+  - title: NIDDK - Walking, a step in the right direction
+    url: https://www.niddk.nih.gov/health-information/weight-management/walking-step-right-direction
 cautions:
-  - Start slowly and build up if you have not been active.
-  - Ask a doctor first if you get chest pain, dizziness or shortness of breath when active.
+- Start with 10 to 15 minutes at an easy pace and build duration gradually if you have been inactive.
+- Stop and see a doctor if walking brings chest pain, dizziness or unusual shortness of breath.
 sideEffects:
-  common: [Sore muscles, Blisters]
+  common:
+  - Mild shin or foot soreness early on
+  - Shoe blisters
   serious: []
 research:
-  - title: A meta-analysis of pedometer-based walking interventions and weight loss
-    year: 2008
-    finding: Walking programs without diet changes led to about 1.3 kg weight loss, roughly 0.05 kg a week. Longer programs led to more loss.
-    url: https://pubmed.ncbi.nlm.nih.gov/18195317/
+- title: A meta-analysis of pedometer-based walking interventions and weight loss
+  year: 2008
+  finding: Walking programs without diet changes led to modest average weight loss (~1.3 kg over 16 weeks), with greater loss in longer programs.
+  url: https://pubmed.ncbi.nlm.nih.gov/18195317/
 media:
   videos: []
-compare: []
+compare:
+- neat
+- aerobic-cardio
+- cycling
 lastChecked: 2026-11

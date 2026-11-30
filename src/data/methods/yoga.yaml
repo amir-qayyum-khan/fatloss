@@ -1,0 +1,94 @@
+name: Yoga
+aka:
+- Hatha or vinyasa yoga
+- Chair or restorative yoga
+category: exercise
+summary: Mind-body movement combining poses, breathing and relaxation. Burns fewer calories than brisk cardio (1% to 3% weight loss alone), but lowers stress eating, improves sleep and eases stiffness.
+howItWorks:
+- Gentle and moderate yoga flows build flexibility, balance and core control.
+- Breathing and mindfulness lower stress hormones (cortisol) that trigger emotional eating.
+- Helps people with pain or low fitness rebuild confidence to move regularly.
+isNew: false
+status:
+  fda: not-applicable
+  ema: not-applicable
+  checked: 2026-11
+effect:
+  avgLossPct: 2
+  range: Typically 1% to 3% over 12 to 24 weeks; mostly supports habit change and stress-eating reduction
+  timeframe: 12 to 24 weeks
+safety:
+  score: 5
+  reason: Gentle yoga has minimal risk; skip extreme hot yoga or forced inversions if you have high blood pressure, glaucoma or pregnancy.
+  source: https://www.nccih.nih.gov/health/yoga-what-you-need-to-know
+price:
+  minUsd: 0
+  maxUsd: 80
+  unit: month
+  drivers: Free online classes at home with a simple mat; studio memberships cost $40 to $120 per month.
+audience:
+  women:
+    fit: best
+    note: Versatile across ages, with specialized gentle prenatal classes available for pregnancy.
+  men:
+    fit: best
+    note: Great for stiffness, back mobility, stress control and recovery alongside strength or cardio.
+  kids:
+    fit: best
+    note: Fun, non-competitive movement that supports balance and calm focus in youth.
+conditions:
+  type-2-diabetes:
+    fit: best
+    reason: Helps lower stress, improve flexibility and modestly support blood sugar alongside cardio.
+    source: https://www.nccih.nih.gov/health/yoga-what-you-need-to-know
+  hernia:
+    fit: careful
+    reason: Gentle stretching is fine, but skip deep twists, backbends or planks that push hard on the belly wall.
+    source: https://www.nccih.nih.gov/health/yoga-what-you-need-to-know
+  heart-disease:
+    fit: best
+    reason: Gentle yoga reduces stress and blood pressure safely; avoid heated rooms.
+    source: https://www.nhlbi.nih.gov/health/heart-healthy-living
+  high-blood-pressure:
+    fit: careful
+    reason: Gentle yoga helps lower blood pressure, while prolonged head-down inversions and hot yoga should be avoided.
+    source: https://www.nccih.nih.gov/health/yoga-what-you-need-to-know
+  pregnancy:
+    fit: careful
+    reason: Prenatal yoga is safe and soothing; avoid hot yoga, deep belly twists and lying flat on your back in later months.
+    source: https://www.nccih.nih.gov/health/yoga-what-you-need-to-know
+  joint-problems:
+    fit: best
+    reason: Chair yoga and gentle poses ease stiffness and strengthen muscles around arthritic joints.
+    source: https://www.nice.org.uk/guidance/ng226
+reviews:
+  likes:
+  - Cuts stress eating, improves sleep and relieves stiff backs and hips.
+  - Adaptable to chairs, mats and beginners of any size.
+  complaints:
+  - Slow for direct fat loss unless paired with diet changes and brisker movement.
+  - Fast power-yoga classes can strain wrists or knees for beginners.
+  sentiment: positive
+  sources:
+  - title: NCCIH - Yoga, What You Need to Know
+    url: https://www.nccih.nih.gov/health/yoga-what-you-need-to-know
+cautions:
+- Tell your instructor about hernias, pregnancy, high blood pressure or joint injuries so poses can be modified.
+- Avoid heated "hot yoga" rooms if you are pregnant, have heart disease, or get dizzy easily.
+sideEffects:
+  common:
+  - Mild muscle stretching soreness
+  serious:
+  - Wrist, lower-back or knee strain from forcing deep poses
+research:
+- title: NCCIH Evidence Summary on Yoga for Health and Weight Control
+  year: 2023
+  finding: Yoga consistently improves stress, low-back pain and quality of life, and supports modest weight loss when linked with healthier eating behaviors.
+  url: https://www.nccih.nih.gov/health/yoga-what-you-need-to-know
+media:
+  videos: []
+compare:
+- walking
+- stress-management
+- mindful-eating
+lastChecked: 2026-11

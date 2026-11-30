@@ -1,0 +1,100 @@
+name: Swimming and water exercise
+aka:
+- Lap swimming
+- Aqua aerobics and pool walking
+category: exercise
+summary: Water-supported cardio that burns substantial calories while taking weight off sore knees, hips and back. Brings 2% to 4% weight loss alone, ideal for joint pain or high BMI.
+howItWorks:
+- Water buoyancy supports up to 90% of body weight, eliminating joint pounding.
+- Moving against water resistance works arms, legs and core evenly.
+- Helps build fitness and calorie burn safely for people who hurt when walking or jogging.
+isNew: false
+status:
+  fda: not-applicable
+  ema: not-applicable
+  checked: 2026-11
+effect:
+  avgLossPct: 2.5
+  range: Typically 2% to 4% alone over 12 to 24 weeks; stronger when combined with balanced eating
+  timeframe: 12 to 24 weeks
+safety:
+  score: 5
+  reason: One of the safest full-body exercises with near-zero joint impact; watch pool safety, dehydration and cold-water hunger cues.
+  source: https://www.nice.org.uk/guidance/ng226
+price:
+  minUsd: 10
+  maxUsd: 70
+  unit: month
+  drivers: Community municipal pools are inexpensive; private health clubs with heated pools cost more.
+audience:
+  women:
+    fit: best
+    note: Joint-friendly and comfortable across all life stages, including pregnancy.
+  men:
+    fit: best
+    note: Great low-impact cardio for men with back pain, knee arthritis or higher starting weight.
+  kids:
+    fit: best
+    note: Fun, safe activity that builds fitness and water confidence for youth.
+conditions:
+  type-2-diabetes:
+    fit: best
+    reason: Full-body movement improves blood sugar and fitness gently.
+    source: https://www.niddk.nih.gov/health-information/diabetes/overview/diet-eating-physical-activity
+  type-1-diabetes:
+    fit: careful
+    reason: Hard to feel low blood sugar symptoms in water; test beforehand and keep glucose gel poolside.
+    source: https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/low-blood-glucose-hypoglycemia
+  hernia:
+    fit: best
+    reason: Pool walking and gentle swimming avoid heavy abdominal-wall straining.
+    source: https://odphp.health.gov/our-work/nutrition-physical-activity/physical-activity-guidelines/current-guidelines
+  heart-disease:
+    fit: best
+    reason: Excellent heart conditioning once medically cleared; avoid very cold water plunges.
+    source: https://www.nhlbi.nih.gov/health/heart-healthy-living
+  high-blood-pressure:
+    fit: best
+    reason: Regular swimming improves blood pressure and arterial stiffness.
+    source: https://www.nhlbi.nih.gov/health/high-blood-pressure
+  pregnancy:
+    fit: best
+    reason: Water buoyancy relieves back and pelvic pressure safely throughout pregnancy.
+    source: https://www.niddk.nih.gov/health-information/weight-management/healthy-eating-physical-activity-for-life/health-tips-for-pregnant-women
+  joint-problems:
+    fit: best
+    reason: Gold-standard low-impact option recommended by NICE for painful knee and hip arthritis.
+    source: https://www.nice.org.uk/guidance/ng226
+reviews:
+  likes:
+  - Knees, ankles and lower back feel relief immediately in the water.
+  - Keeps you cool instead of sweating heavily.
+  complaints:
+  - Cool pool water often triggers intense hunger right after getting out.
+  - Pool schedules, swimsuits and showering add friction compared with walking out the front door.
+  sentiment: positive
+  sources:
+  - title: NICE Osteoarthritis Management Guideline (NG226)
+    url: https://www.nice.org.uk/guidance/ng226
+cautions:
+- Cool water can stimulate appetite afterward; plan a high-protein, high-fiber meal after swimming.
+- Always swim in lifeguarded pools if you have diabetes or heart conditions.
+sideEffects:
+  common:
+  - Post-swim hunger
+  - Dry skin or chlorine eye irritation
+  - Mild ear water trapping
+  serious:
+  - Drowning risk if swimming alone during a low blood sugar or fainting spell
+research:
+- title: NICE Guideline NG226 - Osteoarthritis exercise recommendations
+  year: 2022
+  finding: Recommends therapeutic aquatic and land-based exercise as core treatment to reduce joint pain and improve function regardless of weight.
+  url: https://www.nice.org.uk/guidance/ng226
+media:
+  videos: []
+compare:
+- walking
+- cycling
+- yoga
+lastChecked: 2026-11

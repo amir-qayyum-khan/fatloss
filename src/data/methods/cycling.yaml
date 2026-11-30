@@ -1,0 +1,99 @@
+name: Cycling
+aka:
+- Stationary biking
+- Road or spin cycling
+category: exercise
+summary: Low-impact leg cardio on a stationary, recumbent or outdoor bike. Burns strong calories with little joint pounding, giving 2% to 4% weight loss alone and protecting knees.
+howItWorks:
+- Pedaling works the body's largest leg muscles continuously at controllable resistance.
+- Stationary and recumbent bikes take upper-body weight off sore knees, hips and feet.
+- Can replace car commutes or pair easily with TV or audiobooks at home.
+isNew: false
+status:
+  fda: not-applicable
+  ema: not-applicable
+  checked: 2026-11
+effect:
+  avgLossPct: 3
+  range: Typically 2% to 4% alone over 12 to 24 weeks; higher when paired with diet changes
+  timeframe: 12 to 24 weeks
+safety:
+  score: 4
+  reason: Stationary cycling is very low risk; outdoor cycling carries traffic and fall hazards, so wear a helmet and use lights.
+  source: https://odphp.health.gov/our-work/nutrition-physical-activity/physical-activity-guidelines/current-guidelines
+price:
+  minUsd: 0
+  maxUsd: 50
+  unit: month
+  drivers: Gym stationary bikes cost $15 to $50/month; buying a used home bike or commuting bike is a one-time cost of $150 to $600.
+audience:
+  women:
+    fit: best
+    note: Stationary cycling is safe and practical for adult women, including during pregnancy.
+  men:
+    fit: best
+    note: Popular low-impact way for men to build aerobic fitness and leg strength.
+  kids:
+    fit: best
+    note: Outdoor biking (with a helmet) is great active fun for children and families.
+conditions:
+  type-2-diabetes:
+    fit: best
+    reason: Steady pedaling uses large leg muscles and lowers blood sugar effectively.
+    source: https://www.niddk.nih.gov/health-information/diabetes/overview/diet-eating-physical-activity
+  type-1-diabetes:
+    fit: careful
+    reason: Carry fast-acting sugar when riding outdoors and test glucose before long rides.
+    source: https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/low-blood-glucose-hypoglycemia
+  hernia:
+    fit: best
+    reason: Upright or recumbent stationary cycling provides cardio without heavy belly straining.
+    source: https://odphp.health.gov/our-work/nutrition-physical-activity/physical-activity-guidelines/current-guidelines
+  heart-disease:
+    fit: best
+    reason: Stationary cycling is widely used in supervised cardiac rehabilitation programs.
+    source: https://www.nhlbi.nih.gov/health/heart-healthy-living
+  high-blood-pressure:
+    fit: best
+    reason: Regular moderate cycling reduces blood pressure steadily.
+    source: https://www.nhlbi.nih.gov/health/high-blood-pressure
+  pregnancy:
+    fit: best
+    reason: Stationary cycling avoids fall risk while keeping joints comfortable throughout pregnancy.
+    source: https://www.niddk.nih.gov/health-information/weight-management/healthy-eating-physical-activity-for-life/health-tips-for-pregnant-women
+  joint-problems:
+    fit: best
+    reason: Smooth circular pedaling lubricates knee joints without impact shock.
+    source: https://www.nice.org.uk/guidance/ng226
+reviews:
+  likes:
+  - Much gentler on knees and ankles than jogging.
+  - Easy to watch a show or listen to podcasts on an indoor bike.
+  complaints:
+  - Saddle soreness during the first 1 to 2 weeks.
+  - Outdoor bike commuting depends on weather and safe bike lanes.
+  sentiment: positive
+  sources:
+  - title: ODPHP Physical Activity Guidelines
+    url: https://odphp.health.gov/our-work/nutrition-physical-activity/physical-activity-guidelines/current-guidelines
+cautions:
+- Adjust seat height so your knee stays slightly bent at the bottom of the pedal stroke to protect knees.
+- Prefer stationary bikes over outdoor roads late in pregnancy or if you have balance issues.
+sideEffects:
+  common:
+  - Temporary seat soreness
+  - Mild knee ache if seat is set too low
+  serious:
+  - Road crash or fall injuries when riding outdoors without safe paths or helmet
+research:
+- title: ODPHP Physical Activity Guidelines Scientific Report - Cycling and Commuting
+  year: 2018
+  finding: Regular moderate cycling reduces cardiovascular mortality and supports long-term weight stability and fitness.
+  url: https://odphp.health.gov/our-work/nutrition-physical-activity/physical-activity-guidelines/current-guidelines
+media:
+  videos: []
+compare:
+- walking
+- swimming
+- aerobic-cardio
+lastChecked: 2026-11

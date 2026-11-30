@@ -1,0 +1,91 @@
+name: CBT and behavior counseling
+aka:
+- Cognitive behavioral therapy for weight loss
+- Intensive behavioral lifestyle therapy
+category: behavior
+summary: Structured coaching or therapy to reshape eating triggers, unhelpful thoughts, problem-solving and routines. Brings 5% to 8% weight loss and underpins every lasting program.
+howItWorks:
+- Identifies cues (boredom, stress, social pressure) that drive eating when not hungry.
+- Replaces all-or-nothing dieting ("I blew it today") with steady recovery and flexible planning.
+- Builds skills in self-monitoring, realistic goal-setting and handling plateaus.
+isNew: false
+status:
+  fda: not-applicable
+  ema: not-applicable
+  checked: 2026-11
+effect:
+  avgLossPct: 6
+  range: Typically 5% to 8% over 6 to 12 months in USPSTF-reviewed clinical trials
+  timeframe: 6 to 12 months
+safety:
+  score: 5
+  reason: Zero physical risk; improves psychological relationship with food and lowers binge eating and weight-related stress.
+  source: https://pubmed.ncbi.nlm.nih.gov/30326502/
+price:
+  minUsd: 0
+  maxUsd: 300
+  unit: month
+  drivers: Public health or primary-care group programs may be free or insurance-covered; private therapy sessions run $100 to $200+ each.
+audience:
+  women:
+    fit: best
+    note: Strong evidence for sustainable weight loss and stopping yo-yo dieting cycles.
+  men:
+    fit: best
+    note: Helps build practical routines around work travel, stress and social eating.
+  kids:
+    fit: best
+    note: Family-based behavioral counseling (26+ hours over months) is the AAP 2023 gold-standard first-line care for youth.
+conditions:
+  type-2-diabetes:
+    fit: best
+    reason: Intensive lifestyle counseling cut diabetes progression by 58% in the Diabetes Prevention Program and improved diabetes control.
+    source: https://pubmed.ncbi.nlm.nih.gov/23796131/
+  pcos:
+    fit: best
+    reason: Behavioral support helps sustain lifestyle habits and eases PCOS-related distress.
+    source: https://doi.org/10.1210/clinem/dgad463
+  heart-disease:
+    fit: best
+    reason: Improves cardiovascular risk factors safely without medication side effects.
+    source: https://pubmed.ncbi.nlm.nih.gov/30326502/
+  high-blood-pressure:
+    fit: best
+    reason: Sustained behavioral weight loss lowers blood pressure and reduces medication needs.
+    source: https://pubmed.ncbi.nlm.nih.gov/30326502/
+  pregnancy:
+    fit: careful
+    reason: Behavioral support for healthy eating and balanced pregnancy weight gain is safe; avoid weight-loss goals while pregnant.
+    source: https://www.niddk.nih.gov/health-information/weight-management/healthy-eating-physical-activity-for-life/health-tips-for-pregnant-women
+  joint-problems:
+    fit: best
+    reason: Sustained behavioral weight reduction eases knee and hip pain over time.
+    source: https://www.nice.org.uk/guidance/ng226
+reviews:
+  likes:
+  - Stops the guilt-and-binge cycle after small slip-ups.
+  - Skills stay useful years after finishing sessions.
+  complaints:
+  - Requires regular weekly sessions (12+ contacts in the first year) for full benefit.
+  - Private CBT therapists can be pricey or have waitlists.
+  sentiment: positive
+  sources:
+  - title: USPSTF Behavioral Weight Loss Interventions Review (JAMA)
+    url: https://pubmed.ncbi.nlm.nih.gov/30326502/
+cautions:
+- Look for programs offering at least 12 to 26 sessions over 6 to 12 months; single workshops rarely last.
+sideEffects:
+  common: []
+  serious: []
+research:
+- title: Behavioral Weight Loss Interventions to Prevent Obesity-Related Morbidity and Mortality (USPSTF)
+  year: 2018
+  finding: Comprehensive behavioral programs achieved ~2.4 kg greater loss than controls at 12 to 18 months and lowered type 2 diabetes risk.
+  url: https://pubmed.ncbi.nlm.nih.gov/30326502/
+media:
+  videos: []
+compare:
+- commercial-weight-programs
+- mindful-eating
+- habit-tracking
+lastChecked: 2026-11

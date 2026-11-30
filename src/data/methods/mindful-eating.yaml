@@ -1,0 +1,79 @@
+name: Mindful eating
+aka:
+- Intuitive and attentive eating
+- Slowing down at meals
+category: behavior
+summary: Eating slowly without screens, noticing hunger and fullness signals, and pausing before emotional snacking. Produces modest weight loss (2% to 4%) and strongly reduces binge eating.
+howItWorks:
+- Slowing meals gives gut fullness signals time (about 20 minutes) to reach your brain.
+- Removing phones and TV during meals prevents mindless overeating.
+- Helps tell physical hunger apart from boredom, habit or stress.
+isNew: false
+status:
+  fda: not-applicable
+  ema: not-applicable
+  checked: 2026-11
+effect:
+  avgLossPct: 3
+  range: Typically 2% to 4% over 3 to 6 months, with larger drops in binge-eating episodes
+  timeframe: 3 to 6 months
+safety:
+  score: 5
+  reason: Completely safe, non-restrictive approach that improves digestion and lowers disordered-eating tendencies.
+  source: https://pubmed.ncbi.nlm.nih.gov/29076610/
+price:
+  minUsd: 0
+  maxUsd: 0
+  unit: free
+  drivers: Free everyday practice; optional books or mindfulness classes are low-cost.
+audience:
+  women:
+    fit: best
+    note: Especially helpful for breaking chronic dieting and binge-restrict cycles.
+  men:
+    fit: best
+    note: Slowing down fast lunches helps men feel full on smaller portions naturally.
+  kids:
+    fit: best
+    note: Teaches children to listen to tummy fullness signals without food shame or diet rules.
+conditions:
+  type-2-diabetes:
+    fit: best
+    reason: Smaller, slower meals aid portion control and reduce emotional snacking.
+    source: https://www.niddk.nih.gov/health-information/diabetes/overview/diet-eating-physical-activity
+  pcos:
+    fit: best
+    reason: Improves relationship with food and reduces binge episodes linked with PCOS distress.
+    source: https://doi.org/10.1210/clinem/dgad463
+  pregnancy:
+    fit: best
+    reason: Safe, gentle way to honor true hunger and comfort during pregnancy.
+    source: https://www.niddk.nih.gov/health-information/weight-management/healthy-eating-physical-activity-for-life/health-tips-for-pregnant-women
+reviews:
+  likes:
+  - Meals taste much better and indigestion or bloating often drops.
+  - Zero forbidden foods or tedious calorie apps.
+  complaints:
+  - Weight loss is slow compared with structured calorie targets.
+  - Hard to eat slowly during rushed 15-minute work breaks.
+  sentiment: positive
+  sources:
+  - title: Systematic review of mindfulness-based interventions for weight loss
+    url: https://pubmed.ncbi.nlm.nih.gov/29076610/
+cautions:
+- Mindful eating works best for fat loss when paired with nutritious whole foods rather than ultra-processed hyper-palatable snacks.
+sideEffects:
+  common: []
+  serious: []
+research:
+- title: Mindfulness-based interventions for obesity-related eating behaviors and weight loss (Obesity Reviews)
+  year: 2018
+  finding: Mindfulness programs achieved ~3% to 4% weight loss on average and strongly reduced binge and emotional eating.
+  url: https://pubmed.ncbi.nlm.nih.gov/29076610/
+media:
+  videos: []
+compare:
+- portion-control
+- cbt-weight-management
+- stress-management
+lastChecked: 2026-11

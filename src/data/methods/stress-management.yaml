@@ -1,0 +1,87 @@
+name: Stress management
+aka:
+- Relaxation and cortisol control
+- Stress-eating reduction
+category: behavior
+summary: Practical routines (breathing exercises, therapy, boundaries, nature walks) to calm chronic stress and break emotional eating loops. Supports 2% to 4% weight control alongside diet.
+howItWorks:
+- Chronic stress elevates cortisol, which pushes appetite toward high-sugar, high-fat comfort foods.
+- Brief daily calming practices create a pause between feeling overwhelmed and reaching for snacks.
+- Better stress coping prevents quitting healthy habits during tough weeks.
+isNew: false
+status:
+  fda: not-applicable
+  ema: not-applicable
+  checked: 2026-11
+effect:
+  avgLossPct: 2
+  range: Typically 1% to 4% when added to standard nutrition; mainly prevents stress-driven regain
+  timeframe: 8 to 24 weeks
+safety:
+  score: 5
+  reason: Completely safe non-drug habit that improves blood pressure, sleep and mental wellbeing.
+  source: https://www.nccih.nih.gov/health/stress
+price:
+  minUsd: 0
+  maxUsd: 100
+  unit: month
+  drivers: Breathing, journaling and walks are free; counseling or therapy sessions cost more depending on insurance.
+audience:
+  women:
+    fit: best
+    note: Valuable tool for juggling caregiving, work stress and emotional eating at any age.
+  men:
+    fit: best
+    note: Helps curb late-night stress snacking or alcohol calories after high-pressure workdays.
+  kids:
+    fit: best
+    note: Healthy coping tools help children manage school or social stress without turning to food.
+conditions:
+  type-2-diabetes:
+    fit: best
+    reason: Lowering stress hormones helps steady blood sugar and reduces emotional eating.
+    source: https://www.niddk.nih.gov/health-information/diabetes/overview/diet-eating-physical-activity
+  heart-disease:
+    fit: best
+    reason: Stress reduction supports heart health and lowers blood pressure spikes.
+    source: https://www.nhlbi.nih.gov/health/heart-healthy-living
+  high-blood-pressure:
+    fit: best
+    reason: Relaxation techniques modestly assist blood pressure management.
+    source: https://www.nhlbi.nih.gov/health/high-blood-pressure
+  pcos:
+    fit: best
+    reason: Guidelines highlight mental health and stress support as core parts of PCOS care.
+    source: https://doi.org/10.1210/clinem/dgad463
+  pregnancy:
+    fit: best
+    reason: Safe and supportive for maternal wellbeing throughout pregnancy.
+    source: https://www.nccih.nih.gov/health/stress
+reviews:
+  likes:
+  - Cuts evening comfort eating without feeling deprived.
+  - Improves sleep and daily mood quickly.
+  complaints:
+  - Does not burn fat by itself if overall eating habits never change.
+  - Takes practice to remember breathing or walks in the middle of a stressful day.
+  sentiment: positive
+  sources:
+  - title: NCCIH - Stress and Relaxation Techniques
+    url: https://www.nccih.nih.gov/health/stress
+cautions:
+- Seek professional mental health support if stress, anxiety or depression feel unmanageable.
+sideEffects:
+  common: []
+  serious: []
+research:
+- title: NCCIH Overview of Stress Management and Mind-Body Approaches
+  year: 2023
+  finding: Mind-body relaxation practices reliably lower perceived stress and anxiety and support adherence to lifestyle and weight programs.
+  url: https://www.nccih.nih.gov/health/stress
+media:
+  videos: []
+compare:
+- sleep-improvement
+- yoga
+- mindful-eating
+lastChecked: 2026-11

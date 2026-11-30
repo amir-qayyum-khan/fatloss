@@ -1,0 +1,85 @@
+name: Commercial structured programs
+aka:
+- Point-based and app coaching programs
+- Examples include WW and Noom
+category: behavior
+summary: Subscription apps or group programs offering point budgets, meal tracking, psychology lessons and peer support. Average 4% to 6% weight loss at 12 months when used consistently.
+howItWorks:
+- Simplifies calorie balance into easy daily point budgets or color-coded food lists.
+- Uses short daily lessons, weigh-ins and group or coach check-ins to keep accountability high.
+- Pairs well with everyday grocery foods or prescription obesity medicines.
+isNew: false
+status:
+  fda: not-applicable
+  ema: not-applicable
+  checked: 2026-11
+effect:
+  avgLossPct: 5
+  range: Typically 4% to 6% of body weight at 12 months in clinical trials
+  timeframe: 6 to 12 months
+safety:
+  score: 5
+  reason: Safe behavioral nutrition guidance for adults; avoid aggressive goal weights or obsessive tracking.
+  source: https://pubmed.ncbi.nlm.nih.gov/25849989/
+price:
+  minUsd: 15
+  maxUsd: 70
+  unit: month
+  drivers: App-only plans start around $15 to $25/month; group meetings or live coaching cost $45 to $70/month, with discounts for multi-month signups.
+audience:
+  women:
+    fit: best
+    note: Well-studied group support for adults; pause weight-loss tracking during pregnancy.
+  men:
+    fit: best
+    note: App-based point tracking works well for men who want simple food feedback without strict recipes.
+  kids:
+    fit: avoid
+    note: Adult commercial dieting apps are not designed for growing children; choose pediatrician-guided family care instead.
+conditions:
+  type-2-diabetes:
+    fit: best
+    reason: Trials of structured commercial programs show clinically meaningful weight loss and A1C improvement.
+    source: https://pubmed.ncbi.nlm.nih.gov/25849989/
+  high-blood-pressure:
+    fit: best
+    reason: Steady 5% weight loss helps lower blood pressure.
+    source: https://www.nhlbi.nih.gov/health/high-blood-pressure
+  pcos:
+    fit: best
+    reason: Structured eating support helps sustain moderate weight loss in PCOS.
+    source: https://doi.org/10.1210/clinem/dgad463
+  pregnancy:
+    fit: avoid
+    reason: Commercial weight-loss targets are not appropriate during pregnancy.
+    source: https://www.niddk.nih.gov/health-information/weight-management/healthy-eating-physical-activity-for-life/health-tips-for-pregnant-women
+reviews:
+  likes:
+  - Accountability from weekly meetings or app check-ins keeps people consistent.
+  - Flexible food choices without banning treats completely.
+  complaints:
+  - Monthly auto-renewing subscriptions can be annoying to cancel.
+  - Some users regain weight once they stop paying and logging.
+  sentiment: positive
+  sources:
+  - title: Efficacy of Commercial Weight-Loss Programs (Annals of Internal Medicine)
+    url: https://pubmed.ncbi.nlm.nih.gov/25849989/
+cautions:
+- Check cancellation terms before subscribing to multi-month promotional bundles.
+- Pick programs grounded in balanced nutrition rather than costly branded shakes or pills.
+sideEffects:
+  common:
+  - Tracking fatigue over months
+  serious: []
+research:
+- title: Efficacy of Commercial Weight-Loss Programs - An Updated Systematic Review
+  year: 2015
+  finding: Structured commercial behavioral programs produced 2.6% to 4.9% greater weight loss than control education at 12 months.
+  url: https://pubmed.ncbi.nlm.nih.gov/25849989/
+media:
+  videos: []
+compare:
+- cbt-weight-management
+- habit-tracking
+- calorie-deficit
+lastChecked: 2026-11

@@ -1,0 +1,92 @@
+name: NEAT (daily non-exercise movement)
+aka:
+- Non-exercise activity thermogenesis
+- Standing, stairs and fidgeting more
+category: exercise
+summary: Boosting all everyday movement outside formal workouts—taking stairs, pacing on calls, chores and standing breaks. Adds 100 to 300+ kcal burned daily with near-zero injury risk.
+howItWorks:
+- Replaces long unbroken hours of sitting with light standing, walking and household movement.
+- Everyday movement accounts for a much bigger share of daily burn than one short gym session.
+- Prevents the "compensatory sitting" slump that happens when people diet hard and move less without noticing.
+isNew: false
+status:
+  fda: not-applicable
+  ema: not-applicable
+  checked: 2026-11
+effect:
+  avgLossPct: 2
+  range: Often 1% to 3% over months; mainly prevents weight regain and offsets desk-job sitting
+  timeframe: 3 to 12 months
+safety:
+  score: 5
+  reason: Normal daily gentle movement has essentially zero medical risk for almost everyone.
+  source: https://odphp.health.gov/our-work/nutrition-physical-activity/physical-activity-guidelines/current-guidelines
+price:
+  minUsd: 0
+  maxUsd: 0
+  unit: free
+  drivers: Free; requires no gym, equipment or extra time blocks.
+audience:
+  women:
+    fit: best
+    note: Easy way for busy women to stay active throughout the day without adding gym hours.
+  men:
+    fit: best
+    note: Practical counterbalance to desk work and long commutes.
+  kids:
+    fit: best
+    note: Encourages active play, walking to school and less screen sitting naturally.
+conditions:
+  type-2-diabetes:
+    fit: best
+    reason: Breaking up sitting every 30 to 60 minutes with a 2-minute walk improves blood sugar control.
+    source: https://www.niddk.nih.gov/health-information/diabetes/overview/diet-eating-physical-activity
+  hernia:
+    fit: best
+    reason: Light everyday standing and walking avoids abdominal straining.
+    source: https://odphp.health.gov/our-work/nutrition-physical-activity/physical-activity-guidelines/current-guidelines
+  heart-disease:
+    fit: best
+    reason: Less total sitting time lowers cardiovascular mortality risk across adults.
+    source: https://www.nhlbi.nih.gov/health/heart-healthy-living
+  high-blood-pressure:
+    fit: best
+    reason: Replacing prolonged sitting with light movement supports healthier blood pressure.
+    source: https://www.nhlbi.nih.gov/health/high-blood-pressure
+  pregnancy:
+    fit: best
+    reason: Light everyday movement reduces stiffness and supports healthy pregnancy circulation.
+    source: https://www.niddk.nih.gov/health-information/weight-management/healthy-eating-physical-activity-for-life/health-tips-for-pregnant-women
+  joint-problems:
+    fit: best
+    reason: Frequent gentle movement prevents joints from stiffening up during long desk days.
+    source: https://www.nice.org.uk/guidance/ng226
+reviews:
+  likes:
+  - Requires zero workout clothes, gym trips or schedule blocks.
+  - Stops afternoon stiffness and sluggishness at desk jobs.
+  complaints:
+  - Easy to forget during busy workdays without a timer or step goal.
+  - Does not replace higher-intensity fitness or diet changes for big weight loss.
+  sentiment: positive
+  sources:
+  - title: ODPHP Physical Activity Guidelines - Sit Less, Move More
+    url: https://odphp.health.gov/our-work/nutrition-physical-activity/physical-activity-guidelines/current-guidelines
+cautions:
+- Stand on an anti-fatigue mat or alternate sitting and standing so feet and lower back stay comfortable.
+sideEffects:
+  common:
+  - Mild foot fatigue if standing abruptly all day instead of alternating with walking
+  serious: []
+research:
+- title: ODPHP Physical Activity Guidelines - Sedentary Behavior and Daily Movement
+  year: 2018
+  finding: Replacing sedentary sitting time with light-to-moderate daily movement lowers cardiovascular and metabolic risk across all fitness levels.
+  url: https://odphp.health.gov/our-work/nutrition-physical-activity/physical-activity-guidelines/current-guidelines
+media:
+  videos: []
+compare:
+- walking
+- habit-tracking
+- calorie-deficit
+lastChecked: 2026-11
