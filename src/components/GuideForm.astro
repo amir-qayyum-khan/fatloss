@@ -137,7 +137,12 @@ const groups = [['best', 'Best fit'], ['careful', 'Careful'], ['avoid', 'Avoid']
   }
 
   // Refresh shown results when an answer changes after a first submit.
-  form.addEventListener('input', () => { sync(); if (methods && form.checkValidity()) show(); });
+  form.addEventListener('input', () => {
+    sync();
+    if (!methods) return;
+    if (form.checkValidity()) show();
+    else for (const sec of results.querySelectorAll<HTMLElement>('section[data-group]')) sec.hidden = true;
+  });
   form.addEventListener('submit', (e) => { e.preventDefault(); show(); });
   sync();
 </script>
