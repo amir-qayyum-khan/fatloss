@@ -1,0 +1,105 @@
+name: Mediterranean diet
+aka:
+- Med diet
+- Mediterranean eating pattern
+category: diet
+summary: Vegetables, fruits, beans, whole grains, nuts, olive oil and fish, with little red meat or sweets. Brings modest weight loss (4% to 7%) and strong heart protection.
+howItWorks:
+- Replaces refined grains, sugary drinks and processed meats with high-fiber plant foods and healthy fats.
+- Olive oil, nuts and lean protein help meals feel satisfying without strict calorie counting.
+- Reduces inflammation and supports heart and blood sugar health alongside gradual fat loss.
+isNew: false
+status:
+  fda: not-applicable
+  ema: not-applicable
+  checked: 2026-11
+effect:
+  avgLossPct: 5
+  range: Typically 4% to 7% when paired with portion awareness; mainly prevents gain and protects heart health
+  timeframe: 6 to 24 months
+safety:
+  score: 5
+  reason: One of the most thoroughly studied, balanced and safe eating patterns across adults and families.
+  source: https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods
+price:
+  minUsd: 0
+  maxUsd: 120
+  unit: month
+  drivers: Fresh produce, fish and extra-virgin olive oil can raise grocery bills slightly, though beans, oats and frozen vegetables keep costs low.
+audience:
+  women:
+    fit: best
+    note: Safe, sustainable eating pattern at every stage, including healthy nutrition during pregnancy (without calorie restriction).
+  men:
+    fit: best
+    note: Proven long-term pattern for heart health, metabolic health and steady weight control.
+  kids:
+    fit: best
+    note: Excellent family-wide eating pattern focused on whole foods rather than restrictive dieting.
+conditions:
+  type-2-diabetes:
+    fit: best
+    reason: Improves blood sugar control and lowers cardiovascular risk in type 2 diabetes.
+    source: https://www.niddk.nih.gov/health-information/diabetes/overview/diet-eating-physical-activity
+  type-1-diabetes:
+    fit: best
+    reason: High-fiber, minimally processed carbs help smooth blood sugar swings alongside usual insulin dosing.
+    source: https://www.niddk.nih.gov/health-information/diabetes/overview/diet-eating-physical-activity
+  kidney-stones:
+    fit: best
+    reason: Plant-rich pattern with moderate animal protein and normal dietary calcium lowers stone risk.
+    source: https://www.niddk.nih.gov/health-information/urologic-diseases/kidney-stones/eating-diet-nutrition
+  gallstones:
+    fit: best
+    reason: Unsaturated fats like olive oil and high fiber support healthy gallbladder emptying.
+    source: https://www.niddk.nih.gov/health-information/digestive-diseases/gallstones/dieting
+  pcos:
+    fit: best
+    reason: Anti-inflammatory, lower-glycemic whole foods support insulin sensitivity in PCOS.
+    source: https://doi.org/10.1210/clinem/dgad463
+  heart-disease:
+    fit: best
+    reason: Reduced major heart attacks and strokes by roughly 30% in the PREDIMED randomized trial.
+    source: https://pubmed.ncbi.nlm.nih.gov/29897866/
+  high-blood-pressure:
+    fit: best
+    reason: Rich in potassium, magnesium and healthy fats that help lower blood pressure.
+    source: https://www.nhlbi.nih.gov/health/high-blood-pressure
+  pregnancy:
+    fit: best
+    reason: Safe, nutrient-dense eating pattern during pregnancy when eaten to satisfy appetite rather than lose weight.
+    source: https://www.niddk.nih.gov/health-information/weight-management/healthy-eating-physical-activity-for-life/health-tips-for-pregnant-women
+  joint-problems:
+    fit: best
+    reason: Whole-food anti-inflammatory pattern pairs well with gradual weight management for arthritis.
+    source: https://www.nice.org.uk/guidance/ng226
+reviews:
+  likes:
+  - Food tastes good and feels like a normal way of eating, not a diet.
+  - Easy to follow long term with family and friends.
+  complaints:
+  - Weight loss is slow unless portions of calorie-dense olive oil and nuts are watched.
+  - Fresh seafood and berries can be pricey in some areas.
+  sentiment: positive
+  sources:
+  - title: NHLBI - Heart-Healthy Living Foods
+    url: https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods
+cautions:
+- Olive oil and nuts are healthy but calorie-dense; measure portions if weight loss stalls.
+- Choose low-sodium canned beans and fish when watching blood pressure.
+sideEffects:
+  common:
+  - Temporary bloating when increasing beans and fiber
+  serious: []
+research:
+- title: PREDIMED primary prevention of cardiovascular disease with a Mediterranean diet (NEJM)
+  year: 2018
+  finding: Supplementing a Mediterranean diet with extra-virgin olive oil or nuts cut major cardiovascular events by about 30% in high-risk adults.
+  url: https://pubmed.ncbi.nlm.nih.gov/29897866/
+media:
+  videos: []
+compare:
+- dash-diet
+- calorie-deficit
+- plant-based-diet
+lastChecked: 2026-11

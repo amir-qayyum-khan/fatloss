@@ -1,0 +1,107 @@
+name: Calorie deficit (balanced diet)
+aka:
+- Calorie counting
+- Moderate energy restriction
+category: diet
+summary: Eating slightly fewer calories than you burn each day while keeping protein, fiber and nutrients balanced. Typically produces 5% to 8% weight loss over 6 to 12 months.
+howItWorks:
+- Tracks or estimates daily energy intake so you eat roughly 500 kcal less than you use.
+- Lets you choose everyday foods without banning whole food groups.
+- Works best when paired with adequate protein, fiber and regular movement.
+isNew: false
+status:
+  fda: not-applicable
+  ema: not-applicable
+  checked: 2026-11
+effect:
+  avgLossPct: 6.5
+  range: Commonly 5% to 8% of body weight in structured 6 to 12 month programs
+  timeframe: 6 to 12 months
+safety:
+  score: 5
+  reason: Moderate calorie reduction with balanced nutrition is safe for most adults; extreme restriction risks fatigue and nutrient gaps.
+  source: https://www.niddk.nih.gov/health-information/weight-management/healthy-eating-physical-activity-for-life/health-tips-for-adults
+price:
+  minUsd: 0
+  maxUsd: 30
+  unit: month
+  drivers: Food itself can cost the same or less; optional tracking apps or a food scale are low-cost or free.
+audience:
+  women:
+    fit: best
+    note: Core evidence-based approach for adult women; avoid calorie cutting during pregnancy unless advised by an obstetrician.
+  men:
+    fit: best
+    note: Flexible, sustainable foundation for adult men of any starting weight.
+  kids:
+    fit: avoid
+    note: Children and teens should focus on family-based balanced eating and growth rather than strict calorie counting without medical guidance.
+conditions:
+  type-2-diabetes:
+    fit: best
+    reason: Modest weight loss from a balanced calorie deficit lowers blood sugar and A1C reliably.
+    source: https://www.niddk.nih.gov/health-information/diabetes/overview/diet-eating-physical-activity
+  type-1-diabetes:
+    fit: careful
+    reason: Eating less changes insulin needs; match carbohydrate counts and watch for low blood sugar.
+    source: https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/low-blood-glucose-hypoglycemia
+  gallstones:
+    fit: careful
+    reason: Aim for slow weight loss (about 0.5 to 1 kg per week); rapid drops increase gallstone formation.
+    source: https://www.niddk.nih.gov/health-information/digestive-diseases/gallstones/dieting
+  kidney-stones:
+    fit: best
+    reason: Balanced diets with plenty of fluids and normal calcium intake support weight loss without stressing kidneys.
+    source: https://www.niddk.nih.gov/health-information/urologic-diseases/kidney-stones/eating-diet-nutrition
+  pcos:
+    fit: best
+    reason: Modest weight reduction (5% to 10%) often improves insulin resistance and hormone balance in PCOS.
+    source: https://doi.org/10.1210/clinem/dgad463
+  heart-disease:
+    fit: best
+    reason: Losing modest weight with whole foods improves cholesterol, triglycerides and heart strain.
+    source: https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods
+  high-blood-pressure:
+    fit: best
+    reason: Even 5% weight loss helps lower blood pressure meaningfully.
+    source: https://www.nhlbi.nih.gov/health/high-blood-pressure
+  pregnancy:
+    fit: avoid
+    reason: Weight-loss calorie deficits are not recommended during pregnancy; focus on steady nourishment instead.
+    source: https://www.niddk.nih.gov/health-information/weight-management/healthy-eating-physical-activity-for-life/health-tips-for-pregnant-women
+  joint-problems:
+    fit: best
+    reason: Gradual weight loss reduces knee and hip pain and pairs well with gentle exercise.
+    source: https://www.nice.org.uk/guidance/ng226
+reviews:
+  likes:
+  - No forbidden foods; fits cultural meals and social events.
+  - Teaches real portion sizes and calorie awareness.
+  complaints:
+  - Logging every meal gets tiring after a few weeks.
+  - Hunger can return as metabolism adapts slightly to weight loss.
+  sentiment: positive
+  sources:
+  - title: NIDDK - Health Tips for Adults
+    url: https://www.niddk.nih.gov/health-information/weight-management/healthy-eating-physical-activity-for-life/health-tips-for-adults
+cautions:
+- Avoid aggressive cuts below about 1,200 kcal a day without medical supervision.
+- Keep protein intake solid so weight loss comes mainly from fat rather than muscle.
+sideEffects:
+  common:
+  - Mild hunger between meals
+  - Fatigue if deficit is too steep
+  serious:
+  - Nutrient deficiencies or muscle loss with overly strict diets
+research:
+- title: Comparison of weight loss among named diet programs in overweight and obese adults (JAMA)
+  year: 2014
+  finding: Significant weight loss occurred across low-carb and low-fat diets alike, driven primarily by sustained calorie reduction and adherence.
+  url: https://pubmed.ncbi.nlm.nih.gov/25182101/
+media:
+  videos: []
+compare:
+- mediterranean-diet
+- portion-control
+- high-protein-diet
+lastChecked: 2026-11

@@ -1,0 +1,96 @@
+name: DASH diet
+aka:
+- Dietary Approaches to Stop Hypertension
+category: diet
+summary: A balanced eating plan rich in vegetables, fruit, low-fat dairy, whole grains and low salt. Designed by NHLBI to lower blood pressure, with modest weight loss when calories are trimmed.
+howItWorks:
+- Cuts sodium, sugary drinks, sweets and saturated fat while boosting potassium, calcium and magnesium.
+- High-fiber foods and lean protein help control hunger on fewer calories.
+- Consistently lowers systolic and diastolic blood pressure within weeks.
+isNew: false
+status:
+  fda: not-applicable
+  ema: not-applicable
+  checked: 2026-11
+effect:
+  avgLossPct: 4.5
+  range: About 3% to 6% when paired with mild calorie reduction
+  timeframe: 3 to 12 months
+safety:
+  score: 5
+  reason: Balanced, guideline-backed eating pattern suitable for almost everyone, with minimal risk.
+  source: https://www.nhlbi.nih.gov/education/dash-eating-plan
+price:
+  minUsd: 0
+  maxUsd: 90
+  unit: month
+  drivers: Uses standard grocery items; fresh produce can cost slightly more than packaged foods, though frozen vegetables work well.
+audience:
+  women:
+    fit: best
+    note: Safe, nutrient-rich plan for women; eat to nourish rather than diet during pregnancy.
+  men:
+    fit: best
+    note: Excellent everyday eating pattern, especially for men with elevated blood pressure.
+  kids:
+    fit: best
+    note: Balanced family-friendly pattern focused on whole foods rather than weight-loss restriction.
+conditions:
+  type-2-diabetes:
+    fit: best
+    reason: Whole grains, fiber and lean protein support healthy blood sugar and heart risk.
+    source: https://www.niddk.nih.gov/health-information/diabetes/overview/diet-eating-physical-activity
+  kidney-stones:
+    fit: best
+    reason: Lower sodium and normal dietary calcium in DASH are proven to reduce calcium-oxalate kidney stones.
+    source: https://www.niddk.nih.gov/health-information/urologic-diseases/kidney-stones/eating-diet-nutrition
+  heart-disease:
+    fit: best
+    reason: Cuts saturated fat and sodium while supporting healthier cholesterol and blood pressure.
+    source: https://www.nhlbi.nih.gov/education/dash-eating-plan
+  high-blood-pressure:
+    fit: best
+    reason: Specifically built and proven in NHLBI trials to lower blood pressure fast.
+    source: https://www.nhlbi.nih.gov/education/dash-eating-plan
+  pcos:
+    fit: best
+    reason: Clinical trials show DASH improves weight, insulin sensitivity and metabolic markers in PCOS.
+    source: https://doi.org/10.1210/clinem/dgad463
+  pregnancy:
+    fit: best
+    reason: Wholesome balanced eating supports healthy blood pressure during pregnancy without dieting for weight loss.
+    source: https://www.niddk.nih.gov/health-information/weight-management/healthy-eating-physical-activity-for-life/health-tips-for-pregnant-women
+  joint-problems:
+    fit: best
+    reason: Balanced nutrition helps gradual weight management for joint relief.
+    source: https://www.nice.org.uk/guidance/ng226
+reviews:
+  likes:
+  - Clear serving guide without extreme rules or expensive shakes.
+  - Often drops blood pressure readings within 2 to 4 weeks.
+  complaints:
+  - Cutting hidden sodium in restaurant and packaged foods takes label reading.
+  - On its own without trimming portions, weight loss is modest.
+  sentiment: positive
+  sources:
+  - title: NHLBI - DASH Eating Plan
+    url: https://www.nhlbi.nih.gov/education/dash-eating-plan
+cautions:
+- People with advanced kidney disease should ask a doctor before boosting potassium intake.
+- Pair with modest portion control if significant weight loss is the main goal.
+sideEffects:
+  common:
+  - Mild gas or bloating at first from higher fiber
+  serious: []
+research:
+- title: NHLBI DASH Eating Plan Evidence Summary
+  year: 2021
+  finding: Multiple clinical trials showed DASH lowered systolic blood pressure significantly, especially when combined with lower sodium.
+  url: https://www.nhlbi.nih.gov/education/dash-eating-plan
+media:
+  videos: []
+compare:
+- mediterranean-diet
+- calorie-deficit
+- low-fat-diet
+lastChecked: 2026-11

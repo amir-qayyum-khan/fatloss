@@ -1,0 +1,101 @@
+name: Low-carb diet
+aka:
+- Carbohydrate-restricted diet
+- Low-carbohydrate eating
+category: diet
+summary: Cuts bread, pasta, rice, sweets and sugary drinks while emphasizing protein, non-starchy vegetables and healthy fats. Brings 5% to 9% weight loss at 6 to 12 months.
+howItWorks:
+- Reduces digestible carbs (typically under 130 grams a day, less strict than keto).
+- Protein and fat digest slowly, helping curb hunger and afternoon cravings.
+- Lowers post-meal blood sugar spikes and cuts total calories naturally for many people.
+isNew: false
+status:
+  fda: not-applicable
+  ema: not-applicable
+  checked: 2026-11
+effect:
+  avgLossPct: 6.5
+  range: Typically 5% to 9% over 6 to 12 months (often faster in the first 3 months from water and glycogen loss)
+  timeframe: 6 to 12 months
+safety:
+  score: 4
+  reason: Generally safe for most healthy adults if focused on vegetables and unsaturated fats rather than heavy processed meats; diabetes medicines may need adjustment.
+  source: https://pubmed.ncbi.nlm.nih.gov/25182101/
+price:
+  minUsd: 0
+  maxUsd: 100
+  unit: month
+  drivers: Meat, fish, eggs and nuts cost more than rice and pasta, though eggs, canned fish and frozen greens keep it affordable.
+audience:
+  women:
+    fit: best
+    note: Effective for adults; not suitable as a restrictive weight-loss diet during pregnancy.
+  men:
+    fit: best
+    note: Popular and effective for men who prefer savory protein meals over tracking calories.
+  kids:
+    fit: avoid
+    note: Restrictive carbohydrate diets are not recommended for growing children unless medically supervised for specific conditions.
+conditions:
+  type-2-diabetes:
+    fit: careful
+    reason: Lowers blood sugar quickly, so insulin or sulfonylurea doses often need prompt reduction by your doctor to prevent lows.
+    source: https://www.niddk.nih.gov/health-information/diabetes/overview/diet-eating-physical-activity
+  type-1-diabetes:
+    fit: careful
+    reason: Requires careful insulin adjustment and close blood sugar monitoring to avoid hypoglycemia or ketoacidosis.
+    source: https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/low-blood-glucose-hypoglycemia
+  kidney-stones:
+    fit: careful
+    reason: Heavy animal-protein low-carb plans can raise uric acid and urinary calcium, increasing kidney stone risk; keep fluids high.
+    source: https://www.niddk.nih.gov/health-information/urologic-diseases/kidney-stones/eating-diet-nutrition
+  gallstones:
+    fit: careful
+    reason: Rapid initial weight loss and high-fat meals can trigger symptoms in people with gallstones.
+    source: https://www.niddk.nih.gov/health-information/digestive-diseases/gallstones/dieting
+  pcos:
+    fit: best
+    reason: Reducing refined carbs helps lower insulin levels and supports weight control in PCOS.
+    source: https://doi.org/10.1210/clinem/dgad463
+  heart-disease:
+    fit: careful
+    reason: Choosing fish, nuts and olive oil protects the heart, whereas heavy butter and red meat can raise LDL cholesterol.
+    source: https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods
+  pregnancy:
+    fit: avoid
+    reason: Carbohydrate restriction for weight loss is not recommended during pregnancy.
+    source: https://www.niddk.nih.gov/health-information/weight-management/healthy-eating-physical-activity-for-life/health-tips-for-pregnant-women
+reviews:
+  likes:
+  - Fast early drop on the scale motivates many beginners.
+  - Fewer cravings and less afternoon energy crash after cutting sugar and white flour.
+  complaints:
+  - Missing bread, rice, fruit and social meals makes long-term sticking power hard.
+  - Constipation if vegetables and fiber are neglected.
+  sentiment: positive
+  sources:
+  - title: JAMA Meta-Analysis of Named Diet Programs
+    url: https://pubmed.ncbi.nlm.nih.gov/25182101/
+cautions:
+- If you take insulin or SGLT2/sulfonylurea diabetes pills, talk to your doctor before cutting carbs sharply.
+- Keep LDL cholesterol checked and favor unsaturated fats over butter and bacon.
+sideEffects:
+  common:
+  - Constipation from lower fiber
+  - Temporary fatigue or headache in week 1
+  - Bad breath
+  serious:
+  - Low blood sugar if diabetes drugs are not adjusted
+  - Elevated LDL cholesterol on saturated-fat-heavy versions
+research:
+- title: Comparison of weight loss among named diet programs (JAMA)
+  year: 2014
+  finding: Low-carb diets averaged ~7 to 9 kg weight loss at 6 months, matching low-fat diets closely by 12 months.
+  url: https://pubmed.ncbi.nlm.nih.gov/25182101/
+media:
+  videos: []
+compare:
+- ketogenic-diet
+- high-protein-diet
+- mediterranean-diet
+lastChecked: 2026-11

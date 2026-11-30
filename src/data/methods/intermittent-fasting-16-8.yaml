@@ -1,0 +1,92 @@
+name: Intermittent fasting (16:8)
+aka:
+- 16/8 fasting
+- Leangains style fasting
+category: diet
+summary: Eating all meals within an 8-hour window (like noon to 8 pm) and fasting for 16 hours daily. Usually produces 3% to 6% weight loss if total daily calories stay lower.
+howItWorks:
+- Skips breakfast or late-night eating so you only consume calories during 8 hours.
+- Water, black coffee and plain tea are allowed during the 16-hour fast.
+- Helps cut snacking calories without weighing or logging every bite.
+isNew: false
+status:
+  fda: not-applicable
+  ema: not-applicable
+  checked: 2026-11
+effect:
+  avgLossPct: 4.5
+  range: Often 3% to 8% over 3 to 12 months; matches standard calorie cutting when calories are equal
+  timeframe: 3 to 12 months
+safety:
+  score: 4
+  reason: Safe for most healthy adults, though headaches, hunger and overeating during the eating window occur; risky with insulin or history of eating disorders.
+  source: https://pubmed.ncbi.nlm.nih.gov/35443107/
+price:
+  minUsd: 0
+  maxUsd: 0
+  unit: free
+  drivers: Free; requires no special foods or supplements, and often lowers food spending slightly.
+audience:
+  women:
+    fit: careful
+    note: Works for many adult women, though long fasts can feel harsher for some; avoid during pregnancy or breastfeeding.
+  men:
+    fit: best
+    note: Simple routine for adult men who prefer skipping breakfast rather than counting calories.
+  kids:
+    fit: avoid
+    note: Scheduled fasting windows are not recommended for growing children and teens.
+conditions:
+  type-2-diabetes:
+    fit: careful
+    reason: Safe only if morning blood-sugar medicines (insulin or sulfonylureas) are adjusted with your doctor to prevent lows.
+    source: https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/low-blood-glucose-hypoglycemia
+  type-1-diabetes:
+    fit: avoid
+    reason: Long daily fasting raises the risk of severe hypoglycemia and ketone buildup in type 1 diabetes.
+    source: https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/low-blood-glucose-hypoglycemia
+  gallstones:
+    fit: careful
+    reason: Overnight and extended fasting can slow gallbladder emptying; avoid very long fasts if you have gallstones.
+    source: https://www.niddk.nih.gov/health-information/digestive-diseases/gallstones/dieting
+  pregnancy:
+    fit: avoid
+    reason: Fasting regimes are unsafe during pregnancy and breastfeeding.
+    source: https://www.niddk.nih.gov/health-information/weight-management/healthy-eating-physical-activity-for-life/health-tips-for-pregnant-women
+  high-blood-pressure:
+    fit: best
+    reason: Modest weight loss from fewer late-night calories helps improve blood pressure.
+    source: https://www.nhlbi.nih.gov/health/high-blood-pressure
+reviews:
+  likes:
+  - Simple clock rule with no food lists or complicated recipes.
+  - Cuts out evening snacking cleanly.
+  complaints:
+  - Morning hunger, irritability or lightheadedness during the first 1 to 2 weeks.
+  - Easy to eat back the saved calories if portions during the 8 hours are huge.
+  sentiment: positive
+  sources:
+  - title: NEJM 12-Month Randomized Trial of Time-Restricted Eating
+    url: https://pubmed.ncbi.nlm.nih.gov/35443107/
+cautions:
+- Avoid if you have a history of binge eating or eating disorders.
+- Eat adequate protein in your 8-hour window to protect lean muscle.
+sideEffects:
+  common:
+  - Morning hunger and mild headache
+  - Irritability early on
+  - Overeating when the window opens
+  serious:
+  - Low blood sugar in people taking insulin or sulfonylureas
+research:
+- title: Calorie restriction with or without time-restricted eating in weight loss (NEJM)
+  year: 2022
+  finding: Over 12 months, 8-hour time-restricted eating plus calorie restriction produced ~8 kg weight loss, not significantly different from calorie restriction alone (~6.3 kg).
+  url: https://pubmed.ncbi.nlm.nih.gov/35443107/
+media:
+  videos: []
+compare:
+- time-restricted-eating
+- intermittent-fasting-5-2
+- calorie-deficit
+lastChecked: 2026-11

@@ -1,0 +1,100 @@
+name: Portion control
+aka:
+- Plate method
+- Smaller plates and measured servings
+category: diet
+summary: Eating your regular foods in smaller, balanced portions—such as filling half your plate with vegetables—without banning foods or counting every calorie. Brings steady 3% to 6% loss.
+howItWorks:
+- Uses visual guides like filling half the plate with non-starchy vegetables, a quarter with lean protein, and a quarter with whole grains or starch.
+- Smaller plates, pre-portioned snacks and slower eating cut hidden extra calories.
+- Avoids strict rules, making it easy to maintain for years.
+isNew: false
+status:
+  fda: not-applicable
+  ema: not-applicable
+  checked: 2026-11
+effect:
+  avgLossPct: 4.5
+  range: Typically 3% to 6% over 6 to 12 months when paired with cutting sugary drinks
+  timeframe: 6 to 12 months
+safety:
+  score: 5
+  reason: Completely safe, flexible and free of nutrient restriction when all food groups stay on the plate.
+  source: https://www.niddk.nih.gov/health-information/weight-management/healthy-eating-physical-activity-for-life/health-tips-for-adults
+price:
+  minUsd: 0
+  maxUsd: 0
+  unit: free
+  drivers: Free; can actually reduce monthly food bills by shrinking restaurant leftovers and snack portions.
+audience:
+  women:
+    fit: best
+    note: Gentle, realistic everyday habit; during pregnancy, focus on balanced plate quality rather than shrinking portions to lose weight.
+  men:
+    fit: best
+    note: Effective, low-effort way for men to cut oversized restaurant and dinner portions.
+  kids:
+    fit: best
+    note: Kid-friendly balanced plate habits (more vegetables, water instead of soda) align with pediatric guidance without stigmatizing dieting.
+conditions:
+  type-2-diabetes:
+    fit: best
+    reason: The diabetes plate method is a standard ADA and NIDDK tool for steady blood sugar and weight control.
+    source: https://www.niddk.nih.gov/health-information/diabetes/overview/diet-eating-physical-activity
+  type-1-diabetes:
+    fit: best
+    reason: Predictable carb portions on the plate make mealtime insulin dosing easier and safer.
+    source: https://www.niddk.nih.gov/health-information/diabetes/overview/diet-eating-physical-activity
+  heart-disease:
+    fit: best
+    reason: Half-plate vegetables and modest portions support healthy cholesterol and weight.
+    source: https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods
+  high-blood-pressure:
+    fit: best
+    reason: Steady weight loss and vegetable-rich plates support blood pressure control.
+    source: https://www.nhlbi.nih.gov/health/high-blood-pressure
+  kidney-stones:
+    fit: best
+    reason: Moderate meat portions paired with plenty of vegetables and water help lower stone risk.
+    source: https://www.niddk.nih.gov/health-information/urologic-diseases/kidney-stones/eating-diet-nutrition
+  pcos:
+    fit: best
+    reason: Balanced portions with steady protein and high-fiber carbs support insulin sensitivity.
+    source: https://doi.org/10.1210/clinem/dgad463
+  pregnancy:
+    fit: careful
+    reason: Use the balanced plate for healthy nutrition in pregnancy, not to restrict calories for weight loss.
+    source: https://www.niddk.nih.gov/health-information/weight-management/healthy-eating-physical-activity-for-life/health-tips-for-pregnant-women
+  joint-problems:
+    fit: best
+    reason: Gradual, sustainable weight loss relieves strain on knees and hips.
+    source: https://www.nice.org.uk/guidance/ng226
+reviews:
+  likes:
+  - Zero apps or calorie math needed once learned.
+  - Works with any family cuisine.
+  complaints:
+  - Slower weight loss than strict calorie counting or low-carb plans.
+  - Liquid calories (latte drinks, juice, alcohol) and cooking oils are easy to overlook.
+  sentiment: positive
+  sources:
+  - title: NIDDK - Healthy Eating Tips for Adults
+    url: https://www.niddk.nih.gov/health-information/weight-management/healthy-eating-physical-activity-for-life/health-tips-for-adults
+cautions:
+- Watch cooking oils, sauces, dressings and sugary drinks, which add dense calories without looking large on a plate.
+sideEffects:
+  common:
+  - Mild hunger at first if portions were previously very large
+  serious: []
+research:
+- title: NIDDK Weight Management Guidance on Portion Control and Healthy Eating
+  year: 2023
+  finding: Reducing portion sizes alongside higher-volume vegetables and whole foods reliably lowers daily energy intake and supports sustained weight management.
+  url: https://www.niddk.nih.gov/health-information/weight-management/healthy-eating-physical-activity-for-life/health-tips-for-adults
+media:
+  videos: []
+compare:
+- calorie-deficit
+- mindful-eating
+- mediterranean-diet
+lastChecked: 2026-11

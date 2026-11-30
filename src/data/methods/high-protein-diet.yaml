@@ -1,0 +1,95 @@
+name: High-protein diet
+aka:
+- Protein-focused diet
+- Higher-protein calorie deficit
+category: diet
+summary: Increasing daily protein (roughly 25% to 30% of calories) alongside fiber while trimming excess sugar and fat. Helps curb hunger and protects muscle during 5% to 9% weight loss.
+howItWorks:
+- Protein boosts fullness hormones and takes more energy to digest than refined carbs or fat.
+- Helps preserve lean muscle mass while losing fat, especially with resistance exercise.
+- Works well with lean meats, fish, eggs, Greek yogurt, tofu, lentils and beans.
+isNew: false
+status:
+  fda: not-applicable
+  ema: not-applicable
+  checked: 2026-11
+effect:
+  avgLossPct: 6.5
+  range: Typically 5% to 9% over 6 to 12 months when paired with calorie awareness
+  timeframe: 6 to 12 months
+safety:
+  score: 4
+  reason: Safe for adults with healthy kidneys; those with chronic kidney disease or uric-acid kidney stones should ask a doctor about protein limits.
+  source: https://pubmed.ncbi.nlm.nih.gov/32699189/
+price:
+  minUsd: 0
+  maxUsd: 90
+  unit: month
+  drivers: Chicken, fish, yogurt and whey protein cost a bit more than starches; eggs, cottage cheese, beans and lentils keep costs down.
+audience:
+  women:
+    fit: best
+    note: Strongly helps preserve muscle and bone strength during weight loss, including around menopause.
+  men:
+    fit: best
+    note: Practical, satisfying approach that protects muscle mass while losing belly fat.
+  kids:
+    fit: careful
+    note: Adequate protein is important for growth, though high-protein dieting or protein powders are not recommended without a pediatrician.
+conditions:
+  type-2-diabetes:
+    fit: best
+    reason: Higher protein helps blunt blood sugar swings and aids fullness while losing weight.
+    source: https://www.niddk.nih.gov/health-information/diabetes/overview/diet-eating-physical-activity
+  kidney-stones:
+    fit: careful
+    reason: Large amounts of animal protein can raise urinary calcium and uric acid; favor plant and dairy proteins and drink plenty of water.
+    source: https://www.niddk.nih.gov/health-information/urologic-diseases/kidney-stones/eating-diet-nutrition
+  pcos:
+    fit: best
+    reason: Higher protein and lower refined carbs help reduce cravings and support insulin sensitivity.
+    source: https://doi.org/10.1210/clinem/dgad463
+  heart-disease:
+    fit: best
+    reason: When protein comes from fish, poultry, beans and low-fat dairy instead of fatty red meat, heart markers improve.
+    source: https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods
+  pregnancy:
+    fit: careful
+    reason: Adequate protein is vital in pregnancy, but do not use it as a calorie-cutting weight-loss diet while pregnant.
+    source: https://www.niddk.nih.gov/health-information/weight-management/healthy-eating-physical-activity-for-life/health-tips-for-pregnant-women
+  joint-problems:
+    fit: best
+    reason: Protecting muscle mass alongside weight loss supports stronger knees and hips.
+    source: https://www.nice.org.uk/guidance/ng226
+reviews:
+  likes:
+  - Keeps you full much longer between meals and cuts late-night snacking.
+  - Easy to pair with strength training or GLP-1 medicines to avoid losing muscle.
+  complaints:
+  - Can cause mild constipation if vegetables and water are neglected.
+  - Planning high-protein breakfasts takes extra prep.
+  sentiment: positive
+  sources:
+  - title: Meta-analysis of high-protein diets in weight management
+    url: https://pubmed.ncbi.nlm.nih.gov/32699189/
+cautions:
+- If you have reduced kidney function, ask your doctor before raising protein intake.
+- Balance protein with vegetables, fruit and whole grains for fiber.
+sideEffects:
+  common:
+  - Mild constipation if fiber or water is low
+  - Feeling overly full early on
+  serious:
+  - Strain in people with pre-existing advanced kidney disease
+research:
+- title: Clinical Evidence and Mechanisms of High-Protein Diet-Induced Weight Loss
+  year: 2020
+  finding: Higher-protein energy-restricted diets improved weight loss, fullness and preservation of fat-free muscle mass compared with standard-protein diets.
+  url: https://pubmed.ncbi.nlm.nih.gov/32699189/
+media:
+  videos: []
+compare:
+- calorie-deficit
+- strength-training
+- low-carb-diet
+lastChecked: 2026-11

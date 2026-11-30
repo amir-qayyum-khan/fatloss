@@ -1,0 +1,94 @@
+name: Plant-based diet
+aka:
+- Whole-food plant-based diet
+- Vegan or vegetarian weight-loss pattern
+category: diet
+summary: Emphasizes vegetables, fruits, beans, lentils, whole grains, nuts and seeds while cutting animal fats and ultra-processed foods. Averages 5% to 8% weight loss with strong heart benefits.
+howItWorks:
+- Whole plant foods pack high fiber and water volume for relatively few calories.
+- Helps you feel physically full on larger plates of food without strict calorie math.
+- Lowers saturated fat and improves cholesterol, blood pressure and gut health.
+isNew: false
+status:
+  fda: not-applicable
+  ema: not-applicable
+  checked: 2026-11
+effect:
+  avgLossPct: 6.5
+  range: Typically 4% to 9% over 6 to 12 months when focused on whole foods rather than vegan junk food
+  timeframe: 6 to 12 months
+safety:
+  score: 4
+  reason: Very safe for most adults and improves heart markers; strict vegan plans require vitamin B12 supplementation and careful iron, calcium and protein planning.
+  source: https://pubmed.ncbi.nlm.nih.gov/28319109/
+price:
+  minUsd: 0
+  maxUsd: 60
+  unit: month
+  drivers: Beans, lentils, oats, rice and seasonal vegetables are often cheaper than meat; specialty plant-based meat substitutes cost more.
+audience:
+  women:
+    fit: best
+    note: Safe and heart-healthy; ensure vitamin B12, iron, iodine and adequate protein, especially before or during pregnancy.
+  men:
+    fit: best
+    note: Effective for weight control, cholesterol reduction and blood pressure management.
+  kids:
+    fit: careful
+    note: Vegetarian or plant-forward family meals work well, while strict vegan diets in growing children need pediatric dietitian planning for B12, calcium, iron and calories.
+conditions:
+  type-2-diabetes:
+    fit: best
+    reason: High-fiber legumes and whole grains improve insulin sensitivity and A1C in trials.
+    source: https://pubmed.ncbi.nlm.nih.gov/28319109/
+  kidney-stones:
+    fit: careful
+    reason: Lower animal protein helps, though high-oxalate foods (spinach, almonds) should be paired with calcium-rich foods if prone to oxalate stones.
+    source: https://www.niddk.nih.gov/health-information/urologic-diseases/kidney-stones/eating-diet-nutrition
+  heart-disease:
+    fit: best
+    reason: Cuts saturated fat and lowers LDL cholesterol meaningfully.
+    source: https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods
+  high-blood-pressure:
+    fit: best
+    reason: Rich in potassium and naturally low in sodium when cooked from whole ingredients.
+    source: https://www.nhlbi.nih.gov/health/high-blood-pressure
+  pcos:
+    fit: best
+    reason: High-fiber whole plant foods support insulin balance and weight management.
+    source: https://doi.org/10.1210/clinem/dgad463
+  pregnancy:
+    fit: careful
+    reason: Healthy when well-planned with vitamin B12, iron, DHA and enough calories (do not diet for weight loss in pregnancy).
+    source: https://www.niddk.nih.gov/health-information/weight-management/healthy-eating-physical-activity-for-life/health-tips-for-pregnant-women
+reviews:
+  likes:
+  - Large, filling portions without counting every calorie.
+  - Noticeable improvements in cholesterol, digestion and energy.
+  complaints:
+  - Gas and bloating during the first few weeks of higher fiber.
+  - Easy to stall weight loss if relying on refined bread, pasta, fries or vegan pastries.
+  sentiment: positive
+  sources:
+  - title: BROAD randomized trial (Nutrition & Diabetes)
+    url: https://pubmed.ncbi.nlm.nih.gov/28319109/
+cautions:
+- Take a reliable vitamin B12 supplement if avoiding all animal products.
+- Include beans, lentils, tofu, tempeh or edamame daily to protect muscle mass.
+sideEffects:
+  common:
+  - Gas and bloating as gut bacteria adjust to fiber
+  serious:
+  - Vitamin B12, iron or vitamin D deficiency if unsupplemented on strict vegan plans
+research:
+- title: The BROAD study randomized trial of a whole food plant-based diet
+  year: 2017
+  finding: Adults with obesity or diabetes lost an average of 11.5 kg at 12 months without mandated calorie limits or exercise, alongside better cholesterol.
+  url: https://pubmed.ncbi.nlm.nih.gov/28319109/
+media:
+  videos: []
+compare:
+- mediterranean-diet
+- dash-diet
+- fiber-psyllium
+lastChecked: 2026-11

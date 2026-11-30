@@ -1,0 +1,90 @@
+name: Low-fat diet
+aka:
+- Reduced-fat eating plan
+- Traditional low-fat calorie deficit
+category: diet
+summary: Limits dietary fat (often under 25% to 30% of calories), cutting fried foods, butter, fatty meats and rich sauces. Produces 4% to 8% weight loss when sugars are not swapped in.
+howItWorks:
+- Gram for gram, fat has more than twice the calories of protein or carbohydrates.
+- Trimming added oils, creamy sauces and fatty meats lowers meal calories easily.
+- Works best with whole grains, fruit, vegetables and lean protein rather than fat-free sugary snacks.
+isNew: false
+status:
+  fda: not-applicable
+  ema: not-applicable
+  checked: 2026-11
+effect:
+  avgLossPct: 6
+  range: Typically 4% to 8% at 6 to 12 months, matching low-carb diets at 1 year in major trials
+  timeframe: 6 to 12 months
+safety:
+  score: 5
+  reason: Safe and heart-friendly when cutting saturated fat; avoid ultra-low-fat plans below 15% fat that replace fat with refined sugar.
+  source: https://pubmed.ncbi.nlm.nih.gov/25182101/
+price:
+  minUsd: 0
+  maxUsd: 50
+  unit: month
+  drivers: Staples like oats, beans, rice, fruit, vegetables and lean poultry are widely affordable.
+audience:
+  women:
+    fit: best
+    note: Safe when healthy fats (such as olive oil, nuts or fish) are kept in moderate amounts; avoid dieting for weight loss in pregnancy.
+  men:
+    fit: best
+    note: Solid, affordable option, especially when saturated fat and fried foods are the main excess calories.
+  kids:
+    fit: careful
+    note: Growing children need healthy fats for brain development; avoid strict low-fat dieting and choose lower-fat dairy only if advised by a pediatrician.
+conditions:
+  type-2-diabetes:
+    fit: best
+    reason: Moderate fat reduction paired with high-fiber carbs improves weight and cholesterol.
+    source: https://www.niddk.nih.gov/health-information/diabetes/overview/diet-eating-physical-activity
+  gallstones:
+    fit: careful
+    reason: Lower-fat meals often reduce painful gallbladder spasms, though losing weight too fast can still cause stones; keep small amounts of healthy fat.
+    source: https://www.niddk.nih.gov/health-information/digestive-diseases/gallstones/dieting
+  heart-disease:
+    fit: best
+    reason: Cutting saturated and trans fats lowers LDL cholesterol and cardiovascular risk.
+    source: https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods
+  high-blood-pressure:
+    fit: best
+    reason: Pairs naturally with DASH-style eating to support lower blood pressure.
+    source: https://www.nhlbi.nih.gov/education/dash-eating-plan
+  pregnancy:
+    fit: avoid
+    reason: Weight-loss dieting is not advised during pregnancy, and fetal development needs essential fatty acids.
+    source: https://www.niddk.nih.gov/health-information/weight-management/healthy-eating-physical-activity-for-life/health-tips-for-pregnant-women
+reviews:
+  likes:
+  - Allows rice, pasta, potatoes, beans and fruit without carb guilt.
+  - Gentle on digestion for people with gallbladder sensitivity or reflux.
+  complaints:
+  - Meals can feel less satisfying and hunger returns sooner if fat is cut too low.
+  - Many packaged "low-fat" foods pack lots of added sugar.
+  sentiment: positive
+  sources:
+  - title: JAMA Meta-Analysis of Named Diet Programs
+    url: https://pubmed.ncbi.nlm.nih.gov/25182101/
+cautions:
+- Do not replace butter and oil with sugary "fat-free" snacks or white bread.
+- Keep small amounts of healthy unsaturated fats (olive oil, walnuts, fatty fish) for nutrient absorption.
+sideEffects:
+  common:
+  - Hunger sooner after meals if protein and fiber are low
+  serious:
+  - Dry skin or vitamin A/D/E/K gaps on extreme fat-free plans
+research:
+- title: Comparison of weight loss among named diet programs (JAMA)
+  year: 2014
+  finding: Low-fat diets achieved ~7.3 kg weight loss at 12 months, virtually identical to low-carb diets (~7.25 kg) at 1 year.
+  url: https://pubmed.ncbi.nlm.nih.gov/25182101/
+media:
+  videos: []
+compare:
+- dash-diet
+- calorie-deficit
+- low-carb-diet
+lastChecked: 2026-11

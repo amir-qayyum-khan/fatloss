@@ -1,0 +1,87 @@
+name: Time-restricted eating
+aka:
+- Early time-restricted feeding (eTRF)
+- Eating window diet
+category: diet
+summary: Limiting daily eating to a set 8 to 10 hour window, often starting earlier in the day (like 8 am to 6 pm). Produces modest 3% to 6% weight loss mainly by cutting snacking.
+howItWorks:
+- Aligns meals with daytime hours (such as an 8 to 10 hour daytime window) without rigid food rules.
+- Fasting overnight for 14 to 16 hours cuts late-evening grazing.
+- Earlier daytime eating windows may modestly aid insulin sensitivity and blood pressure.
+isNew: false
+status:
+  fda: not-applicable
+  ema: not-applicable
+  checked: 2026-11
+effect:
+  avgLossPct: 4
+  range: Typically 3% to 6% of body weight over 3 to 12 months
+  timeframe: 3 to 12 months
+safety:
+  score: 4
+  reason: Gentle 10-hour windows are low risk for healthy adults; watch medication timing if taking blood-sugar or blood-pressure drugs.
+  source: https://pubmed.ncbi.nlm.nih.gov/35443107/
+price:
+  minUsd: 0
+  maxUsd: 0
+  unit: free
+  drivers: Costs nothing; uses your normal meals shifted into a shorter daytime schedule.
+audience:
+  women:
+    fit: best
+    note: Gentler 10-hour windows are easier to maintain long term than strict 16:8 fasting; avoid during pregnancy.
+  men:
+    fit: best
+    note: Easy habit for cutting late-night snacks and drinks.
+  kids:
+    fit: avoid
+    note: Children and teens need regular meals and snacks across the day unless guided by a clinician.
+conditions:
+  type-2-diabetes:
+    fit: careful
+    reason: Modest weight loss helps blood sugar, but meal-dependent diabetes drugs need medical review.
+    source: https://www.niddk.nih.gov/health-information/diabetes/overview/diet-eating-physical-activity
+  type-1-diabetes:
+    fit: avoid
+    reason: Rigid eating windows complicate insulin timing and raise hypoglycemia risk.
+    source: https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/low-blood-glucose-hypoglycemia
+  high-blood-pressure:
+    fit: best
+    reason: Early daytime eating windows have shown modest blood pressure benefits alongside weight loss.
+    source: https://www.nhlbi.nih.gov/health/high-blood-pressure
+  pregnancy:
+    fit: avoid
+    reason: Restricting eating hours is not advised during pregnancy or breastfeeding.
+    source: https://www.niddk.nih.gov/health-information/weight-management/healthy-eating-physical-activity-for-life/health-tips-for-pregnant-women
+reviews:
+  likes:
+  - Much easier to sustain with a 9 or 10 hour window than extreme fasting.
+  - Improves sleep and acid reflux for people who used to eat right before bed.
+  complaints:
+  - Family dinners past 6 or 7 pm make early windows socially awkward.
+  - Weight loss is modest unless overall meal quality and portions improve too.
+  sentiment: positive
+  sources:
+  - title: NEJM Time-Restricted Eating Trial
+    url: https://pubmed.ncbi.nlm.nih.gov/35443107/
+cautions:
+- Focus on closing the kitchen 2 to 3 hours before bedtime rather than starving all morning.
+- Not appropriate for anyone with a history of disordered eating.
+sideEffects:
+  common:
+  - Evening hunger while adjusting dinner times
+  - Mild headache in the first week
+  serious:
+  - Low blood sugar if diabetes medicines are taken without food
+research:
+- title: Calorie restriction with or without time-restricted eating (NEJM)
+  year: 2022
+  finding: Both time-restricted eating with calorie control and calorie control alone lowered weight and metabolic risk similarly over 1 year.
+  url: https://pubmed.ncbi.nlm.nih.gov/35443107/
+media:
+  videos: []
+compare:
+- intermittent-fasting-16-8
+- calorie-deficit
+- mindful-eating
+lastChecked: 2026-11

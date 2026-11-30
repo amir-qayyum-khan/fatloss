@@ -1,0 +1,102 @@
+name: Ketogenic diet
+aka:
+- Keto diet
+- Very-low-carb high-fat diet
+category: diet
+summary: A strict diet cutting carbs below 20 to 50 grams daily so the body burns fat and ketones. Brings quick early loss (6% to 10%), though long-term sticking power is low and LDL can rise.
+howItWorks:
+- Eliminates grains, sugar, most fruit, beans and starchy vegetables.
+- Replaces those calories with fats and moderate protein, shifting fuel use to ketones.
+- Ketosis and steady blood sugar blunt appetite for some people.
+isNew: false
+status:
+  fda: not-applicable
+  ema: not-applicable
+  checked: 2026-11
+effect:
+  avgLossPct: 7.5
+  range: Often 6% to 10% at 6 months, frequently converging with balanced diets by 12 to 24 months
+  timeframe: 3 to 12 months
+safety:
+  score: 3
+  reason: Short-term keto flu and constipation are common; high saturated fat can spike LDL cholesterol, and SGLT2 diabetes pills carry rare ketoacidosis risk.
+  source: https://pubmed.ncbi.nlm.nih.gov/25182101/
+price:
+  minUsd: 20
+  maxUsd: 150
+  unit: month
+  drivers: Whole-food meats, avocados, cheese and nuts cost more than staple grains; packaged "keto" snacks add extra expense without helping.
+audience:
+  women:
+    fit: careful
+    note: Can drive short-term fat loss, but hard to sustain long term; strictly avoid during pregnancy and breastfeeding.
+  men:
+    fit: careful
+    note: Effective short term for appetite control; check cholesterol panels after 2 to 3 months.
+  kids:
+    fit: avoid
+    note: Strict ketogenic diets are medical therapy for epilepsy only and are not appropriate for weight loss in children.
+conditions:
+  type-2-diabetes:
+    fit: careful
+    reason: Drops blood sugar fast, but requires medical dose cuts and carries ketoacidosis risk if paired with SGLT2 inhibitors.
+    source: https://www.niddk.nih.gov/health-information/diabetes/overview/diet-eating-physical-activity
+  type-1-diabetes:
+    fit: avoid
+    reason: High risk of dangerous diabetic ketoacidosis and severe blood sugar unpredictability in type 1 diabetes.
+    source: https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/low-blood-glucose-hypoglycemia
+  kidney-stones:
+    fit: avoid
+    reason: Very-low-carb, high-animal-protein diets acidify urine and markedly raise kidney stone risk.
+    source: https://www.niddk.nih.gov/health-information/urologic-diseases/kidney-stones/eating-diet-nutrition
+  gallstones:
+    fit: careful
+    reason: Very high fat intake plus rapid early weight loss can provoke gallbladder pain or stones.
+    source: https://www.niddk.nih.gov/health-information/digestive-diseases/gallstones/dieting
+  heart-disease:
+    fit: careful
+    reason: Saturated fat-heavy keto plans frequently raise LDL cholesterol, which can worsen heart risk.
+    source: https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods
+  pcos:
+    fit: careful
+    reason: Improves insulin levels short term, though gentler low-carb or Mediterranean plans are easier to sustain.
+    source: https://doi.org/10.1210/clinem/dgad463
+  pregnancy:
+    fit: avoid
+    reason: Ketosis and severe carb restriction are unsafe during pregnancy and breastfeeding.
+    source: https://www.niddk.nih.gov/health-information/weight-management/healthy-eating-physical-activity-for-life/health-tips-for-pregnant-women
+reviews:
+  likes:
+  - Noticeable drop in hunger and cravings once adapted.
+  - Rapid water-plus-fat loss in the first month.
+  complaints:
+  - Keto-flu fatigue, headache, leg cramps and constipation in the first 2 weeks.
+  - Very restrictive when dining out or eating with family; weight often returns once carbs resume.
+  sentiment: mixed
+  sources:
+  - title: JAMA Meta-Analysis of Named Diet Programs
+    url: https://pubmed.ncbi.nlm.nih.gov/25182101/
+cautions:
+- Never combine strict keto with SGLT2 diabetes drugs (such as empagliflozin or dapagliflozin) without physician clearance due to ketoacidosis risk.
+- Monitor fasting lipids (LDL cholesterol) within 3 months of starting.
+sideEffects:
+  common:
+  - Headaches, fatigue and dizziness ("keto flu")
+  - Constipation and muscle cramps
+  - Acetone breath
+  serious:
+  - Sharp rise in LDL cholesterol
+  - Kidney stones
+  - Euglycemic ketoacidosis with SGLT2 inhibitors or type 1 diabetes
+research:
+- title: Comparison of weight loss among named diet programs (JAMA)
+  year: 2014
+  finding: Very-low-carbohydrate plans produced substantial weight loss at 6 months, though differences across diets largely narrowed by 12 months.
+  url: https://pubmed.ncbi.nlm.nih.gov/25182101/
+media:
+  videos: []
+compare:
+- low-carb-diet
+- high-protein-diet
+- mediterranean-diet
+lastChecked: 2026-11

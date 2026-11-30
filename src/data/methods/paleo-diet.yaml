@@ -1,0 +1,87 @@
+name: Paleo diet
+aka:
+- Paleolithic diet
+- Caveman diet
+category: diet
+summary: Focuses on meat, fish, eggs, vegetables, fruit and nuts while cutting grains, dairy, legumes, sugar and ultra-processed foods. Brings modest 4% to 7% weight loss mainly by removing junk food.
+howItWorks:
+- Eliminates refined flour, sugary snacks, soda, dairy, beans and cereal grains.
+- Whole protein, vegetables and fruit fill you up on fewer calories than processed food.
+- Cuts out almost all ultra-processed foods automatically.
+isNew: false
+status:
+  fda: not-applicable
+  ema: not-applicable
+  checked: 2026-11
+effect:
+  avgLossPct: 5
+  range: Typically 4% to 7% over 3 to 12 months in small trials
+  timeframe: 3 to 12 months
+safety:
+  score: 4
+  reason: Cutting ultra-processed foods is healthy, though dropping all dairy and whole grains can leave calcium and vitamin D low over time.
+  source: https://pubmed.ncbi.nlm.nih.gov/26269362/
+price:
+  minUsd: 30
+  maxUsd: 160
+  unit: month
+  drivers: Fresh meat, fish, berries and nuts cost significantly more than budget staples like beans, oats and rice.
+audience:
+  women:
+    fit: careful
+    note: Whole-food focus is helpful, but avoiding all dairy risks low calcium and vitamin D for bone health unless supplemented.
+  men:
+    fit: best
+    note: Straightforward whole-food rule set for men who do well without bread, pasta or sweets.
+  kids:
+    fit: avoid
+    note: Excluding entire food groups like dairy and whole grains is unnecessarily restrictive for growing children.
+conditions:
+  type-2-diabetes:
+    fit: best
+    reason: Removing refined carbs and added sugars while eating lean protein and vegetables improves blood sugar and triglycerides.
+    source: https://pubmed.ncbi.nlm.nih.gov/26269362/
+  kidney-stones:
+    fit: careful
+    reason: Cutting dairy calcium while eating more meat and nuts (oxalates) can raise calcium-oxalate kidney stone risk.
+    source: https://www.niddk.nih.gov/health-information/urologic-diseases/kidney-stones/eating-diet-nutrition
+  heart-disease:
+    fit: careful
+    reason: Helps triglycerides and blood pressure if focused on fish and vegetables, though heavy red meat raises saturated fat.
+    source: https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods
+  pregnancy:
+    fit: avoid
+    reason: Restrictive exclusion diets for weight loss are not recommended during pregnancy.
+    source: https://www.niddk.nih.gov/health-information/weight-management/healthy-eating-physical-activity-for-life/health-tips-for-pregnant-women
+reviews:
+  likes:
+  - Cuts out ultra-processed snacks and sugar without counting calories.
+  - Many people report steadier energy and less bloating.
+  complaints:
+  - Expensive grocery bills and hard to follow at social dinners or restaurants.
+  - Gives up healthy, affordable staples like beans, lentils, oats and yogurt without strong proof they hurt weight loss.
+  sentiment: mixed
+  sources:
+  - title: Meta-analysis of Paleolithic nutrition and metabolic syndrome
+    url: https://pubmed.ncbi.nlm.nih.gov/26269362/
+cautions:
+- Make sure you get enough calcium and vitamin D if avoiding all dairy.
+- Favor fish, poultry and nuts over fatty processed meats.
+sideEffects:
+  common:
+  - Higher grocery cost
+  - Carb cravings in week 1
+  serious:
+  - Low calcium or vitamin D intake long term
+research:
+- title: Paleolithic nutrition for metabolic syndrome (systematic review and meta-analysis)
+  year: 2015
+  finding: Short-term trials showed modest improvements in waist circumference, triglycerides and blood pressure compared with control diets, though sample sizes were small.
+  url: https://pubmed.ncbi.nlm.nih.gov/26269362/
+media:
+  videos: []
+compare:
+- mediterranean-diet
+- low-carb-diet
+- high-protein-diet
+lastChecked: 2026-11

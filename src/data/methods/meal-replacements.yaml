@@ -1,0 +1,87 @@
+name: Partial meal replacements
+aka:
+- Protein shakes and meal bars
+- Structured 1-to-2 meal replacement plan
+category: diet
+summary: Replacing one or two daily meals with portion-controlled fortified shakes or bars alongside one balanced whole-food meal. Brings 5% to 8% weight loss in trials.
+howItWorks:
+- Swapping breakfast and lunch for fixed-calorie shakes removes guesswork and portion creep.
+- Fortified shakes supply steady protein and vitamins at roughly 200 to 300 kcal per meal.
+- Dinner remains a regular balanced meal of lean protein and vegetables.
+isNew: false
+status:
+  fda: not-applicable
+  ema: not-applicable
+  checked: 2026-11
+effect:
+  avgLossPct: 6
+  range: Typically 5% to 8% of body weight over 6 to 12 months
+  timeframe: 3 to 12 months
+safety:
+  score: 4
+  reason: Safe for most healthy adults when paired with real whole-food meals; check added sugars and choose complete, protein-rich products.
+  source: https://pubmed.ncbi.nlm.nih.gov/30645724/
+price:
+  minUsd: 60
+  maxUsd: 250
+  unit: month
+  drivers: Store-brand shakes cost far less than commercial subscription kits, and partly replace regular grocery spending.
+audience:
+  women:
+    fit: best
+    note: Convenient option for busy adult women; not intended as a weight-loss diet during pregnancy.
+  men:
+    fit: best
+    note: Straightforward structure for adult men who skip meals or buy fast food at work.
+  kids:
+    fit: avoid
+    note: Commercial diet shakes should not replace normal family meals for children or teens.
+conditions:
+  type-2-diabetes:
+    fit: careful
+    reason: Portion-controlled low-sugar shakes aid blood sugar and weight loss, though diabetes medicines may need adjustment.
+    source: https://www.niddk.nih.gov/health-information/diabetes/overview/diet-eating-physical-activity
+  type-1-diabetes:
+    fit: careful
+    reason: Check exact carbohydrate grams on shake labels to match insulin dosing accurately.
+    source: https://www.niddk.nih.gov/health-information/diabetes/overview/diet-eating-physical-activity
+  high-blood-pressure:
+    fit: best
+    reason: Modest weight reduction lowers blood pressure; choose low-sodium meal shakes.
+    source: https://www.nhlbi.nih.gov/health/high-blood-pressure
+  pregnancy:
+    fit: avoid
+    reason: Weight-loss meal replacement plans are not recommended during pregnancy.
+    source: https://www.niddk.nih.gov/health-information/weight-management/healthy-eating-physical-activity-for-life/health-tips-for-pregnant-women
+reviews:
+  likes:
+  - Fast, zero-prep mornings and consistent calorie control.
+  - Beats skipping lunch and overeating takeout later.
+  complaints:
+  - Sweet flavors get monotonous after several weeks.
+  - Many commercial shakes are high in added sugar or low in fiber.
+  sentiment: positive
+  sources:
+  - title: Systematic review of meal replacements for weight loss (Obesity Reviews)
+    url: https://pubmed.ncbi.nlm.nih.gov/30645724/
+cautions:
+- Look for shakes with at least 15 to 20 grams of protein, low added sugar, and added vitamins.
+- Practice transitioning back to whole-food breakfasts and lunches so weight stays off.
+sideEffects:
+  common:
+  - Bloating or mild gas from dairy or artificial sweeteners
+  - Boredom with liquid meals
+  serious:
+  - Mild nutrient gaps if using incomplete protein shakes instead of balanced meals
+research:
+- title: Effectiveness of meal replacements for weight loss in overweight and obesity (systematic review)
+  year: 2019
+  finding: Programs incorporating partial meal replacements produced greater 1-year weight loss (~1.4 to 2.2 kg extra) than standard food-only advice alone.
+  url: https://pubmed.ncbi.nlm.nih.gov/30645724/
+media:
+  videos: []
+compare:
+- very-low-calorie-diet
+- calorie-deficit
+- commercial-weight-programs
+lastChecked: 2026-11

@@ -1,0 +1,103 @@
+name: Very-low-calorie diet (VLCD)
+aka:
+- Total diet replacement (TDR)
+- Medically supervised 800-calorie liquid diet
+category: diet
+summary: A short-term medically supervised 800-kcal plan using fortified shakes and soups. Can bring 10% to 15% weight loss and diabetes remission, but needs close medical care.
+howItWorks:
+- Replaces all regular meals for 8 to 12 weeks with fortified shakes, soups or bars (~800 kcal/day).
+- Triggers rapid fat loss while providing full daily vitamins, minerals and protein.
+- Followed by a structured, gradual food-reintroduction and maintenance phase.
+isNew: false
+status:
+  fda: not-applicable
+  ema: not-applicable
+  checked: 2026-11
+effect:
+  avgLossPct: 12
+  range: Typically 10% to 15% of body weight in 3 to 6 months, with partial regain common unless maintenance support continues
+  timeframe: 3 to 12 months
+safety:
+  score: 2
+  reason: Rapid weight loss carries meaningful risks of gallstones, dizziness, gout flares, electrolyte shifts and blood pressure or diabetes medication drops; medical supervision is essential.
+  source: https://pubmed.ncbi.nlm.nih.gov/29221645/
+price:
+  minUsd: 150
+  maxUsd: 600
+  unit: month
+  drivers: Nutritionally complete meal-replacement packs plus clinic monitoring visits; some public health programs (like the NHS in the UK) fund it for type 2 diabetes.
+audience:
+  women:
+    fit: careful
+    note: Only for adults with obesity under medical supervision, often for type 2 diabetes or pre-surgery loss; strictly avoid in pregnancy.
+  men:
+    fit: careful
+    note: Effective short-term medical intervention for adults with obesity or recent type 2 diabetes; not a do-it-yourself crash diet.
+  kids:
+    fit: avoid
+    note: Severe calorie restriction is unsafe for growing children and teens outside rare inpatient specialist settings.
+conditions:
+  type-2-diabetes:
+    fit: careful
+    reason: In the DiRECT trial, 46% of recent type 2 diabetes patients achieved remission at 1 year; blood-sugar and blood-pressure drugs must be stopped or cut on day 1 by a doctor.
+    source: https://pubmed.ncbi.nlm.nih.gov/29221645/
+  type-1-diabetes:
+    fit: avoid
+    reason: Extreme calorie drops create high risk of severe hypoglycemia and ketoacidosis in type 1 diabetes.
+    source: https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/low-blood-glucose-hypoglycemia
+  gallstones:
+    fit: avoid
+    reason: Very rapid weight loss on VLCDs markedly raises the chance of forming symptomatic gallstones.
+    source: https://www.niddk.nih.gov/health-information/digestive-diseases/gallstones/dieting
+  kidney-stones:
+    fit: careful
+    reason: Low fluid and rapid metabolic shifts can raise stone risk unless water intake stays high.
+    source: https://www.niddk.nih.gov/health-information/urologic-diseases/kidney-stones/eating-diet-nutrition
+  heart-disease:
+    fit: careful
+    reason: Requires doctor clearance, electrolyte checks and heart monitoring before starting.
+    source: https://pubmed.ncbi.nlm.nih.gov/29221645/
+  high-blood-pressure:
+    fit: careful
+    reason: Blood pressure drops quickly, so antihypertensive drugs often need immediate reduction by a doctor to avoid fainting.
+    source: https://pubmed.ncbi.nlm.nih.gov/29221645/
+  pregnancy:
+    fit: avoid
+    reason: Never use very-low-calorie diets during pregnancy or breastfeeding.
+    source: https://www.niddk.nih.gov/health-information/weight-management/healthy-eating-physical-activity-for-life/health-tips-for-pregnant-women
+reviews:
+  likes:
+  - Fast visible results and no daily decisions about what to cook.
+  - Can put early type 2 diabetes into remission and get people off tablets.
+  complaints:
+  - Hunger, cold intolerance, constipation and boredom with sweet shakes.
+  - Weight creeps back quickly if food reintroduction and long-term coaching are skipped.
+  sentiment: mixed
+  sources:
+  - title: DiRECT randomized trial in primary care (The Lancet)
+    url: https://pubmed.ncbi.nlm.nih.gov/29221645/
+cautions:
+- Never attempt an 800-calorie liquid diet without a doctor checking your medicines on day one.
+- Do not extend total diet replacement past 12 to 16 weeks without specialist review.
+- Use fortified medical meal-replacement formulas, not random low-calorie grocery shakes.
+sideEffects:
+  common:
+  - Constipation and bad breath
+  - Feeling cold, tired or dizzy
+  - Temporary hair thinning
+  serious:
+  - Gallstones
+  - Low blood pressure or low blood sugar if medicines are not adjusted
+  - Electrolyte imbalance or heart rhythm risk if unsupervised
+research:
+- title: DiRECT cluster-randomized trial of total diet replacement for type 2 diabetes
+  year: 2018
+  finding: 46% of adults with recent type 2 diabetes achieved remission at 12 months, with mean weight loss of 10 kg.
+  url: https://pubmed.ncbi.nlm.nih.gov/29221645/
+media:
+  videos: []
+compare:
+- meal-replacements
+- intermittent-fasting-5-2
+- semaglutide
+lastChecked: 2026-11

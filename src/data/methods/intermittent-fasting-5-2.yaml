@@ -1,0 +1,88 @@
+name: Intermittent fasting (5:2)
+aka:
+- 5:2 diet
+- Twice-weekly low-calorie fasting
+category: diet
+summary: Eat normally 5 days a week and restrict intake to about 500 to 600 kcal on 2 non-consecutive days. Produces 5% to 7% weight loss over 6 to 12 months, similar to daily dieting.
+howItWorks:
+- Five days a week you eat regular balanced meals without strict tracking.
+- On two non-consecutive days you eat very small protein- and vegetable-rich meals (~500–600 kcal).
+- Creates a weekly calorie deficit without daily food restriction.
+isNew: false
+status:
+  fda: not-applicable
+  ema: not-applicable
+  checked: 2026-11
+effect:
+  avgLossPct: 6
+  range: Typically 5% to 7% of body weight over 6 to 12 months
+  timeframe: 6 to 12 months
+safety:
+  score: 4
+  reason: Safe for healthy adults; fast-day hunger, fatigue and dizziness are common, and diabetes medications need careful adjustment on low-calorie days.
+  source: https://pubmed.ncbi.nlm.nih.gov/29979427/
+price:
+  minUsd: 0
+  maxUsd: 0
+  unit: free
+  drivers: Free to follow with regular groceries.
+audience:
+  women:
+    fit: careful
+    note: Effective for adult women who prefer two disciplined days over daily dieting; never use during pregnancy or breastfeeding.
+  men:
+    fit: best
+    note: Practical schedule for adult men who do well with two structured low-calorie days weekly.
+  kids:
+    fit: avoid
+    note: Very-low-calorie fasting days are not safe or appropriate for growing children.
+conditions:
+  type-2-diabetes:
+    fit: careful
+    reason: Shown to improve A1C in trials when diabetes medicines are carefully adjusted for the two low-calorie days.
+    source: https://pubmed.ncbi.nlm.nih.gov/29979427/
+  type-1-diabetes:
+    fit: avoid
+    reason: Sharp calorie swings across days make insulin dosing and hypoglycemia risk hazardous.
+    source: https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/low-blood-glucose-hypoglycemia
+  gallstones:
+    fit: careful
+    reason: Repeated low-calorie fasting days can slow gallbladder emptying.
+    source: https://www.niddk.nih.gov/health-information/digestive-diseases/gallstones/dieting
+  pregnancy:
+    fit: avoid
+    reason: Semi-fasting days are unsafe during pregnancy and breastfeeding.
+    source: https://www.niddk.nih.gov/health-information/weight-management/healthy-eating-physical-activity-for-life/health-tips-for-pregnant-women
+reviews:
+  likes:
+  - Only requires dieting two days a week instead of every day.
+  - Fits workdays well while leaving weekends normal.
+  complaints:
+  - Hard to concentrate, sleep or exercise on 500-calorie days.
+  - Rebound overeating the morning after a fast day.
+  sentiment: positive
+  sources:
+  - title: JAMA Network Open 5:2 Intermittent Energy Restriction Trial
+    url: https://pubmed.ncbi.nlm.nih.gov/29979427/
+cautions:
+- Do not compensate by overeating on the 5 normal days.
+- Avoid if pregnant, underweight or recovering from an eating disorder.
+sideEffects:
+  common:
+  - Hunger, headache and low energy on fast days
+  - Trouble sleeping on an empty stomach
+  - Constipation
+  serious:
+  - Hypoglycemia on fast days if taking insulin or sulfonylureas
+research:
+- title: Effect of Intermittent Compared With Continuous Energy Restricted Diet in Type 2 Diabetes (JAMA Network Open)
+  year: 2018
+  finding: At 12 months, the 5:2 diet matched continuous daily calorie restriction for both A1C improvement and weight loss (~6.8 kg vs ~5.0 kg).
+  url: https://pubmed.ncbi.nlm.nih.gov/29979427/
+media:
+  videos: []
+compare:
+- intermittent-fasting-16-8
+- calorie-deficit
+- very-low-calorie-diet
+lastChecked: 2026-11
