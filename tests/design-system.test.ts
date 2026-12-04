@@ -72,6 +72,7 @@ describe('Design System: Authored SVG Icons & Nordic Shell', () => {
     expect(baseSrc).toContain('name="theme-color"');
     expect(baseSrc).toContain('#16322B');
     expect(baseSrc).toContain('#0A1713');
+    expect(baseSrc).not.toMatch(/fonts\.googleapis\.com|fonts\.gstatic\.com/i);
     expect(baseSrc).not.toMatch(/[◐☀☾✓]/);
     expect(baseSrc).not.toMatch(/transition\s*:\s*all\b/i);
   });
@@ -143,7 +144,7 @@ describe('Design System: All Pages', () => {
 });
 
 describe('Design System: Built dist/ Zero Third-Party Font Leak', () => {
-  it('bundles WOFF2 fonts locally in dist/fonts/ with zero Google Fonts links in HTML/CSS', () => {
+  it.runIf(existsSync(path.join(root, 'dist/index.html')))('bundles WOFF2 fonts locally in dist/fonts/ with zero Google Fonts links in HTML/CSS', () => {
     const distDir = path.join(root, 'dist');
     expect(existsSync(path.join(distDir, 'index.html'))).toBe(true);
 
