@@ -10,7 +10,7 @@ const has = Boolean(image || diagram || videos.length);
 {has && (
   <section class="media" aria-label="Pictures and videos">
     {diagram && (
-      <figure class="media-frame">
+      <figure class="diagram-frame">
         <img src={diagram} alt={`Diagram: how ${name} works`} loading="lazy" decoding="async" />
       </figure>
     )}
@@ -28,13 +28,20 @@ const has = Boolean(image || diagram || videos.length);
 <style>
   .media { display: grid; gap: 1rem; margin: 1.5rem 0; }
   figure { margin: 0; }
+  .diagram-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+    background: transparent;
+  }
   .media-frame {
     border: 1px solid var(--border);
     border-radius: var(--radius);
     background: var(--surface);
     padding: 0.75rem;
   }
-  img {
+  .media-frame img {
     display: block;
     width: 100%;
     height: auto;

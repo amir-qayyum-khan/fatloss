@@ -160,11 +160,8 @@ const groups: readonly [string, IconName, string][] = [
 
 <style>
   .guide-shell {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: clamp(1.1rem, 2.8vw, 1.75rem);
-    box-shadow: var(--shadow-sm);
+    display: grid;
+    gap: 1.5rem;
   }
   .guide-split {
     display: grid;
@@ -174,10 +171,15 @@ const groups: readonly [string, IconName, string][] = [
   @media (min-width: 62rem) {
     .guide-split {
       grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-      gap: 2rem;
+      gap: 1.5rem;
     }
   }
   .guide-steps {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: clamp(1.1rem, 2.8vw, 1.65rem);
+    box-shadow: var(--shadow-sm);
     display: grid;
     gap: 1.25rem;
     min-width: 0;
@@ -303,10 +305,11 @@ const groups: readonly [string, IconName, string][] = [
   }
 
   .summary-panel {
-    background: var(--bg);
+    background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 1.2rem;
+    padding: 1.25rem;
+    box-shadow: var(--shadow-sm);
     display: grid;
     gap: 1rem;
   }
@@ -442,8 +445,8 @@ const groups: readonly [string, IconName, string][] = [
   .noscript { margin: 1rem 0 0; color: var(--text-muted); }
   [hidden] { display: none !important; }
 
-  #guide-results { margin-top: 1.5rem; display: grid; gap: 1rem; scroll-margin-top: 7rem; }
-  #guide-results:empty { margin-top: 0; }
+  #guide-results { margin-top: 0; display: grid; gap: 1rem; scroll-margin-top: 7rem; }
+  #guide-results:empty { display: none; }
 
   @keyframes verdict-reveal {
     from { opacity: 0; transform: translateY(6px); }
@@ -557,6 +560,14 @@ const groups: readonly [string, IconName, string][] = [
   const summaryTallies = document.querySelector<HTMLElement>('#summary-tallies')!;
   const ageEl = form.querySelector<HTMLInputElement>('[name="age"]')!;
   const preg = form.querySelector<HTMLElement>('[data-condition="pregnancy"]');
+  const condNames = new Map<string, string>(
+    [...form.querySelectorAll<HTMLElement>('[data-condition]')].map((el) => [
+      el.dataset.condition ?? '',
+      (el.querySelector('.chip-pill > span:last-child')?.textContent ?? '').replace(/\s*\([^)]*\)$/, ''),
+    ]),
+  );
+  const formatReason = (reason: string) =>
+    reason.replace(/^No data for ([a-z0-9-]+),/i, (_, slug) => `No data for ${condNames.get(slug) ?? slug},`);
   const num = (v: FormDataEntryValue | null) => (v === null || v === '' ? null : Number(v));
   let methods: GuideMethod[] | null = null;
 
@@ -655,7 +666,7 @@ const groups: readonly [string, IconName, string][] = [
           a.textContent = m.name;
           const reason = document.createElement('span');
           reason.className = 'reason';
-          reason.textContent = m.reason;
+          reason.textContent = formatReason(m.reason);
           li.append(a, reason);
           return li;
         }));

@@ -141,3 +141,26 @@ describe('Design System: All Pages', () => {
     expect(readRel('src/pages/privacy.astro')).toContain('class="prose"');
   });
 });
+
+describe('Design System: Built dist/ Zero Third-Party Font Leak', () => {
+  it('bundles WOFF2 fonts locally in dist/fonts/ with zero Google Fonts links in HTML/CSS', () => {
+    const distDir = path.join(root, 'dist');
+    expect(existsSync(path.join(distDir, 'index.html'))).toBe(true);
+
+    const fontsDist = path.join(distDir, 'fonts');
+    expect(existsSync(fontsDist)).toBe(true);
+    const woff2Files = readdirSync(fontsDist).filter((f) => f.endsWith('.woff2'));
+    expect(woff2Files.length).toBeGreaterThanOrEqual(6);
+
+    const html = readRel('dist/index.html');
+    expect(html).not.toMatch(/fonts\.googleapis\.com|fonts\.gstatic\.com/i);
+
+    const astroCssDir = path.join(distDir, '_astro');
+    if (existsSync(astroCssDir)) {
+      for (const file of readdirSync(astroCssDir).filter((f) => f.endsWith('.css'))) {
+        const css = readRel(`dist/_astro/${file}`);
+        expect(css, `${file} references external font CDN`).not.toMatch(/fonts\.googleapis\.com|fonts\.gstatic\.com/i);
+      }
+    }
+  });
+});

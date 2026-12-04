@@ -44,10 +44,10 @@ const groups = audienceGroups(await getCollection('methods'), 'women');
 </Base>
 <style>
   .page-head {
-    max-width: 58ch;
     padding-bottom: 1.2rem;
     border-bottom: 1px solid var(--border);
   }
+  .page-head h1, .intro { max-width: 58ch; }
   .intro { font-size: 1.08rem; color: var(--text-muted); margin: 0; }
   .topic-grid { display: grid; gap: 1rem; margin: 1.5rem 0 2rem; }
   @media (min-width: 48rem) {

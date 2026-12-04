@@ -48,7 +48,7 @@ const groups: FitGroup[] = [
     </section>
   </div>
 
-  <h2 class="sec-h">Methods for {c.data.name.toLowerCase()}</h2>
+  <h2 class="sec-h">Methods for {c.data.name.startsWith('PCOS') ? c.data.name : c.data.name.toLowerCase()}</h2>
   <FitGroups groups={groups} />
 
   <section class="sources">
@@ -75,10 +75,10 @@ const groups: FitGroup[] = [
     font-weight: 600;
   }
   .page-head {
-    max-width: 58ch;
     padding-bottom: 1.2rem;
     border-bottom: 1px solid var(--border);
   }
+  .page-head h1, .intro { max-width: 58ch; }
   .intro { font-size: 1.08rem; color: var(--text-muted); margin: 0; }
   .two-col { display: grid; gap: 1rem; margin: 1.5rem 0 2rem; }
   @media (min-width: 44rem) { .two-col { grid-template-columns: 1fr 1fr; } }

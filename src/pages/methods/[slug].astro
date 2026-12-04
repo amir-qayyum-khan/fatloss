@@ -35,7 +35,7 @@ const sentiment = { positive: 'Mostly positive', mixed: 'Mixed', negative: 'Most
 ---
 <Base title={`${m.name}: how it works, results, cost and risks`} description={m.summary} image={m.media.image?.src}>
   <article class="detail" data-pagefind-body>
-    <nav class="crumbs" aria-label="Breadcrumb">
+    <nav class="crumbs" aria-label="Breadcrumb" data-pagefind-ignore>
       <a href="/methods/">
         <Icon name="arrow-left" size={15} />
         <span>All methods</span>
@@ -44,7 +44,7 @@ const sentiment = { positive: 'Mostly positive', mixed: 'Mixed', negative: 'Most
 
     <header class="hero">
       <h1>{m.name}</h1>
-      <div class="meta-bar">
+      <div class="meta-bar" data-pagefind-ignore>
         <span class="cat-pill">{CATEGORY_LABELS[m.category]}</span>
         {m.isNew && <span class="new-pill">New</span>}
         <StatusBadge status={m.status} showDetail />
@@ -53,7 +53,9 @@ const sentiment = { positive: 'Mostly positive', mixed: 'Mixed', negative: 'Most
       <p class="lead">{m.summary}</p>
     </header>
 
-    <StatStrip method={m} />
+    <div data-pagefind-ignore>
+      <StatStrip method={m} />
+    </div>
     <div class="summary-note">
       <p><strong>Typical results:</strong> {m.effect.range}.</p>
       <p>

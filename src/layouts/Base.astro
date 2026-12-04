@@ -22,7 +22,7 @@ const stageNav = [
   ['Women', '/women/'],
   ['Men', '/men/'],
   ['Kids & teens', '/kids/'],
-  ['11 Health Conditions', '/conditions/'],
+  ['Conditions', '/conditions/'],
 ];
 
 const isActive = (href: string) => {
@@ -94,7 +94,7 @@ const isActive = (href: string) => {
 
       <div class="chapter-bar">
         <div class="chapter-inner">
-          <span class="chapter-label">Life stage &amp; health</span>
+          <span class="chapter-label">Stages</span>
           <nav class="chapter-nav" aria-label="Life stage guides">
             <ul>
               {stageNav.map(([label, href]) => (
@@ -180,7 +180,7 @@ const isActive = (href: string) => {
   .brand {
     display: inline-flex;
     align-items: center;
-    gap: 0.6rem;
+    gap: 0.5rem;
     text-decoration: none;
     color: var(--masthead-text);
     flex-shrink: 0;
@@ -188,7 +188,7 @@ const isActive = (href: string) => {
   .brand-name {
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: 1.15rem;
+    font-size: clamp(1.02rem, 4.2vw, 1.15rem);
     letter-spacing: -0.015em;
   }
   .mark {
@@ -261,11 +261,11 @@ const isActive = (href: string) => {
   .theme-btn {
     display: inline-flex;
     align-items: center;
-    gap: 0.38rem;
+    gap: 0.32rem;
     font: inherit;
-    font-size: 0.86rem;
+    font-size: 0.82rem;
     font-weight: 600;
-    padding: 0.34rem 0.72rem;
+    padding: 0.3rem 0.58rem;
     border-radius: var(--radius-sm);
     border: 1px solid var(--masthead-border);
     background: rgb(255 255 255 / 0.06);
@@ -273,6 +273,14 @@ const isActive = (href: string) => {
     text-decoration: none;
     cursor: pointer;
     transition: background-color 140ms var(--ease-out), border-color 140ms var(--ease-out), transform 120ms var(--ease-out);
+  }
+  @media (min-width: 30rem) {
+    .tool-link,
+    .theme-btn {
+      gap: 0.38rem;
+      font-size: 0.86rem;
+      padding: 0.34rem 0.72rem;
+    }
   }
   .theme-icon-sun,
   .theme-icon-moon {

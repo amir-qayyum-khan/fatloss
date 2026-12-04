@@ -24,7 +24,7 @@ const safetyTone = safety.score <= 2 ? 'low' : safety.score === 3 ? 'mid' : 'hig
   </div>
   <div>
     <dt>Price</dt>
-    <dd class="tabular price-dd">{formatPrice(price)}</dd>
+    <dd class="tabular price-dd">{formatPrice(price).replace('one-time', 'one\u2011time')}</dd>
   </div>
   {!compact && (
     <div>
@@ -92,8 +92,8 @@ const safetyTone = safety.score <= 2 ? 'low' : safety.score === 3 ? 'mid' : 'hig
   }
 
   .compact {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.35rem 0.65rem;
+    grid-template-columns: auto auto minmax(0, 1.35fr);
+    gap: 0.35rem 0.8rem;
     margin: 0;
   }
   .compact > div {
@@ -101,10 +101,10 @@ const safetyTone = safety.score <= 2 ? 'low' : safety.score === 3 ? 'mid' : 'hig
     border: 0;
     padding: 0;
   }
-  .compact dt { font-size: 0.72rem; font-weight: 600; }
+  .compact dt { font-size: 0.72rem; font-weight: 600; white-space: nowrap; }
   .compact dd { font-size: 0.84rem; margin-top: 0.16rem; }
-  .compact .big { font-size: 0.9rem; }
-  .compact .price-dd { font-size: 0.82rem; }
+  .compact .big { font-size: 0.88rem; }
+  .compact .price-dd { font-size: 0.79rem; }
   .compact .score { display: none; }
   .compact .bar { width: 0.62rem; height: 0.32rem; }
   .compact .bars { gap: 2px; }

@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-04T18:18:00.000Z",
+  "title": "Design System: Fat Loss Guide",
+  "extensions": {
+    "colorMeta": {
+      "primary-pine": {
+        "role": "primary",
+        "displayName": "Primary Pine",
+        "canonical": "#165E4B",
+        "tonalRamp": ["#071510", "#0D2B22", "#10493A", "#165E4B", "#268067", "#4CC39B", "#9DE0C8", "#E4F0EC"]
+      },
+      "forest-masthead": {
+        "role": "primary",
+        "displayName": "Forest Masthead",
+        "canonical": "#16322B",
+        "tonalRamp": ["#060E0C", "#0A1713", "#16322B", "#264A40", "#3D6A5D", "#6F9488", "#B7C9C2", "#EDF2EE"]
+      },
+      "archival-chalk": {
+        "role": "neutral",
+        "displayName": "Archival Chalk",
+        "canonical": "#F5F6F4",
+        "tonalRamp": ["#0F1412", "#161E1B", "#2A3731", "#475952", "#8B9C95", "#D4DDD8", "#EBEFEA", "#F5F6F4"]
+      },
+      "spruce-ink": {
+        "role": "neutral",
+        "displayName": "Spruce Ink",
+        "canonical": "#131D1A",
+        "tonalRamp": ["#0C1311", "#131D1A", "#253530", "#475952", "#74867E", "#A4B5AE", "#D4DDD8", "#ECF2EE"]
+      },
+      "emerald-best": {
+        "role": "secondary",
+        "displayName": "Emerald Best Fit",
+        "canonical": "#0F6B48",
+        "tonalRamp": ["#08291C", "#0F4D34", "#0F6B48", "#238A62", "#4DD197", "#8EE3BC", "#B7DEC9", "#E9F5EF"]
+      },
+      "amber-careful": {
+        "role": "secondary",
+        "displayName": "Amber Careful",
+        "canonical": "#944F00",
+        "tonalRamp": ["#2B2110", "#59421D", "#944F00", "#BC6A0A", "#E5972E", "#F2B449", "#EBCFA4", "#FDF4E6"]
+      },
+      "crimson-avoid": {
+        "role": "secondary",
+        "displayName": "Crimson Avoid",
+        "canonical": "#B42318",
+        "tonalRamp": ["#2D1616", "#5C2A29", "#911C13", "#B42318", "#D94338", "#FF857D", "#EAB9B5", "#FCECEB"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display Serif", "purpose": "Balanced editorial H1 openings without eyebrows." },
+      "headline": { "displayName": "Section Headline", "purpose": "Almanac chapter headings and panel titles." },
+      "title": { "displayName": "Card & Step Title", "purpose": "Method names and Personal Guide step legends." },
+      "body": { "displayName": "Prose Column", "purpose": "Plain-language explanations bounded cleanly to 68ch." },
+      "label": { "displayName": "Clinical Tabular Mono", "purpose": "Strictly for metrics, BMI, USD costs, dates, and verdict counts." }
+    },
+    "shadows": [
+      { "name": "resting-subtle", "value": "0 1px 2px rgb(15 28 23 / 0.05)", "purpose": "Quiet hairline elevation for panels, cards, and primary buttons." },
+      { "name": "pointer-hover", "value": "0 2px 6px rgb(15 28 23 / 0.05), 0 10px 26px rgb(15 28 23 / 0.06)", "purpose": "Fine-pointer card elevation paired with accent border highlight." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.23, 1, 0.32, 1)", "purpose": "Tactile button presses, color transitions, and Verdict Ledger reveals." },
+      { "name": "ease-in-out", "value": "cubic-bezier(0.77, 0, 0.175, 1)", "purpose": "Symmetric UI disclosure transforms." },
+      { "name": "press-scale", "value": "scale(0.97) over 120ms", "purpose": "Immediate active press feedback on buttons, chips, and masthead tools." },
+      { "name": "verdict-stagger", "value": "0ms / 45ms / 80ms / 105ms", "purpose": "Shrinking non-uniform entrance for the 4 Verdict Ledger sections." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "30rem (480px)" },
+      { "name": "md", "value": "48rem (768px)" },
+      { "name": "masthead", "value": "52rem (832px)" },
+      { "name": "split-guide", "value": "62rem (992px)" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Submit CTA in the sticky Personal Guide summary panel.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\"><span>Show my results</span><svg width=\"16\" height=\"16\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 10h12M11.5 5.5 16 10l-4.5 4.5\"/></svg></button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 0.45rem; font-family: var(--font-sans, system-ui); font-weight: 700; font-size: 0.98rem; padding: 0.72rem 1.25rem; border: 1px solid var(--accent, #165E4B); border-radius: var(--radius-sm, 7px); background: var(--accent, #165E4B); color: var(--accent-text, #FFFFFF); cursor: pointer; box-shadow: 0 1px 2px rgb(15 28 23 / 0.05); transition: background-color 140ms cubic-bezier(0.23, 1, 0.32, 1), transform 120ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-btn-primary:hover { background: var(--accent-hover, #10493A); } .ds-btn-primary:active { transform: scale(0.97); } .ds-btn-primary:focus-visible { outline: 2.5px solid var(--accent, #165E4B); outline-offset: 2px; }"
+    },
+    {
+      "name": "Tactile Filter Chip",
+      "kind": "chip",
+      "refersTo": "chip-default",
+      "description": "Checkable condition and filter pill with inline SVG check state.",
+      "html": "<div style=\"display:flex;gap:0.5rem;flex-wrap:wrap;\"><span class=\"ds-chip\">Gallstones</span><span class=\"ds-chip is-selected\"><svg width=\"13\" height=\"13\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4.5 10.5 8.2 14.2 15.5 6.2\"/></svg>PCOS</span></div>",
+      "css": ".ds-chip { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.85rem; border: 1px solid var(--border, #D4DDD8); border-radius: 999px; background: var(--bg, #F5F6F4); color: var(--text, #131D1A); font-size: 0.92rem; font-weight: 500; min-height: 2.35rem; cursor: pointer; transition: border-color 140ms cubic-bezier(0.23, 1, 0.32, 1), transform 120ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-chip:hover { border-color: var(--accent, #165E4B); } .ds-chip:active { transform: scale(0.97); } .ds-chip.is-selected { background: var(--accent, #165E4B); border-color: var(--accent, #165E4B); color: var(--accent-text, #FFFFFF); font-weight: 600; }"
+    },
+    {
+      "name": "Method Reference Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Clean hairline method summary card with title first, status pill, and compact tabular metrics.",
+      "html": "<article class=\"ds-card\"><h3>Semaglutide injection</h3><div class=\"ds-meta\"><span class=\"ds-cat\">Medication</span><span class=\"ds-badge\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4.5 10.5 8.2 14.2 15.5 6.2\"/></svg>Approved</span></div><p>A prescription weekly shot that copies a gut hormone and cuts hunger.</p></article>",
+      "css": ".ds-card { background: var(--surface, #FFFFFF); border: 1px solid var(--border, #D4DDD8); border-radius: var(--radius, 10px); padding: 1.15rem 1.2rem; box-shadow: 0 1px 2px rgb(15 28 23 / 0.05); transition: border-color 160ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 160ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-card:hover { border-color: var(--accent, #165E4B); box-shadow: 0 2px 6px rgb(15 28 23 / 0.05), 0 10px 26px rgb(15 28 23 / 0.06); } .ds-card h3 { margin: 0 0 0.45rem; font-family: var(--font-display, Georgia, serif); font-size: 1.18rem; color: var(--text, #131D1A); } .ds-meta { display: flex; gap: 0.4rem; margin-bottom: 0.65rem; } .ds-cat { font-size: 0.76rem; font-weight: 600; padding: 0.14rem 0.56rem; border-radius: 999px; background: var(--surface-2, #EBEFEA); color: var(--text-muted, #475952); border: 1px solid var(--border-subtle, #E5EBE7); } .ds-badge { display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.76rem; font-weight: 600; padding: 0.14rem 0.56rem; border-radius: 999px; color: var(--fit-best, #0F6B48); background: var(--fit-best-bg, #E9F5EF); border: 1px solid var(--fit-best-border, #B7DEC9); } .ds-card p { margin: 0; font-size: 0.94rem; color: var(--text-muted, #475952); line-height: 1.52; }"
+    },
+    {
+      "name": "Nordic Masthead Bar",
+      "kind": "nav",
+      "refersTo": "button-primary",
+      "description": "Forest-slate top header paired with hue-tinted links and high-contrast tools.",
+      "html": "<header class=\"ds-masthead\"><span class=\"ds-brand\">Fat Loss Guide</span><nav class=\"ds-nav\"><a class=\"is-active\" href=\"#\">Guide</a><a href=\"#\">Methods</a><a href=\"#\">Conditions</a></nav></header>",
+      "css": ".ds-masthead { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.75rem 1.25rem; background: var(--masthead-bg, #16322B); color: var(--masthead-text, #F3F6F4); border-bottom: 1px solid var(--masthead-border, #264A40); } .ds-brand { font-family: var(--font-display, Georgia, serif); font-weight: 700; font-size: 1.12rem; } .ds-nav { display: flex; gap: 0.35rem; } .ds-nav a { padding: 0.32rem 0.65rem; border-radius: 7px; font-size: 0.9rem; font-weight: 500; text-decoration: none; color: var(--masthead-muted, #B7C9C2); } .ds-nav a.is-active { background: rgb(255 255 255 / 0.12); color: var(--masthead-text, #F3F6F4); font-weight: 600; }"
+    },
+    {
+      "name": "Numeric Field",
+      "kind": "input",
+      "refersTo": "chip-default",
+      "description": "16px+ anti-zoom numeric input with pine caret and accessible focus ring.",
+      "html": "<label class=\"ds-field\"><span>Age</span><input class=\"ds-input\" type=\"number\" placeholder=\"e.g. 42\" /></label>",
+      "css": ".ds-field { display: grid; gap: 0.3rem; font-size: 0.9rem; font-weight: 600; color: var(--text-muted, #475952); } .ds-input { font-size: max(1rem, 16px); padding: 0.52rem 0.75rem; border: 1px solid var(--border, #D4DDD8); border-radius: 7px; background: var(--bg, #F5F6F4); color: var(--text, #131D1A); caret-color: var(--accent, #165E4B); min-height: 2.65rem; } .ds-input:focus-visible { outline: 2.5px solid var(--accent, #165E4B); outline-offset: 2px; }"
+    },
+    {
+      "name": "Verdict Ledger Group",
+      "kind": "custom",
+      "refersTo": "card",
+      "description": "Full-border semantic group panel with tinted header band and hairline-divided method rows.",
+      "html": "<section class=\"ds-verdict\"><div class=\"ds-verdict-head\"><span>Best fit</span><span class=\"ds-verdict-count\">14</span></div><div class=\"ds-verdict-row\"><strong>Mediterranean diet</strong><span>Anti-inflammatory eating pattern supports insulin sensitivity.</span></div></section>",
+      "css": ".ds-verdict { border: 1px solid var(--fit-best-border, #B7DEC9); border-radius: 10px; background: var(--surface, #FFFFFF); overflow: hidden; } .ds-verdict-head { display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 1.1rem; background: var(--fit-best-bg, #E9F5EF); border-bottom: 1px solid var(--fit-best-border, #B7DEC9); font-weight: 600; color: var(--fit-best, #0F6B48); } .ds-verdict-count { font-family: var(--font-mono, monospace); font-variant-numeric: tabular-nums; font-size: 0.82rem; padding: 0.1rem 0.55rem; border-radius: 999px; background: var(--surface, #FFFFFF); border: 1px solid var(--fit-best-border, #B7DEC9); color: var(--text, #131D1A); } .ds-verdict-row { padding: 0.78rem 1.1rem; display: grid; gap: 0.2rem; } .ds-verdict-row span { font-size: 0.9rem; color: var(--text-muted, #475952); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Nordic Clinical Almanac",
+    "overview": "The Fat Loss Guide visual system treats personal weight-loss comparison like an authoritative Scandinavian public-health handbook: calm, sober, evidence-cited, and structurally disciplined. Instead of glossy gradient hero banners or floating pastel wellness cards, pages open directly onto high-contrast editorial typography anchored beneath a deep forest-slate masthead.\n\nEvery surface, border, icon, and interaction serves clinical clarity and strict zero-tracking privacy. Typography is self-hosted locally in public/fonts/, numeric comparisons align strictly in tabular figures, semantic verdicts communicate safely via full-border containers and authored single-weight icons, and interactive controls feel crisp on touch screens as well as desktop pointers.",
+    "keyCharacteristics": [
+      "Deep forest-slate masthead framing a cool archival chalk reading ground",
+      "Self-hosted Source Serif 4 headings paired with Source Sans 3 reading prose and tabular JetBrains Mono metrics",
+      "Split two-column interactive shortlist on desktop (62rem+) with sticky live profile summary",
+      "Authored 1.75px stroke SVG icons replacing all raw Unicode emojis",
+      "Full-border semantic containers (Emerald, Amber, Crimson) with zero one-sided border bars and zero eyebrows above headings"
+    ],
+    "rules": [
+      {
+        "name": "The Full-Border Semantic Rule",
+        "body": "Semantic fit and caution panels always use an unbroken 1px solid semantic border with a tinted header band—never a 3px or 4px one-sided left or top bar on a rounded card.",
+        "section": "colors"
+      },
+      {
+        "name": "The Hue-Matched Secondary Rule",
+        "body": "Muted text and hairlines inside dark masthead or tinted verdict panels always inherit the green-slate or semantic hue rather than neutral gray.",
+        "section": "colors"
+      },
+      {
+        "name": "The Zero-Eyebrow Rule",
+        "body": "Page headings (<h1>) and method titles lead cleanly on line one; category and status metadata follow below or inline as supporting context.",
+        "section": "typography"
+      },
+      {
+        "name": "The Strict Tabular Metric Rule",
+        "body": "Use JetBrains Mono (tabular-nums) only on numbers, prices, dates, and counters—never for narrative sentences or UI buttons.",
+        "section": "typography"
+      },
+      {
+        "name": "The No-Nested-Cards Rule",
+        "body": "When attaching condition reasons beneath a method card (FitGroups.astro), merge card and reason band inside one unified outer border divided by a subtle horizontal hairline instead of stacking two boxed cards.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do self-host every font asset locally in public/fonts/ and serve all styles and evaluation logic with zero third-party requests.",
+      "Do wrap every :hover style inside @media (hover: hover) and (pointer: fine) so touch devices never experience sticky hover highlights.",
+      "Do enforce font-size: max(1rem, 16px) on inputs, selects, and search fields alongside -webkit-tap-highlight-color: transparent and touch-action: manipulation on controls.",
+      "Do render UI icons with consistent 1.75px-stroke inline SVG paths (Icon.astro) and format comparison data with tabular-nums."
+    ],
+    "donts": [
+      "Don't add eyebrows/kickers above <h1> or method card headings.",
+      "Don't use one-sided border-left or border-top accent bars on rounded containers or nest cards inside cards.",
+      "Don't write transition: all on any interactive element or use raw Unicode symbols/emojis for UI icons.",
+      "Don't expose cookies, analytics, drug dosing instructions, or third-party font CDNs anywhere in built HTML/CSS."
+    ]
+  }
+}
