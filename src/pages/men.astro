@@ -22,13 +22,20 @@ const groups = audienceGroups(await getCollection('methods'), 'men');
   <FitGroups groups={groups} />
 </Base>
 <style>
-  .page-head { max-width: 58ch; }
+  .page-head {
+    max-width: 58ch;
+    padding-bottom: 1.2rem;
+    border-bottom: 1px solid var(--border);
+  }
   .intro { font-size: 1.08rem; color: var(--text-muted); margin: 0; }
   .info-card {
-    margin: 1.5rem 0 2rem; max-width: var(--maxw-prose);
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 1.15rem 1.3rem; box-shadow: var(--shadow-sm);
+    margin: 1.5rem 0 2rem;
+    max-width: var(--maxw-prose);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.2rem 1.3rem;
   }
-  .info-card h2 { margin: 0 0 0.6rem; font-size: 1.2rem; }
+  .info-card h2 { margin: 0 0 0.65rem; font-size: 1.2rem; }
   .info-card ul { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.45rem; }
 </style>

@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
 
 const items = (await getCollection('conditions')).sort((a, b) => a.data.name.localeCompare(b.data.name));
 ---
@@ -12,24 +13,51 @@ const items = (await getCollection('conditions')).sort((a, b) => a.data.name.loc
   <div class="cond-grid">
     {items.map((c) => (
       <a class="cond-card" href={`/conditions/${c.id}/`}>
-        <h2>{c.data.name} <span aria-hidden="true">→</span></h2>
+        <h2>
+          <span>{c.data.name}</span>
+          <span class="cond-arrow" aria-hidden="true"><Icon name="arrow-right" size={16} /></span>
+        </h2>
         <p>{c.data.summary}</p>
       </a>
     ))}
   </div>
 </Base>
 <style>
-  .page-head { max-width: 56ch; margin-bottom: 1.5rem; }
+  .page-head {
+    max-width: 56ch;
+    padding-bottom: 1.2rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
   .intro { color: var(--text-muted); font-size: 1.08rem; margin: 0; }
   .cond-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); }
   .cond-card {
-    display: flex; flex-direction: column; gap: 0.4rem;
-    padding: 1.2rem 1.25rem; background: var(--surface); border: 1px solid var(--border);
-    border-radius: var(--radius); text-decoration: none; box-shadow: var(--shadow-sm);
-    transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 1.15rem 1.2rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    text-decoration: none;
+    box-shadow: var(--shadow-sm);
+    transition: border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out), transform 140ms var(--ease-out);
   }
-  .cond-card:hover { border-color: var(--accent); box-shadow: var(--shadow); }
-  @media (prefers-reduced-motion: no-preference) { .cond-card:hover { transform: translateY(-2px); } }
-  .cond-card h2 { margin: 0; font-size: 1.15rem; color: var(--text); }
-  .cond-card p { margin: 0; font-size: 0.94rem; color: var(--text-muted); line-height: 1.55; }
+  .cond-card:active { transform: scale(0.98); }
+  .cond-card h2 {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 1.15rem;
+    color: var(--text);
+  }
+  .cond-arrow { color: var(--link); }
+  .cond-card p { margin: 0; font-size: 0.94rem; color: var(--text-muted); line-height: 1.52; }
+
+  @media (hover: hover) and (pointer: fine) {
+    .cond-card:hover { border-color: var(--accent); box-shadow: var(--shadow); }
+    .cond-card:hover h2 { color: var(--link); }
+  }
 </style>

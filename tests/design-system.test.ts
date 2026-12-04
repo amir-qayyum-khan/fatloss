@@ -8,6 +8,16 @@ function readRel(relPath: string): string {
   return readFileSync(path.join(root, relPath), 'utf8');
 }
 
+function collectAstroFiles(dir: string): string[] {
+  const out: string[] = [];
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...collectAstroFiles(full));
+    else if (entry.name.endsWith('.astro')) out.push(full);
+  }
+  return out;
+}
+
 describe('Design System: Self-hosted fonts & Nordic tokens', () => {
   it('declares local Source Serif 4, Source Sans 3, and JetBrains Mono fonts with zero remote URLs', () => {
     const fontsCssPath = path.join(root, 'src/styles/fonts.css');
@@ -105,5 +115,29 @@ describe('Design System: Shared Components', () => {
     expect(readRel('src/components/MethodCard.astro')).toContain('@media (hover: hover) and (pointer: fine)');
     expect(readRel('src/components/NewsList.astro')).toContain('@media (hover: hover) and (pointer: fine)');
     expect(readRel('src/components/FitGroups.astro')).not.toContain('class="why"');
+  });
+});
+
+describe('Design System: All Pages', () => {
+  it('enforces craft-floor, SVG icons, and touch-safe interactions across all src/pages/**/*.astro files', () => {
+    const pagesDir = path.join(root, 'src/pages');
+    const files = collectAstroFiles(pagesDir);
+    expect(files.length).toBeGreaterThanOrEqual(11);
+
+    for (const absPath of files) {
+      const rel = path.relative(root, absPath);
+      const src = readFileSync(absPath, 'utf8');
+      expect(src, `${rel} uses .eyebrow`).not.toContain('class="eyebrow"');
+      expect(src, `${rel} uses one-sided border-left`).not.toMatch(/border-left\s*:\s*[34]px/i);
+      expect(src, `${rel} uses one-sided border-top`).not.toMatch(/border-top\s*:\s*[34]px/i);
+      expect(src, `${rel} uses raw Unicode UI glyph`).not.toMatch(/[✓⚠✕👍👎↗←→]/);
+      expect(src, `${rel} uses transition: all`).not.toMatch(/transition\s*:\s*all\b/i);
+    }
+
+    expect(readRel('src/pages/methods/index.astro')).toContain('var(--font-sans)');
+    expect(readRel('src/pages/methods/index.astro')).toContain('@media (hover: hover) and (pointer: fine)');
+    expect(readRel('src/pages/conditions/index.astro')).toContain('@media (hover: hover) and (pointer: fine)');
+    expect(readRel('src/pages/terms.astro')).toContain('class="prose"');
+    expect(readRel('src/pages/privacy.astro')).toContain('class="prose"');
   });
 });

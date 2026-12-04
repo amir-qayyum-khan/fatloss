@@ -5,6 +5,7 @@ import StatusBadge from '../../components/StatusBadge.astro';
 import StatStrip from '../../components/StatStrip.astro';
 import Media from '../../components/Media.astro';
 import FitTable, { type FitRow } from '../../components/FitTable.astro';
+import Icon from '../../components/Icon.astro';
 import { CATEGORY_LABELS, formatPrice, monthLabel } from '../../lib/format';
 import { priceBand } from '../../lib/guide';
 
@@ -34,23 +35,34 @@ const sentiment = { positive: 'Mostly positive', mixed: 'Mixed', negative: 'Most
 ---
 <Base title={`${m.name}: how it works, results, cost and risks`} description={m.summary} image={m.media.image?.src}>
   <article class="detail" data-pagefind-body>
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/methods/">All methods</a></nav>
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/methods/">
+        <Icon name="arrow-left" size={15} />
+        <span>All methods</span>
+      </a>
+    </nav>
 
     <header class="hero">
-      <div class="eyebrow">
+      <h1>{m.name}</h1>
+      <div class="meta-bar">
         <span class="cat-pill">{CATEGORY_LABELS[m.category]}</span>
         {m.isNew && <span class="new-pill">New</span>}
+        <StatusBadge status={m.status} showDetail />
       </div>
-      <h1>{m.name}</h1>
       {m.aka.length > 0 && <p class="aka">Also known as {m.aka.join(', ')}</p>}
-      <StatusBadge status={m.status} showDetail />
       <p class="lead">{m.summary}</p>
     </header>
 
     <StatStrip method={m} />
     <div class="summary-note">
       <p><strong>Typical results:</strong> {m.effect.range}.</p>
-      <p><strong>Safety {m.safety.score}/5:</strong> {m.safety.reason} <a href={m.safety.source} rel="noopener">Source ↗</a></p>
+      <p>
+        <strong>Safety <span class="tabular">{m.safety.score}/5</span>:</strong> {m.safety.reason}{' '}
+        <a class="ext-link" href={m.safety.source} rel="noopener">
+          <span>Source</span>
+          <Icon name="arrow-up-right" size={13} />
+        </a>
+      </p>
     </div>
 
     <Media media={m.media} name={m.name} />
@@ -67,32 +79,48 @@ const sentiment = { positive: 'Mostly positive', mixed: 'Mixed', negative: 'Most
 
     <section class="panel">
       <h2>Price range</h2>
-      <p class="price"><span>{formatPrice(m.price)}</span> <span class="band" title="Cost band">{priceBand(m.price)}</span></p>
+      <p class="price">
+        <span class="tabular">{formatPrice(m.price)}</span>
+        <span class="band tabular" title="Cost band">{priceBand(m.price)}</span>
+      </p>
       <p class="price-drivers">{m.price.drivers}</p>
       <p class="fine">Approximate prices in US dollars. Costs differ by country and insurance.</p>
     </section>
 
     <section>
       <h2>Reviews &amp; feedback</h2>
-      <p>Overall: <strong>{sentiment}</strong></p>
+      <p class="sentiment">Overall: <strong>{sentiment}</strong></p>
       <div class="reviews">
         <div class="rev-card">
-          <h3><span aria-hidden="true">👍</span> Likes</h3>
+          <h3><Icon name="thumbs-up" size={16} /> Likes</h3>
           <ul>{m.reviews.likes.map((t) => <li>{t}</li>)}</ul>
         </div>
         <div class="rev-card">
-          <h3><span aria-hidden="true">👎</span> Complaints</h3>
+          <h3><Icon name="thumbs-down" size={16} /> Complaints</h3>
           <ul>{m.reviews.complaints.map((t) => <li>{t}</li>)}</ul>
         </div>
       </div>
       <p class="fine">
-        Sources: {m.reviews.sources.map((s, i) => <>{i > 0 && ', '}<a href={s.url} rel="noopener">{s.title} ↗</a></>)}
+        Sources:{' '}
+        {m.reviews.sources.map((s, i) => (
+          <>
+            {i > 0 && ', '}
+            <a class="ext-link" href={s.url} rel="noopener">
+              <span>{s.title}</span>
+              <Icon name="arrow-up-right" size={13} />
+            </a>
+          </>
+        ))}
       </p>
     </section>
 
     <section class="callout cautions" aria-labelledby="cautions">
-      <h2 id="cautions"><span aria-hidden="true">⚠</span> Cautions</h2>
-      <ul>{m.cautions.map((t) => <li>{t}</li>)}</ul>
+      <div class="callout-head">
+        <h2 id="cautions"><Icon name="alert" size={17} /> Cautions</h2>
+      </div>
+      <div class="callout-body">
+        <ul>{m.cautions.map((t) => <li>{t}</li>)}</ul>
+      </div>
     </section>
 
     <section>
@@ -115,7 +143,11 @@ const sentiment = { positive: 'Mostly positive', mixed: 'Mixed', negative: 'Most
       <ul class="research">
         {m.research.map((r) => (
           <li>
-            <a href={r.url} rel="noopener">{r.title} ↗</a> <span class="year">({r.year})</span>
+            <a class="ext-link" href={r.url} rel="noopener">
+              <span>{r.title}</span>
+              <Icon name="arrow-up-right" size={14} />
+            </a>{' '}
+            <span class="year tabular">({r.year})</span>
             <p>{r.finding}</p>
           </li>
         ))}
@@ -135,83 +167,206 @@ const sentiment = { positive: 'Mostly positive', mixed: 'Mixed', negative: 'Most
 <style>
   .detail { max-width: 54rem; margin: 0 auto; }
   .crumbs { font-size: 0.94rem; }
-  .crumbs a { text-decoration: none; font-weight: 600; }
-  .crumbs a::before { content: '← '; }
-  .crumbs a:hover { text-decoration: underline; }
-  .hero { margin-top: 0.85rem; }
-  .eyebrow { display: flex; gap: 0.45rem; align-items: center; flex-wrap: wrap; }
+  .crumbs a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .hero {
+    margin-top: 0.85rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border);
+  }
+  h1 {
+    margin: 0 0 0.65rem;
+    font-size: clamp(1.9rem, 4.8vw, 2.65rem);
+  }
+  .meta-bar {
+    display: flex;
+    gap: 0.45rem;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 0.7rem;
+  }
   .cat-pill, .new-pill {
-    font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
-    padding: 0.16rem 0.6rem; border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 0.14rem 0.58rem;
+    border-radius: var(--radius-pill);
   }
-  .cat-pill { background: var(--surface-2); color: var(--text-muted); }
-  .new-pill { background: var(--accent-soft); color: var(--accent); }
-  h1 { margin: 0.45rem 0 0.3rem; font-size: clamp(1.9rem, 5vw, 2.6rem); }
-  .aka { margin: 0 0 0.7rem; color: var(--text-muted); }
-  .lead { font-size: 1.15rem; margin: 1rem 0 0; line-height: 1.65; }
+  .cat-pill {
+    background: var(--surface-2);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-muted);
+  }
+  .new-pill {
+    background: var(--accent-soft);
+    border: 1px solid var(--border);
+    color: var(--accent);
+  }
+  .aka { margin: 0 0 0.6rem; color: var(--text-muted); font-size: 0.96rem; }
+  .lead {
+    max-width: 66ch;
+    font-size: 1.12rem;
+    margin: 0.75rem 0 0;
+    line-height: 1.62;
+  }
   .summary-note {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 0.9rem 1.1rem; box-shadow: var(--shadow-sm);
-    display: grid; gap: 0.35rem; font-size: 0.97rem; color: var(--text-muted);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.95rem 1.15rem;
+    display: grid;
+    gap: 0.4rem;
+    font-size: 0.96rem;
+    color: var(--text-muted);
   }
-  .summary-note p { margin: 0; }
+  .summary-note p { margin: 0; max-width: 68ch; }
   .summary-note strong { color: var(--text); }
+  .ext-link {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.2rem;
+    font-weight: 600;
+  }
 
   section { margin-top: 2.35rem; }
-  h2 { font-size: 1.35rem; margin: 0 0 0.8rem; }
+  h2 { font-size: 1.38rem; margin: 0 0 0.85rem; }
   h3 { font-size: 1.05rem; margin: 1rem 0 0.45rem; }
   .panel {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 1.15rem 1.3rem; box-shadow: var(--shadow-sm);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.2rem 1.3rem;
   }
   .panel h2 { margin-top: 0; }
-  .steps { padding-left: 1.4rem; margin: 0; display: grid; gap: 0.4rem; }
-  .price { font-size: 1.4rem; font-weight: 750; margin: 0 0 0.45rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
-  .price-drivers { margin: 0 0 0.45rem; }
-  .band { font-size: 0.88rem; font-weight: 700; color: var(--text-muted); border: 1px solid var(--border); border-radius: 999px; padding: 0.08rem 0.6rem; }
-  .fine { font-size: 0.9rem; color: var(--text-muted); margin: 0.6rem 0 0; }
+  .steps {
+    padding-left: 1.35rem;
+    margin: 0;
+    display: grid;
+    gap: 0.45rem;
+    max-width: 66ch;
+  }
+  .price {
+    font-size: 1.35rem;
+    font-weight: 600;
+    margin: 0 0 0.45rem;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    flex-wrap: wrap;
+  }
+  .price-drivers { margin: 0 0 0.45rem; max-width: 66ch; }
+  .band {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    padding: 0.1rem 0.6rem;
+    background: var(--bg);
+  }
+  .fine { font-size: 0.9rem; color: var(--text-muted); margin: 0.65rem 0 0; }
 
+  .sentiment { margin-bottom: 0.8rem; }
   .reviews { display: grid; gap: 0.85rem; }
   @media (min-width: 40rem) { .reviews { grid-template-columns: 1fr 1fr; } }
   .rev-card {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 1rem 1.15rem; box-shadow: var(--shadow-sm);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem 1.15rem;
   }
-  .rev-card h3 { margin: 0 0 0.5rem; }
-  .rev-card ul { padding-left: 1.2rem; margin: 0; display: grid; gap: 0.3rem; }
+  .rev-card h3 {
+    margin: 0 0 0.55rem;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .rev-card ul { padding-left: 1.2rem; margin: 0; display: grid; gap: 0.35rem; }
 
   .callout {
-    --c: var(--fit-careful);
-    background: color-mix(in srgb, var(--c) 9%, var(--surface));
-    border: 1px solid color-mix(in srgb, var(--c) 40%, transparent);
-    border-left: 4px solid var(--c);
-    border-radius: var(--radius); padding: 1.1rem 1.25rem;
+    border: 1px solid var(--fit-careful-border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    overflow: hidden;
   }
-  .callout h2 { color: var(--c); margin-top: 0; }
-  .callout ul { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.35rem; }
+  .callout-head {
+    background: var(--fit-careful-bg);
+    border-bottom: 1px solid var(--fit-careful-border);
+    padding: 0.72rem 1.15rem;
+  }
+  .callout-head h2 {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--fit-careful);
+    font-size: 1.18rem;
+  }
+  .callout-body {
+    padding: 0.95rem 1.15rem;
+  }
+  .callout ul { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.38rem; max-width: 66ch; }
 
   .tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.45rem; }
-  .tags li { background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 0.2rem 0.8rem; font-size: 0.94rem; }
+  .tags li {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    padding: 0.22rem 0.8rem;
+    font-size: 0.92rem;
+  }
   .serious-h { color: var(--fit-avoid); }
   .tags.serious li {
-    color: var(--fit-avoid); background: color-mix(in srgb, var(--fit-avoid) 10%, var(--surface));
-    border: 1px solid color-mix(in srgb, var(--fit-avoid) 35%, transparent); font-weight: 650;
+    color: var(--fit-avoid);
+    background: var(--fit-avoid-bg);
+    border: 1px solid var(--fit-avoid-border);
+    font-weight: 600;
   }
 
-  .research { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75rem; }
-  .research li {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 0.9rem 1.1rem; box-shadow: var(--shadow-sm);
+  .research {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
   }
-  .research a { font-weight: 650; }
-  .research p { margin: 0.3rem 0 0; color: var(--text-muted); font-size: 0.95rem; }
-  .year { color: var(--text-muted); font-size: 0.92rem; }
+  .research li {
+    padding: 0.95rem 1.15rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+  .research li:first-child { border-top: 0; }
+  .research p { margin: 0.32rem 0 0; color: var(--text-muted); font-size: 0.94rem; max-width: 68ch; }
+  .year { color: var(--text-muted); font-size: 0.86rem; }
 
   .compare { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; margin: 0; }
   .compare a {
-    display: inline-block; padding: 0.4rem 0.95rem; border: 1px solid var(--border);
-    border-radius: 999px; background: var(--surface); text-decoration: none; font-weight: 600;
+    display: inline-block;
+    padding: 0.42rem 0.95rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    text-decoration: none;
+    font-weight: 600;
+    color: var(--text);
+    transition: border-color 140ms var(--ease-out), color 140ms var(--ease-out), transform 120ms var(--ease-out);
   }
-  .compare a:hover { border-color: var(--accent); color: var(--accent); }
-  .checked { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: 0.9rem; color: var(--text-muted); }
+  .compare a:active { transform: scale(0.97); }
+  .checked {
+    margin-top: 2.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .crumbs a:hover { text-decoration: underline; }
+    .compare a:hover { border-color: var(--accent); color: var(--link); }
+  }
 </style>

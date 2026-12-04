@@ -43,7 +43,11 @@ const groups = audienceGroups(await getCollection('methods'), 'women');
   <FitGroups groups={groups} />
 </Base>
 <style>
-  .page-head { max-width: 58ch; }
+  .page-head {
+    max-width: 58ch;
+    padding-bottom: 1.2rem;
+    border-bottom: 1px solid var(--border);
+  }
   .intro { font-size: 1.08rem; color: var(--text-muted); margin: 0; }
   .topic-grid { display: grid; gap: 1rem; margin: 1.5rem 0 2rem; }
   @media (min-width: 48rem) {
@@ -51,10 +55,12 @@ const groups = audienceGroups(await getCollection('methods'), 'women');
     .topic-card.wide { grid-column: 1 / -1; }
   }
   .topic-card {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 1.15rem 1.3rem; box-shadow: var(--shadow-sm);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.2rem 1.3rem;
   }
-  .topic-card h2 { margin: 0 0 0.6rem; font-size: 1.2rem; }
-  .topic-card .sub-h { margin-top: 1.25rem; }
+  .topic-card h2 { margin: 0 0 0.65rem; font-size: 1.2rem; }
+  .topic-card .sub-h { margin-top: 1.35rem; }
   .topic-card ul { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.45rem; }
 </style>

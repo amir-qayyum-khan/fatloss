@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import FitGroups from '../../components/FitGroups.astro';
 import type { FitGroup } from '../../components/FitGroups.astro';
+import Icon from '../../components/Icon.astro';
 
 export async function getStaticPaths() {
   const methods = await getCollection('methods');
@@ -15,11 +16,18 @@ const rows = methods
   .sort((a, b) => a.data.name.localeCompare(b.data.name))
   .map((m) => ({ method: m.data, slug: m.id, fit: m.data.conditions[slug].fit, text: m.data.conditions[slug].reason, source: m.data.conditions[slug].source }));
 const groups: FitGroup[] = [
-  { title: 'Best fit', fit: 'best' }, { title: 'Careful', fit: 'careful' }, { title: 'Avoid', fit: 'avoid' },
+  { title: 'Best fit', fit: 'best' },
+  { title: 'Careful', fit: 'careful' },
+  { title: 'Avoid', fit: 'avoid' },
 ].map((g) => ({ ...g, fit: g.fit as FitGroup['fit'], items: rows.filter((r) => r.fit === g.fit) }));
 ---
 <Base title={`${c.data.name} and weight loss`} description={c.data.summary}>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/conditions/">All health conditions</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="/conditions/">
+      <Icon name="arrow-left" size={15} />
+      <span>All health conditions</span>
+    </a>
+  </nav>
   <div class="page-head">
     <h1>{c.data.name}</h1>
     <p class="intro">{c.data.summary}</p>
@@ -27,11 +35,15 @@ const groups: FitGroup[] = [
 
   <div class="two-col">
     <section class="callout helps">
-      <h2><span aria-hidden="true">✓</span> What helps</h2>
+      <div class="callout-head">
+        <h2><Icon name="check" size={17} /> What helps</h2>
+      </div>
       <ul>{c.data.whatHelps.map((t) => <li>{t}</li>)}</ul>
     </section>
     <section class="callout watch">
-      <h2><span aria-hidden="true">⚠</span> What to watch out for</h2>
+      <div class="callout-head">
+        <h2><Icon name="alert" size={17} /> What to watch out for</h2>
+      </div>
       <ul>{c.data.watchOut.map((t) => <li>{t}</li>)}</ul>
     </section>
   </div>
@@ -41,29 +53,75 @@ const groups: FitGroup[] = [
 
   <section class="sources">
     <h2>Sources</h2>
-    <ul>{c.data.sources.map((s) => <li><a href={s.url} rel="noopener">{s.title} ↗</a></li>)}</ul>
+    <ul>
+      {c.data.sources.map((s) => (
+        <li>
+          <a class="ext-link" href={s.url} rel="noopener">
+            <span>{s.title}</span>
+            <Icon name="arrow-up-right" size={13} />
+          </a>
+        </li>
+      ))}
+    </ul>
   </section>
 </Base>
 <style>
   .crumbs { font-size: 0.94rem; margin-bottom: 0.75rem; }
-  .crumbs a { text-decoration: none; font-weight: 600; }
-  .crumbs a::before { content: '← '; }
-  .crumbs a:hover { text-decoration: underline; }
-  .page-head { max-width: 58ch; }
+  .crumbs a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .page-head {
+    max-width: 58ch;
+    padding-bottom: 1.2rem;
+    border-bottom: 1px solid var(--border);
+  }
   .intro { font-size: 1.08rem; color: var(--text-muted); margin: 0; }
   .two-col { display: grid; gap: 1rem; margin: 1.5rem 0 2rem; }
   @media (min-width: 44rem) { .two-col { grid-template-columns: 1fr 1fr; } }
+
   .callout {
-    background: var(--surface); border: 1px solid var(--border);
-    border-top: 4px solid var(--c); border-radius: var(--radius);
-    padding: 1.1rem 1.25rem; box-shadow: var(--shadow-sm);
+    background: var(--surface);
+    border: 1px solid var(--cb);
+    border-radius: var(--radius);
+    overflow: hidden;
   }
-  .helps { --c: var(--fit-best); }
-  .watch { --c: var(--fit-careful); }
-  .callout h2 { margin: 0 0 0.65rem; font-size: 1.15rem; color: var(--c); }
-  .callout ul { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.4rem; }
+  .helps { --c: var(--fit-best); --cbg: var(--fit-best-bg); --cb: var(--fit-best-border); }
+  .watch { --c: var(--fit-careful); --cbg: var(--fit-careful-bg); --cb: var(--fit-careful-border); }
+  .callout-head {
+    background: var(--cbg);
+    border-bottom: 1px solid var(--cb);
+    padding: 0.75rem 1.15rem;
+  }
+  .callout h2 {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 1.12rem;
+    color: var(--c);
+  }
+  .callout ul {
+    margin: 0;
+    padding: 0.95rem 1.15rem 1rem 2.2rem;
+    display: grid;
+    gap: 0.42rem;
+  }
+
   .sec-h { margin: 2.25rem 0 0; }
-  .sources { margin-top: 2.75rem; padding-top: 1.25rem; border-top: 1px solid var(--border); }
+  .sources {
+    margin-top: 2.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+  }
   .sources h2 { margin-top: 0; font-size: 1.2rem; }
-  .sources ul { padding-left: 1.2rem; color: var(--text-muted); display: grid; gap: 0.3rem; }
+  .sources ul { padding-left: 1.2rem; color: var(--text-muted); display: grid; gap: 0.35rem; }
+  .ext-link { display: inline-flex; align-items: baseline; gap: 0.2rem; }
+
+  @media (hover: hover) and (pointer: fine) {
+    .crumbs a:hover { text-decoration: underline; }
+  }
 </style>

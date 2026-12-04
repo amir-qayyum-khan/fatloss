@@ -2,25 +2,31 @@
 import Base from '../layouts/Base.astro';
 ---
 <Base title="Terms of Service" description="The rules for using this site.">
-  <h1>Terms of Service</h1>
-  <p>By using this site you agree to these terms. They are short on purpose.</p>
+  <article class="prose">
+    <h1>Terms of Service</h1>
+    <p class="lead">By using this site you agree to these terms. They are short on purpose.</p>
 
-  <h2>For education only</h2>
-  <p>Everything here is general information. We wrote it to help you understand your options. It is not a plan for you personally.</p>
+    <h2>For education only</h2>
+    <p>Everything here is general information. We wrote it to help you understand your options. It is not a plan for you personally.</p>
 
-  <h2>Not medical advice</h2>
-  <ul>
-    <li>Nothing on this site diagnoses, treats or prevents any condition.</li>
-    <li>Talk to your doctor before you start, stop or change any method.</li>
-    <li>If you feel unwell, get medical help. Don't wait for a reply from us.</li>
-  </ul>
+    <h2>Not medical advice</h2>
+    <ul>
+      <li>Nothing on this site diagnoses, treats or prevents any condition.</li>
+      <li>Talk to your doctor before you start, stop or change any method.</li>
+      <li>If you feel unwell, get medical help. Don't wait for a reply from us.</li>
+    </ul>
 
-  <h2>No doctor–patient relationship</h2>
-  <p>Reading this site does not make us your doctor, and you are not our patient. We can't answer personal health questions.</p>
+    <h2>No doctor–patient relationship</h2>
+    <p>Reading this site does not make us your doctor, and you are not our patient. We can't answer personal health questions.</p>
 
-  <h2>Links to other sites</h2>
-  <p>We link to studies, guidelines and videos run by other people. We don't control them and can't promise they are accurate or stay online. Their own terms apply when you visit.</p>
+    <h2>Links to other sites</h2>
+    <p>We link to studies, guidelines and videos run by other people. We don't control them and can't promise they are accurate or stay online. Their own terms apply when you visit.</p>
 
-  <h2>Changes</h2>
-  <p>We may change the content or these terms at any time. The version on this page is the current one.</p>
+    <h2>Changes</h2>
+    <p>We may change the content or these terms at any time. The version on this page is the current one.</p>
+  </article>
 </Base>
+<style>
+  .lead { font-size: 1.1rem; color: var(--text-muted); }
+  .prose ul { padding-left: 1.25rem; display: grid; gap: 0.4rem; }
+</style>
