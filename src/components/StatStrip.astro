@@ -5,26 +5,26 @@ import { formatPrice } from '../lib/format';
 interface Props { method: Method; compact?: boolean }
 const { method, compact = false } = Astro.props;
 const { effect, safety, price } = method;
-const loss = effect.avgLossPct === null ? (compact ? 'Varies' : 'Varies / early data') : `${effect.avgLossPct}%`;
+const loss = effect.avgLossPct === null ? (compact ? 'Varies' : 'Varies / early') : `${effect.avgLossPct}%`;
 const safetyTone = safety.score <= 2 ? 'low' : safety.score === 3 ? 'mid' : 'high';
 ---
 <dl class:list={['strip', { compact }]}>
   <div>
     <dt>Average loss</dt>
-    <dd class="big">{loss}</dd>
+    <dd class="big tabular">{loss}</dd>
   </div>
   <div>
     <dt>Safety</dt>
-    <dd>
-      <span class={`dots ${safetyTone}`} role="img" aria-label={`${safety.score} out of 5`}>
-        {[1, 2, 3, 4, 5].map((i) => <span class:list={['dot', { on: i <= safety.score }]} />)}
+    <dd class="safety-dd">
+      <span class={`bars ${safetyTone}`} role="img" aria-label={`${safety.score} out of 5`}>
+        {[1, 2, 3, 4, 5].map((i) => <span class:list={['bar', { on: i <= safety.score }]} />)}
       </span>
-      <span class="score" aria-hidden="true">{safety.score}/5</span>
+      <span class="score tabular" aria-hidden="true">{safety.score}/5</span>
     </dd>
   </div>
   <div>
     <dt>Price</dt>
-    <dd>{formatPrice(price)}</dd>
+    <dd class="tabular price-dd">{formatPrice(price)}</dd>
   </div>
   {!compact && (
     <div>
@@ -34,28 +34,78 @@ const safetyTone = safety.score <= 2 ? 'low' : safety.score === 3 ? 'mid' : 'hig
   )}
 </dl>
 <style>
-  .strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; margin: 1.25rem 0; }
-  .strip > div {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 0.85rem 1rem; box-shadow: var(--shadow-sm);
+  .strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+    margin: 1.25rem 0;
   }
-  dt { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
-  dd { margin: 0.2rem 0 0; font-weight: 700; line-height: 1.35; color: var(--text); }
-  .big { font-size: 1.35rem; }
-  .dots { display: inline-flex; gap: 4px; vertical-align: middle; --dot-c: var(--fit-best); }
-  .dots.mid { --dot-c: var(--fit-careful); }
-  .dots.low { --dot-c: var(--fit-avoid); }
-  .dot { width: 0.68rem; height: 0.68rem; border-radius: 50%; border: 1.5px solid var(--dot-c); }
-  .dot.on { background: var(--dot-c); }
-  .score { margin-left: 0.45rem; color: var(--text-muted); font-size: 0.9rem; font-weight: 600; }
-  @media (min-width: 44rem) { .strip:not(.compact) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .strip > div {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.85rem 1rem;
+  }
+  dt {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+  dd {
+    margin: 0.28rem 0 0;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--text);
+  }
+  .big { font-size: 1.3rem; font-weight: 600; }
+  .safety-dd {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+  }
+  .bars {
+    display: inline-flex;
+    gap: 3px;
+    align-items: center;
+    --bar-c: var(--fit-best);
+  }
+  .bars.mid { --bar-c: var(--fit-careful); }
+  .bars.low { --bar-c: var(--fit-avoid); }
+  .bar {
+    width: 0.88rem;
+    height: 0.4rem;
+    border-radius: 2px;
+    border: 1px solid var(--bar-c);
+    background: transparent;
+  }
+  .bar.on { background: var(--bar-c); }
+  .score {
+    color: var(--text-muted);
+    font-size: 0.84rem;
+    font-weight: 600;
+  }
+  .price-dd { font-size: 0.94rem; }
 
-  .compact { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem 0.75rem; margin: 0; }
-  .compact > div { background: none; border: 0; padding: 0; box-shadow: none; }
-  .compact dt { font-size: 0.68rem; }
-  .compact dd { font-size: 0.88rem; margin-top: 0.15rem; }
+  @media (min-width: 44rem) {
+    .strip:not(.compact) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+
+  .compact {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.35rem 0.65rem;
+    margin: 0;
+  }
+  .compact > div {
+    background: none;
+    border: 0;
+    padding: 0;
+  }
+  .compact dt { font-size: 0.72rem; font-weight: 600; }
+  .compact dd { font-size: 0.84rem; margin-top: 0.16rem; }
   .compact .big { font-size: 0.9rem; }
+  .compact .price-dd { font-size: 0.82rem; }
   .compact .score { display: none; }
-  .compact .dot { width: 0.56rem; height: 0.56rem; }
-  .compact .dots { gap: 3px; }
+  .compact .bar { width: 0.62rem; height: 0.32rem; }
+  .compact .bars { gap: 2px; }
 </style>

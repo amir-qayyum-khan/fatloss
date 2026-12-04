@@ -1,26 +1,50 @@
 ---
 import type { Method } from '../lib/schema';
 import { statusLabel } from '../lib/format';
+import Icon, { type IconName } from './Icon.astro';
 
 interface Props { status: Method['status']; showDetail?: boolean }
 const { status, showDetail = false } = Astro.props;
 const { label, detail } = statusLabel(status);
-const tone = { Approved: 'best', 'In trials': 'careful', Experimental: 'careful', 'Not approved': 'avoid', 'N/A': 'none' }[label];
+const toneMap: Record<string, { tone: string; icon: IconName }> = {
+  Approved: { tone: 'best', icon: 'check' },
+  'In trials': { tone: 'careful', icon: 'dot' },
+  Experimental: { tone: 'careful', icon: 'alert' },
+  'Not approved': { tone: 'avoid', icon: 'x' },
+  'N/A': { tone: 'none', icon: 'dot' },
+};
+const { tone, icon } = toneMap[label] ?? { tone: 'none', icon: 'dot' };
 ---
 <span class="status">
-  <span class={`badge ${tone}`} title={showDetail ? undefined : detail}>{label === 'N/A' ? 'No approval needed' : label}</span>{' '}
+  <span class={`badge ${tone}`} title={showDetail ? undefined : detail}>
+    <Icon name={icon} size={12} />
+    <span>{label === 'N/A' ? 'No approval needed' : label}</span>
+  </span>
   {showDetail && <span class="detail">{detail}</span>}
 </span>
 <style>
-  .status { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.6rem; }
-  .badge {
-    display: inline-block; padding: 0.12rem 0.62rem; border-radius: 999px; font-size: 0.82rem; font-weight: 650;
-    color: var(--c); background: color-mix(in srgb, var(--c) 12%, transparent);
-    border: 1px solid color-mix(in srgb, var(--c) 35%, transparent);
+  .status {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem 0.6rem;
   }
-  .best { --c: var(--fit-best); }
-  .careful { --c: var(--fit-careful); }
-  .avoid { --c: var(--fit-avoid); }
-  .none { --c: var(--text-muted); }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.28rem;
+    padding: 0.14rem 0.56rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.76rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--c);
+    background: var(--cbg);
+    border: 1px solid var(--cb);
+  }
+  .best { --c: var(--fit-best); --cbg: var(--fit-best-bg); --cb: var(--fit-best-border); }
+  .careful { --c: var(--fit-careful); --cbg: var(--fit-careful-bg); --cb: var(--fit-careful-border); }
+  .avoid { --c: var(--fit-avoid); --cbg: var(--fit-avoid-bg); --cb: var(--fit-avoid-border); }
+  .none { --c: var(--text-muted); --cbg: var(--surface-2); --cb: var(--border); }
   .detail { font-size: 0.88rem; color: var(--text-muted); }
 </style>

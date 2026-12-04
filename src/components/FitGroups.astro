@@ -1,31 +1,45 @@
 ---
 import type { Method } from '../lib/schema';
 import MethodCard from './MethodCard.astro';
+import Icon, { type IconName } from './Icon.astro';
 
 export interface FitItem { method: Method; slug: string; text?: string; source?: string }
 export interface FitGroup { title: string; fit: 'best' | 'careful' | 'avoid' | 'other'; items: FitItem[] }
 interface Props { groups: FitGroup[] }
 const { groups } = Astro.props;
-const icons = { best: '✓', careful: '⚠', avoid: '✕', other: '•' };
+const icons: Record<FitGroup['fit'], IconName> = {
+  best: 'check',
+  careful: 'alert',
+  avoid: 'x',
+  other: 'dot',
+};
 ---
 {groups.map((g) => (
   <section class={`group ${g.fit}`}>
     <div class="group-head">
       <h2>
-        <span class="badge-icon" aria-hidden="true">{icons[g.fit]}</span>
+        <span class="badge-icon" aria-hidden="true"><Icon name={icons[g.fit]} size={15} /></span>
         <span>{g.title}</span>
-        <span class="count">{g.items.length}</span>
+        <span class="count tabular">{g.items.length}</span>
       </h2>
     </div>
     {g.items.length ? (
       <div class="grid">
         {g.items.map((i) => (
-          <div class="cell">
+          <div class:list={['cell', { 'has-note': Boolean(i.text) }]}>
             <MethodCard method={i.method} slug={i.slug} />
             {i.text && (
-              <p class="why">
-                {i.text}{' '}
-                {i.source && <a href={i.source} rel="noopener">Source ↗</a>}
+              <p class="reason-band">
+                <span>{i.text}</span>
+                {i.source && (
+                  <>
+                    {' '}
+                    <a class="src-link" href={i.source} rel="noopener">
+                      <span>Source</span>
+                      <Icon name="arrow-up-right" size={13} />
+                    </a>
+                  </>
+                )}
               </p>
             )}
           </div>
@@ -38,29 +52,84 @@ const icons = { best: '✓', careful: '⚠', avoid: '✕', other: '•' };
   .group { margin-top: 2.5rem; }
   .group-head { margin-bottom: 1rem; }
   h2 {
-    margin: 0; display: inline-flex; align-items: center; gap: 0.55rem;
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
     font-size: 1.35rem;
   }
   .badge-icon {
-    display: inline-grid; place-items: center; width: 1.7rem; height: 1.7rem;
-    border-radius: 999px; font-size: 0.9rem; font-weight: 800;
+    display: inline-grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: var(--radius-pill);
     color: var(--c, var(--text));
-    background: color-mix(in srgb, var(--c, var(--border)) 14%, transparent);
+    background: var(--cbg, var(--surface-2));
+    border: 1px solid var(--cb, var(--border));
   }
   .count {
-    font-size: 0.85rem; font-weight: 700; color: var(--text-muted);
-    background: var(--surface-2); padding: 0.1rem 0.55rem; border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 0.1rem 0.55rem;
+    border-radius: var(--radius-pill);
   }
-  .best { --c: var(--fit-best); }
-  .careful { --c: var(--fit-careful); }
-  .avoid { --c: var(--fit-avoid); }
-  .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); }
-  .cell { display: flex; flex-direction: column; }
-  .grid > .cell > :global(.card) { flex: 1; }
-  .why {
-    margin: 0.45rem 0 0; padding: 0.65rem 0.85rem; font-size: 0.92rem; line-height: 1.5;
-    background: var(--surface-2); border-left: 3px solid var(--c, var(--border));
-    border-radius: var(--radius-sm); color: var(--text-muted);
+  .best { --c: var(--fit-best); --cbg: var(--fit-best-bg); --cb: var(--fit-best-border); }
+  .careful { --c: var(--fit-careful); --cbg: var(--fit-careful-bg); --cb: var(--fit-careful-border); }
+  .avoid { --c: var(--fit-avoid); --cbg: var(--fit-avoid-bg); --cb: var(--fit-avoid-border); }
+  .other { --c: var(--text-muted); --cbg: var(--surface-2); --cb: var(--border); }
+
+  .grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
+  }
+  .cell {
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+  }
+  .cell > :global(.card) {
+    flex: 1;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .cell > :global(.card:active) {
+    transform: none;
+  }
+  .reason-band {
+    position: relative;
+    z-index: 2;
+    margin: 0;
+    padding: 0.72rem 1.2rem;
+    font-size: 0.89rem;
+    line-height: 1.5;
+    background: var(--surface-2);
+    border-top: 1px solid var(--border-subtle);
+    color: var(--text-muted);
+  }
+  .src-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.18rem;
+    font-weight: 600;
+    white-space: nowrap;
   }
   .empty-msg { color: var(--text-muted); margin: 0.25rem 0 0; }
+
+  @media (hover: hover) and (pointer: fine) {
+    .cell:hover {
+      border-color: var(--accent);
+      box-shadow: var(--shadow);
+    }
+  }
 </style>

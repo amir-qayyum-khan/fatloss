@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
 const root = path.resolve(import.meta.dirname, '..');
@@ -86,5 +86,24 @@ describe('Design System: Split Personal Guide & Homepage', () => {
     expect(guideSrc).toContain('scale(0.97)');
     expect(guideSrc).toContain('@media (prefers-reduced-motion: reduce)');
     expect(guideSrc).not.toMatch(/[✓⚠✕•→]/);
+  });
+});
+
+describe('Design System: Shared Components', () => {
+  it('enforces craft-floor and SVG icon rules across all src/components/*.astro files', () => {
+    const compDir = path.join(root, 'src/components');
+    const files = readdirSync(compDir).filter((f) => f.endsWith('.astro'));
+    expect(files.length).toBeGreaterThanOrEqual(9);
+
+    for (const file of files) {
+      const src = readRel(`src/components/${file}`);
+      expect(src, `${file} has one-sided border-left`).not.toMatch(/border-left\s*:\s*[34]px/i);
+      expect(src, `${file} uses transition: all`).not.toMatch(/transition\s*:\s*all\b/i);
+      expect(src, `${file} uses raw Unicode UI glyph`).not.toMatch(/[✓⚠✕👍👎↗]/);
+    }
+
+    expect(readRel('src/components/MethodCard.astro')).toContain('@media (hover: hover) and (pointer: fine)');
+    expect(readRel('src/components/NewsList.astro')).toContain('@media (hover: hover) and (pointer: fine)');
+    expect(readRel('src/components/FitGroups.astro')).not.toContain('class="why"');
   });
 });
