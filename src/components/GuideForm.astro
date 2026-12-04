@@ -1,100 +1,160 @@
 ---
 import { getCollection } from 'astro:content';
+import Icon, { type IconName } from './Icon.astro';
 
 const conditions = (await getCollection('conditions')).sort((a, b) => a.data.name.localeCompare(b.data.name));
 const prefs: [string, string][] = [
-  ['diet', 'Diet'], ['exercise', 'Exercise'], ['behavior', 'Habits & coaching'],
-  ['medication', 'Medicine'], ['surgery', 'Surgery'], ['endoscopic-device', 'Devices'],
+  ['diet', 'Diet'],
+  ['exercise', 'Exercise'],
+  ['behavior', 'Habits & coaching'],
+  ['medication', 'Medicine'],
+  ['surgery', 'Surgery'],
+  ['endoscopic-device', 'Devices'],
 ];
-const groups = [
-  ['best', '✓', 'Best fit'],
-  ['careful', '⚠', 'Careful'],
-  ['avoid', '✕', 'Avoid'],
-  ['other', '•', 'Over budget'],
-] as const;
+const groups: readonly [string, IconName, string][] = [
+  ['best', 'check', 'Best fit'],
+  ['careful', 'alert', 'Careful'],
+  ['avoid', 'x', 'Avoid'],
+  ['other', 'dot', 'Over budget'],
+];
 ---
 <div class="guide-shell">
-  <form id="guide-form" aria-label="Personal guide">
-    <fieldset>
-      <legend><span class="step-num">1</span> I am</legend>
-      <div class="chips">
-        <label class="chip"><input type="radio" name="sex" value="woman" checked /><span>Woman</span></label>
-        <label class="chip"><input type="radio" name="sex" value="man" /><span>Man</span></label>
-        <label class="chip"><input type="radio" name="sex" value="child" /><span>Child (under 18)</span></label>
-      </div>
-    </fieldset>
-
-    <fieldset>
-      <legend><span class="step-num">2</span> About me</legend>
-      <div class="num-grid">
-        <label class="field">
-          <span>Age</span>
-          <input type="number" name="age" min="1" max="120" inputmode="numeric" placeholder="e.g. 42" />
-        </label>
-        <label class="field">
-          <span>Height (cm), optional</span>
-          <input type="number" name="height" min="50" max="250" inputmode="decimal" placeholder="e.g. 168" />
-        </label>
-        <label class="field">
-          <span>Weight (kg), optional</span>
-          <input type="number" name="weight" min="10" max="400" inputmode="decimal" placeholder="e.g. 85" />
-        </label>
-      </div>
-      <div class="live-notes">
-        <p id="bmi" class="bmi-pill" aria-live="polite" hidden></p>
-        <p id="kid-note" class="kid-pill" hidden>Under 18, so results follow child safety rules.</p>
-      </div>
-    </fieldset>
-
-    <fieldset>
-      <legend><span class="step-num">3</span> Health conditions <span class="hint">(pick any that apply)</span></legend>
-      <div class="chips">
-        {conditions.map((c) => (
-          <label class="chip" data-condition={c.id}>
-            <input type="checkbox" name="condition" value={c.id} />
-            <span>{c.data.name}</span>
+  <form id="guide-form" class="guide-split" aria-label="Personal guide">
+    <div class="guide-steps">
+      <fieldset>
+        <legend><span class="step-num tabular">1</span> I am</legend>
+        <div class="chips">
+          <label class="chip">
+            <input type="radio" name="sex" value="woman" checked />
+            <span class="chip-pill"><span class="chip-check" aria-hidden="true"><Icon name="check" size={13} /></span><span>Woman</span></span>
           </label>
-        ))}
-      </div>
-    </fieldset>
+          <label class="chip">
+            <input type="radio" name="sex" value="man" />
+            <span class="chip-pill"><span class="chip-check" aria-hidden="true"><Icon name="check" size={13} /></span><span>Man</span></span>
+          </label>
+          <label class="chip">
+            <input type="radio" name="sex" value="child" />
+            <span class="chip-pill"><span class="chip-check" aria-hidden="true"><Icon name="check" size={13} /></span><span>Child (under 18)</span></span>
+          </label>
+        </div>
+      </fieldset>
 
-    <fieldset>
-      <legend><span class="step-num">4</span> Preferences <span class="hint">(pick any, or leave blank for all)</span></legend>
-      <div class="chips">
-        {prefs.map(([v, l]) => (
-          <label class="chip"><input type="checkbox" name="pref" value={v} /><span>{l}</span></label>
-        ))}
-      </div>
-      <label class="budget-field">
-        <span>Budget</span>
-        <select name="budget">
-          <option value="">Any budget</option>
-          <option value="$">$ Low (free to $50/mo)</option>
-          <option value="$$">$$ Medium (up to $500/mo)</option>
-          <option value="$$$">$$$ High ($500+/mo)</option>
-        </select>
-      </label>
-    </fieldset>
+      <fieldset>
+        <legend><span class="step-num tabular">2</span> About me</legend>
+        <div class="num-grid">
+          <label class="field">
+            <span>Age</span>
+            <input type="number" name="age" min="1" max="120" inputmode="numeric" placeholder="e.g. 42" />
+          </label>
+          <label class="field">
+            <span>Height (cm), optional</span>
+            <input type="number" name="height" min="50" max="250" inputmode="decimal" placeholder="e.g. 168" />
+          </label>
+          <label class="field">
+            <span>Weight (kg), optional</span>
+            <input type="number" name="weight" min="10" max="400" inputmode="decimal" placeholder="e.g. 85" />
+          </label>
+        </div>
+        <div class="live-notes">
+          <p id="bmi" class="bmi-pill tabular" aria-live="polite" hidden></p>
+          <p id="kid-note" class="kid-pill" hidden>Under 18, so results follow child safety rules.</p>
+        </div>
+      </fieldset>
 
-    <div class="actions">
-      <button type="submit" class="primary">Show my results</button>
-      <button type="reset" class="secondary">Reset</button>
+      <fieldset>
+        <legend><span class="step-num tabular">3</span> Health conditions <span class="hint">(pick any that apply)</span></legend>
+        <div class="chips">
+          {conditions.map((c) => (
+            <label class="chip" data-condition={c.id}>
+              <input type="checkbox" name="condition" value={c.id} />
+              <span class="chip-pill"><span class="chip-check" aria-hidden="true"><Icon name="check" size={13} /></span><span>{c.data.name}</span></span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="step-num tabular">4</span> Preferences <span class="hint">(pick any, or leave blank for all)</span></legend>
+        <div class="chips">
+          {prefs.map(([v, l]) => (
+            <label class="chip">
+              <input type="checkbox" name="pref" value={v} />
+              <span class="chip-pill"><span class="chip-check" aria-hidden="true"><Icon name="check" size={13} /></span><span>{l}</span></span>
+            </label>
+          ))}
+        </div>
+        <label class="budget-field">
+          <span>Budget</span>
+          <select name="budget">
+            <option value="">Any budget</option>
+            <option value="$">$ Low (free to $50/mo)</option>
+            <option value="$$">$$ Medium (up to $500/mo)</option>
+            <option value="$$$">$$$ High ($500+/mo)</option>
+          </select>
+        </label>
+      </fieldset>
     </div>
+
+    <aside id="guide-summary" class="summary-panel" aria-label="Profile summary and results action">
+      <div class="summary-head">
+        <h3>Your active profile</h3>
+        <p class="summary-sub">Sorts every method against medical rules, age limits, and budget.</p>
+      </div>
+
+      <ul id="summary-profile" class="summary-chips" aria-live="polite">
+        <li class="s-chip">Woman</li>
+        <li class="s-chip">Any budget</li>
+      </ul>
+
+      <div id="summary-tallies" class="summary-tallies" hidden>
+        <p class="tallies-label">Shortlist ready — jump to group</p>
+        <div class="tally-grid">
+          {groups.map(([k, icon, label]) => (
+            <a class={`tally-pill ${k}`} href={`#verdict-${k}`}>
+              <span class="tally-name"><Icon name={icon} size={14} /> {label}</span>
+              <span class="tally-num tabular" data-tally={k}>0</span>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="primary">
+          <span>Show my results</span>
+          <Icon name="arrow-right" size={16} />
+        </button>
+        <button type="reset" class="secondary">Reset</button>
+      </div>
+
+      <p class="privacy-foot">
+        <Icon name="lock" size={14} />
+        <span>Answers stay on this device. Nothing is sent or stored.</span>
+      </p>
+    </aside>
   </form>
-  <noscript><p class="noscript">JavaScript is needed for the personal guide. <a href="/methods/">Browse all methods →</a></p></noscript>
+
+  <noscript>
+    <p class="noscript">
+      JavaScript is needed for the personal guide. <a href="/methods/">Browse all methods <Icon name="arrow-right" size={15} /></a>
+    </p>
+  </noscript>
 
   <div id="guide-results" aria-live="polite">
-    {groups.map(([k, icon, label]) => (
-      <section data-group={k} hidden>
-        <h3>
-          <span class="g-icon" aria-hidden="true">{icon}</span>
-          <span>{label}</span>
-          <span class="g-count"></span>
-        </h3>
+    {groups.map(([k, icon, label], idx) => (
+      <section id={`verdict-${k}`} data-group={k} style={`--stagger: ${idx === 0 ? 0 : idx === 1 ? 45 : idx === 2 ? 80 : 105}ms`} hidden>
+        <div class="group-head">
+          <h3>
+            <span class="g-icon" aria-hidden="true"><Icon name={icon} size={15} /></span>
+            <span>{label}</span>
+            <span class="g-count tabular">0</span>
+          </h3>
+        </div>
         <ul></ul>
       </section>
     ))}
-    <p id="guide-error" hidden>The guide couldn't load. <a href="/methods/">Browse all methods →</a></p>
+    <p id="guide-error" hidden>
+      The guide couldn't load. <a href="/methods/">Browse all methods <Icon name="arrow-right" size={15} /></a>
+    </p>
   </div>
 </div>
 
@@ -102,11 +162,26 @@ const groups = [
   .guide-shell {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: calc(var(--radius) + 4px);
-    padding: clamp(1.1rem, 3vw, 1.75rem);
-    box-shadow: var(--shadow);
+    border-radius: var(--radius);
+    padding: clamp(1.1rem, 2.8vw, 1.75rem);
+    box-shadow: var(--shadow-sm);
   }
-  form { display: grid; gap: 1.25rem; }
+  .guide-split {
+    display: grid;
+    gap: 1.5rem;
+    align-items: start;
+  }
+  @media (min-width: 62rem) {
+    .guide-split {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: 2rem;
+    }
+  }
+  .guide-steps {
+    display: grid;
+    gap: 1.25rem;
+    min-width: 0;
+  }
   fieldset {
     border: 0;
     border-bottom: 1px solid var(--border-subtle);
@@ -118,125 +193,368 @@ const groups = [
   }
   fieldset:last-of-type { border-bottom: 0; padding-bottom: 0; }
   legend {
-    display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem;
-    font-weight: 750; font-size: 1.05rem; padding: 0; margin-bottom: 0.5rem; color: var(--text);
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.08rem;
+    padding: 0;
+    margin-bottom: 0.45rem;
+    color: var(--text);
   }
   .step-num {
-    display: inline-grid; place-items: center;
-    width: 1.55rem; height: 1.55rem; border-radius: 999px;
-    background: var(--accent); color: var(--accent-text);
-    font-size: 0.85rem; font-weight: 800;
+    display: inline-grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: var(--radius-pill);
+    background: var(--accent-soft);
+    border: 1px solid var(--border);
+    color: var(--accent);
+    font-size: 0.8rem;
+    font-weight: 600;
   }
-  .hint { font-weight: 500; color: var(--text-muted); font-size: 0.9rem; }
+  .hint {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    color: var(--text-muted);
+    font-size: 0.88rem;
+  }
 
   .chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
   .chip { position: relative; cursor: pointer; }
   .chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-  .chip span {
-    display: inline-flex; align-items: center;
-    padding: 0.4rem 0.9rem; border: 1px solid var(--border); border-radius: 999px;
-    background: var(--bg); color: var(--text); font-size: 0.94rem; font-weight: 550;
-    line-height: 1.3; min-height: 2.35rem; transition: border-color 0.15s, background-color 0.15s;
+  .chip-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.4rem 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 0.92rem;
+    font-weight: 500;
+    line-height: 1.3;
+    min-height: 2.35rem;
+    transition: border-color 140ms var(--ease-out), background-color 140ms var(--ease-out), color 140ms var(--ease-out), transform 120ms var(--ease-out);
   }
-  .chip:hover span { border-color: var(--accent); }
-  .chip input:checked + span {
-    background: var(--accent); border-color: var(--accent); color: var(--accent-text); font-weight: 650;
+  .chip-check {
+    display: none;
+    align-items: center;
   }
-  .chip input:checked + span::before { content: '✓ '; white-space: pre; }
-  .chip input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .chip:active .chip-pill { transform: scale(0.97); }
+  .chip input:checked + .chip-pill {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-text);
+    font-weight: 600;
+  }
+  .chip input:checked + .chip-pill .chip-check {
+    display: inline-flex;
+  }
+  .chip input:focus-visible + .chip-pill {
+    outline: 2.5px solid var(--accent);
+    outline-offset: 2px;
+  }
 
-  .num-grid { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); }
-  .field, .budget-field { display: grid; gap: 0.3rem; font-size: 0.92rem; font-weight: 600; color: var(--text-muted); }
+  .num-grid {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  }
+  .field, .budget-field {
+    display: grid;
+    gap: 0.3rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
   .budget-field { max-width: 19rem; margin-top: 0.25rem; }
   input[type='number'], select {
-    font: inherit; font-size: 1rem; padding: 0.55rem 0.75rem;
-    border: 1px solid var(--border); border-radius: var(--radius-sm);
-    background: var(--bg); color: var(--text); min-height: 2.6rem;
+    padding: 0.52rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 2.65rem;
+    transition: border-color 140ms var(--ease-out);
   }
-  input:focus-visible, select:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
   .live-notes { display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .live-notes:empty { display: none; }
   .bmi-pill, .kid-pill {
-    margin: 0; padding: 0.35rem 0.85rem; border-radius: 999px; font-size: 0.9rem; font-weight: 650;
-    background: var(--accent-soft); color: var(--accent);
+    margin: 0;
+    padding: 0.32rem 0.78rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.86rem;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    background: var(--accent-soft);
+    color: var(--accent);
   }
-  .kid-pill { background: var(--surface-2); color: var(--text); }
+  .kid-pill {
+    font-family: var(--font-sans);
+    background: var(--fit-careful-bg);
+    border-color: var(--fit-careful-border);
+    color: var(--fit-careful);
+  }
 
-  .actions { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; padding-top: 0.25rem; }
+  .summary-panel {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.2rem;
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 62rem) {
+    .summary-panel {
+      position: sticky;
+      top: 6.75rem;
+    }
+  }
+  .summary-head h3 {
+    margin: 0 0 0.2rem;
+    font-size: 1.15rem;
+  }
+  .summary-sub {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+  .summary-chips {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  :global(#summary-profile li.s-chip) {
+    font-size: 0.83rem;
+    font-weight: 600;
+    padding: 0.2rem 0.62rem;
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+  :global(#summary-profile li.s-chip.s-kid) {
+    background: var(--fit-careful-bg);
+    border-color: var(--fit-careful-border);
+    color: var(--fit-careful);
+  }
+
+  .summary-tallies {
+    border-top: 1px solid var(--border-subtle);
+    padding-top: 0.85rem;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .tallies-label {
+    margin: 0;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+  .tally-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+  .tally-pill {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+    padding: 0.36rem 0.6rem;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    font-size: 0.84rem;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    transition: transform 120ms var(--ease-out), border-color 140ms var(--ease-out);
+  }
+  .tally-pill:active { transform: scale(0.97); }
+  .tally-pill.best { color: var(--fit-best); background: var(--fit-best-bg); border-color: var(--fit-best-border); }
+  .tally-pill.careful { color: var(--fit-careful); background: var(--fit-careful-bg); border-color: var(--fit-careful-border); }
+  .tally-pill.avoid { color: var(--fit-avoid); background: var(--fit-avoid-bg); border-color: var(--fit-avoid-border); }
+  .tally-pill.other { color: var(--text-muted); background: var(--surface-2); border-color: var(--border); }
+  .tally-name { display: inline-flex; align-items: center; gap: 0.3rem; }
+  .tally-num { font-size: 0.82rem; font-weight: 600; }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    align-items: center;
+  }
   button.primary {
-    font: inherit; font-weight: 700; font-size: 1rem;
-    padding: 0.7rem 1.45rem; border: 0; border-radius: 999px;
-    background: var(--accent); color: var(--accent-text); cursor: pointer;
+    flex: 1 1 11rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    font: inherit;
+    font-weight: 700;
+    font-size: 0.98rem;
+    padding: 0.72rem 1.25rem;
+    border: 1px solid var(--accent);
+    border-radius: var(--radius-sm);
+    background: var(--accent);
+    color: var(--accent-text);
+    cursor: pointer;
     box-shadow: var(--shadow-sm);
+    transition: background-color 140ms var(--ease-out), border-color 140ms var(--ease-out), transform 120ms var(--ease-out);
   }
-  button.primary:hover { filter: brightness(1.06); }
+  button.primary:active,
+  button.secondary:active { transform: scale(0.97); }
   button.secondary {
-    font: inherit; font-weight: 600; font-size: 0.95rem;
-    padding: 0.65rem 1.15rem; border: 1px solid var(--border); border-radius: 999px;
-    background: var(--bg); color: var(--text-muted); cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+    font-size: 0.94rem;
+    padding: 0.72rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: border-color 140ms var(--ease-out), color 140ms var(--ease-out), transform 120ms var(--ease-out);
   }
-  button.secondary:hover { border-color: var(--accent); color: var(--text); }
+  .privacy-foot {
+    margin: 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.45rem;
+    font-size: 0.84rem;
+    line-height: 1.4;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border-subtle);
+    padding-top: 0.75rem;
+  }
 
   .noscript { margin: 1rem 0 0; color: var(--text-muted); }
   [hidden] { display: none !important; }
 
-  #guide-results { margin-top: 1.5rem; display: grid; gap: 1rem; }
+  #guide-results { margin-top: 1.5rem; display: grid; gap: 1rem; scroll-margin-top: 7rem; }
   #guide-results:empty { margin-top: 0; }
-  section[data-group] {
-    border: 1px solid var(--border);
-    border-left: 4px solid var(--gc, var(--border));
-    border-radius: var(--radius);
-    padding: 1rem 1.15rem;
-    background: var(--bg);
-  }
-  section[data-group='best'] { --gc: var(--fit-best); }
-  section[data-group='careful'] { --gc: var(--fit-careful); }
-  section[data-group='avoid'] { --gc: var(--fit-avoid); }
-  section[data-group='other'] { --gc: var(--text-muted); }
 
+  @keyframes verdict-reveal {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  section[data-group] {
+    border: 1px solid var(--gb, var(--border));
+    border-radius: var(--radius);
+    background: var(--surface);
+    overflow: hidden;
+    scroll-margin-top: 7.25rem;
+  }
+  section[data-group].revealed {
+    animation: verdict-reveal 220ms var(--ease-out) var(--stagger, 0ms) both;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    @keyframes verdict-reveal {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    section[data-group].revealed {
+      animation: verdict-reveal 120ms ease both;
+    }
+  }
+  section[data-group='best'] { --gc: var(--fit-best); --gbg: var(--fit-best-bg); --gb: var(--fit-best-border); }
+  section[data-group='careful'] { --gc: var(--fit-careful); --gbg: var(--fit-careful-bg); --gb: var(--fit-careful-border); }
+  section[data-group='avoid'] { --gc: var(--fit-avoid); --gbg: var(--fit-avoid-bg); --gb: var(--fit-avoid-border); }
+  section[data-group='other'] { --gc: var(--text-muted); --gbg: var(--surface-2); --gb: var(--border); }
+
+  .group-head {
+    background: var(--gbg, var(--surface-2));
+    border-bottom: 1px solid var(--gb, var(--border));
+    padding: 0.78rem 1.1rem;
+  }
   section[data-group] h3 {
-    margin: 0 0 0.75rem; display: flex; align-items: center; gap: 0.5rem;
-    font-size: 1.12rem; color: var(--gc, var(--text));
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 1.12rem;
+    color: var(--gc, var(--text));
   }
   .g-icon {
-    display: inline-grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 999px;
-    font-size: 0.82rem; font-weight: 800;
-    background: color-mix(in srgb, var(--gc, var(--border)) 14%, transparent);
+    display: inline-grid;
+    place-items: center;
+    width: 1.55rem;
+    height: 1.55rem;
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    border: 1px solid var(--gb, var(--border));
   }
   .g-count {
-    font-size: 0.82rem; font-weight: 700; color: var(--text-muted);
-    background: var(--surface); border: 1px solid var(--border);
-    padding: 0.05rem 0.5rem; border-radius: 999px;
+    margin-left: auto;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--gb, var(--border));
+    padding: 0.1rem 0.55rem;
+    border-radius: var(--radius-pill);
   }
   section[data-group] ul {
-    list-style: none; padding: 0; margin: 0;
-    display: grid; gap: 0.55rem;
-    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
   }
   :global(#guide-results li.g-item) {
-    background: var(--surface);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-sm);
-    padding: 0.65rem 0.85rem;
+    padding: 0.78rem 1.1rem;
+    border-top: 1px solid var(--border-subtle);
+    border-right: 1px solid var(--border-subtle);
     display: flex;
     flex-direction: column;
     gap: 0.2rem;
   }
-  :global(#guide-results li.g-item a) { font-weight: 700; text-decoration: none; }
-  :global(#guide-results li.g-item a:hover) { text-decoration: underline; }
-  :global(#guide-results li.g-item span.reason) { font-size: 0.9rem; color: var(--text-muted); line-height: 1.45; }
-  :global(#guide-results li.g-empty) { color: var(--text-muted); font-size: 0.95rem; }
+  :global(#guide-results li.g-item a) {
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--link);
+  }
+  :global(#guide-results li.g-item span.reason) {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.48;
+  }
+  :global(#guide-results li.g-empty) {
+    padding: 0.9rem 1.1rem;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .chip:hover .chip-pill { border-color: var(--accent); }
+    button.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    button.secondary:hover { border-color: var(--accent); color: var(--text); }
+    .tally-pill:hover { border-color: var(--accent); }
+    :global(#guide-results li.g-item a:hover) { text-decoration: underline; }
+  }
 </style>
 
 <script>
   import { bmi, evaluate, type GuideMethod, type Profile } from '../lib/guide';
 
   const form = document.querySelector<HTMLFormElement>('#guide-form')!;
-  const results = document.querySelector('#guide-results')!;
+  const results = document.querySelector<HTMLElement>('#guide-results')!;
   const bmiEl = document.querySelector<HTMLElement>('#bmi')!;
   const errEl = document.querySelector<HTMLElement>('#guide-error')!;
   const kidNote = document.querySelector<HTMLElement>('#kid-note')!;
+  const summaryProfile = document.querySelector<HTMLElement>('#summary-profile')!;
+  const summaryTallies = document.querySelector<HTMLElement>('#summary-tallies')!;
   const ageEl = form.querySelector<HTMLInputElement>('[name="age"]')!;
   const preg = form.querySelector<HTMLElement>('[data-condition="pregnancy"]');
   const num = (v: FormDataEntryValue | null) => (v === null || v === '' ? null : Number(v));
@@ -258,6 +576,31 @@ const groups = [
     };
   }
 
+  function renderSummary(p: Profile, bmiVal: number | null) {
+    const chips: { text: string; kid?: boolean }[] = [];
+    const sexLabel = p.sex === 'child' ? 'Child rules (under 18)' : p.sex === 'man' ? 'Man' : 'Woman';
+    chips.push({ text: sexLabel, kid: p.sex === 'child' });
+    if (p.age !== null && !Number.isNaN(p.age)) chips.push({ text: `Age ${p.age}` });
+    if (bmiVal !== null) chips.push({ text: `BMI ${bmiVal}` });
+    if (p.conditions.length > 0) {
+      chips.push({ text: `${p.conditions.length} ${p.conditions.length === 1 ? 'condition' : 'conditions'}` });
+    }
+    if (p.prefs.length > 0) {
+      chips.push({ text: `${p.prefs.length} ${p.prefs.length === 1 ? 'type' : 'types'} preferred` });
+    }
+    const budgetText = p.budget === '$' ? '$ Low' : p.budget === '$$' ? '$$ Medium' : p.budget === '$$$' ? '$$$ High' : 'Any budget';
+    chips.push({ text: budgetText });
+
+    summaryProfile.replaceChildren(
+      ...chips.map((c) => {
+        const li = document.createElement('li');
+        li.className = c.kid ? 's-chip s-kid' : 's-chip';
+        li.textContent = c.text;
+        return li;
+      }),
+    );
+  }
+
   // Pregnancy only applies to women; clear it when hidden so it can't affect results.
   function sync() {
     const p = profile();
@@ -271,9 +614,18 @@ const groups = [
     const b = bmi(p.heightCm, p.weightKg);
     bmiEl.hidden = b === null;
     if (b !== null) bmiEl.textContent = `Your BMI is ${b}.`;
+    renderSummary(p, b);
   }
 
-  async function show() {
+  function hideResults() {
+    summaryTallies.hidden = true;
+    for (const sec of results.querySelectorAll<HTMLElement>('section[data-group]')) {
+      sec.hidden = true;
+      sec.classList.remove('revealed');
+    }
+  }
+
+  async function show(scrollOnMobile = false) {
     if (!methods) {
       try {
         const res = await fetch('/guide-data.json');
@@ -290,6 +642,9 @@ const groups = [
       const key = sec.dataset.group as keyof typeof out;
       const list = out[key];
       sec.querySelector('.g-count')!.textContent = String(list.length);
+      const tallyEl = summaryTallies.querySelector<HTMLElement>(`[data-tally="${key}"]`);
+      if (tallyEl) tallyEl.textContent = String(list.length);
+
       const ul = sec.querySelector('ul')!;
       if (list.length) {
         ul.replaceChildren(...list.map((m) => {
@@ -307,22 +662,34 @@ const groups = [
       } else {
         ul.innerHTML = '<li class="g-empty">None</li>';
       }
+      sec.classList.remove('revealed');
       sec.hidden = false;
+      void sec.offsetWidth;
+      sec.classList.add('revealed');
+    }
+    summaryTallies.hidden = false;
+
+    if (scrollOnMobile && window.matchMedia('(max-width: 61.99rem)').matches) {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      results.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
     }
   }
 
   form.addEventListener('input', () => {
     sync();
     if (!methods) return;
-    if (form.checkValidity()) show();
-    else for (const sec of results.querySelectorAll<HTMLElement>('section[data-group]')) sec.hidden = true;
+    if (form.checkValidity()) show(false);
+    else hideResults();
   });
   form.addEventListener('reset', () => {
     setTimeout(() => {
       sync();
-      for (const sec of results.querySelectorAll<HTMLElement>('section[data-group]')) sec.hidden = true;
+      hideResults();
     });
   });
-  form.addEventListener('submit', (e) => { e.preventDefault(); show(); });
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    show(true);
+  });
   sync();
 </script>

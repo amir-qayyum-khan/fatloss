@@ -66,3 +66,25 @@ describe('Design System: Authored SVG Icons & Nordic Shell', () => {
     expect(baseSrc).not.toMatch(/transition\s*:\s*all\b/i);
   });
 });
+
+describe('Design System: Split Personal Guide & Homepage', () => {
+  it('removes eyebrow and one-sided borders from index.astro while gating hovers', () => {
+    const indexSrc = readRel('src/pages/index.astro');
+    expect(indexSrc).not.toContain('class="eyebrow"');
+    expect(indexSrc).not.toMatch(/border-left\s*:/i);
+    expect(indexSrc).not.toMatch(/transition\s*:\s*all\b/i);
+    expect(indexSrc).toContain('@media (hover: hover) and (pointer: fine)');
+    expect(indexSrc).toContain('scale(0.97)');
+  });
+
+  it('implements split live summary, full-border verdict ledger, tactile chips, and reduced-motion reveal in GuideForm.astro', () => {
+    const guideSrc = readRel('src/components/GuideForm.astro');
+    expect(guideSrc).toContain('id="guide-summary"');
+    expect(guideSrc).not.toMatch(/border-left\s*:/i);
+    expect(guideSrc).not.toMatch(/transition\s*:\s*all\b/i);
+    expect(guideSrc).toContain('@media (hover: hover) and (pointer: fine)');
+    expect(guideSrc).toContain('scale(0.97)');
+    expect(guideSrc).toContain('@media (prefers-reduced-motion: reduce)');
+    expect(guideSrc).not.toMatch(/[✓⚠✕•→]/);
+  });
+});

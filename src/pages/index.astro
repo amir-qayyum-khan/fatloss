@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import GuideForm from '../components/GuideForm.astro';
 import NewsList from '../components/NewsList.astro';
 import MethodCard from '../components/MethodCard.astro';
+import Icon from '../components/Icon.astro';
 
 const allMethods = await getCollection('methods');
 const emerging = allMethods
@@ -22,23 +23,34 @@ const situations = [
 ] as const;
 ---
 <Base title="Fat Loss Guide" description="A plain-language guide to weight-loss methods. Answer four quick questions to see what fits you.">
-  <section class="hero">
-    <p class="eyebrow">Evidence-based · Private · {allMethods.length} methods</p>
+  <section class="intro">
     <h1>Find weight-loss methods that fit you</h1>
     <p class="subtitle">
-      Compare diets, exercise, GLP-1 medicines, surgeries, and fads in plain language. Your guide answers stay on your device and are never sent anywhere.
+      Compare diets, exercise, GLP-1 medicines, surgeries, and fads in plain language. Your answers stay on your device and are never sent anywhere.
     </p>
-    <div class="hero-actions">
-      <a class="btn-primary" href="#guide">Start personal guide</a>
-      <a class="btn-ghost" href="/methods/">Browse all {allMethods.length} methods</a>
-      <a class="btn-ghost" href="/methods/#search">Search</a>
+    <div class="trust-row">
+      <ul class="fact-ledger" aria-label="Guide scope and privacy">
+        <li><span class="tabular">{allMethods.length}</span> methods reviewed</li>
+        <li>Cited to ADA, NICE, AAP &amp; FDA</li>
+        <li><Icon name="lock" size={14} /> Answers stay on your device</li>
+      </ul>
+      <div class="intro-links">
+        <a class="dir-link" href="/methods/">
+          <span>Browse all <span class="tabular">{allMethods.length}</span> methods</span>
+          <Icon name="arrow-right" size={15} />
+        </a>
+        <a class="dir-link" href="/methods/#search">
+          <Icon name="search" size={14} />
+          <span>Search</span>
+        </a>
+      </div>
     </div>
   </section>
 
-  <section id="guide" class="block">
+  <section id="guide" class="guide-band">
     <div class="section-head">
       <h2>Personal shortlist</h2>
-      <p class="section-sub">Answer four quick questions to sort every method into Best fit, Careful, and Avoid.</p>
+      <p class="section-sub">Configure your profile on the left and sort every method into Best fit, Careful, or Avoid.</p>
     </div>
     <GuideForm />
   </section>
@@ -51,7 +63,10 @@ const situations = [
           <strong>What's new this month:</strong> daily oral GLP-1 pills (like orforglipron and oral semaglutide), next-generation multi-hormone shots (CagriSema, retatrutide), and non-surgical endoscopic procedures (ESG).
         </p>
       </div>
-      <a class="more-link" href="/emerging/">See all new &amp; emerging →</a>
+      <a class="more-link" href="/emerging/">
+        <span>See all new &amp; emerging</span>
+        <Icon name="arrow-right" size={15} />
+      </a>
     </div>
     {emerging.length ? (
       <div class="grid">{emerging.map((m) => <MethodCard method={m.data} slug={m.id} />)}</div>
@@ -66,7 +81,10 @@ const situations = [
     <div class="sit-grid">
       {situations.map(([title, href, desc]) => (
         <a class="sit-card" href={href}>
-          <h3>{title} <span aria-hidden="true">→</span></h3>
+          <h3>
+            <span>{title}</span>
+            <span class="sit-arrow" aria-hidden="true"><Icon name="arrow-right" size={16} /></span>
+          </h3>
           <p>{desc}</p>
         </a>
       ))}
@@ -76,60 +94,158 @@ const situations = [
   <section class="block">
     <div class="section-head row">
       <h2>Latest news</h2>
-      <a class="more-link" href="/news/">All news →</a>
+      <a class="more-link" href="/news/">
+        <span>All news</span>
+        <Icon name="arrow-right" size={15} />
+      </a>
     </div>
     <NewsList items={news} />
   </section>
 </Base>
 
 <style>
-  .hero {
-    background: linear-gradient(135deg, var(--accent-soft), var(--surface));
+  .intro {
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .intro h1 {
+    max-width: 24ch;
+    margin-bottom: 0.55rem;
+  }
+  .subtitle {
+    max-width: 60ch;
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    margin: 0 0 1.15rem;
+  }
+  .trust-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+  }
+  .fact-ledger {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 1.15rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+  .fact-ledger li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .intro-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .dir-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.38rem 0.85rem;
+    border-radius: var(--radius-sm);
     border: 1px solid var(--border);
-    border-radius: calc(var(--radius) + 4px);
-    padding: clamp(1.5rem, 4vw, 2.5rem);
-    box-shadow: var(--shadow-sm);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: border-color 140ms var(--ease-out), color 140ms var(--ease-out), transform 120ms var(--ease-out);
   }
-  .eyebrow {
-    margin: 0 0 0.5rem; font-size: 0.82rem; font-weight: 700;
-    text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent);
-  }
-  .hero h1 { max-width: 22ch; }
-  .subtitle { max-width: 58ch; font-size: 1.12rem; color: var(--text-muted); margin: 0 0 1.35rem; }
-  .hero-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; }
-  .btn-primary, .btn-ghost {
-    display: inline-flex; align-items: center; padding: 0.6rem 1.2rem; border-radius: 999px;
-    font-weight: 700; font-size: 0.96rem; text-decoration: none;
-  }
-  .btn-primary { background: var(--accent); color: var(--accent-text); }
-  .btn-primary:hover { filter: brightness(1.06); }
-  .btn-ghost { background: var(--surface); border: 1px solid var(--border); color: var(--text); }
-  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+  .dir-link:active,
+  .more-link:active,
+  .sit-card:active { transform: scale(0.97); }
 
-  .block { margin-top: 3rem; scroll-margin-top: 6rem; }
-  .section-head { margin-bottom: 1rem; }
-  .section-head h2 { margin: 0 0 0.3rem; }
-  .section-head.row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem 1.5rem; }
-  .section-sub, .strip-note { margin: 0; color: var(--text-muted); max-width: 62ch; }
+  .guide-band {
+    margin-top: 1.75rem;
+    scroll-margin-top: 6.5rem;
+  }
+  .block {
+    margin-top: 3.25rem;
+    scroll-margin-top: 6.5rem;
+  }
+  .section-head { margin-bottom: 1.1rem; }
+  .section-head h2 { margin: 0 0 0.25rem; }
+  .section-head.row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.6rem 1.5rem;
+  }
+  .section-sub { margin: 0; color: var(--text-muted); max-width: 62ch; }
   .strip-note {
-    margin-top: 0.35rem; padding: 0.65rem 0.95rem;
-    background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent);
-    border-radius: var(--radius-sm); font-size: 0.96rem;
+    margin: 0.5rem 0 0;
+    padding: 0.72rem 1rem;
+    background: var(--accent-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 0.94rem;
+    color: var(--text);
+    max-width: 64ch;
   }
-  .more-link { font-weight: 700; white-space: nowrap; text-decoration: none; }
-  .more-link:hover { text-decoration: underline; }
+  .more-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-weight: 600;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: transform 120ms var(--ease-out);
+  }
 
-  .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); }
+  .grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
+  }
 
-  .sit-grid { display: grid; gap: 0.85rem; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); }
+  .sit-grid {
+    display: grid;
+    gap: 0.85rem;
+    grid-template-columns: repeat(auto-fill, minmax(14.5rem, 1fr));
+  }
   .sit-card {
-    display: flex; flex-direction: column; gap: 0.35rem;
-    padding: 1.1rem 1.2rem; background: var(--surface); border: 1px solid var(--border);
-    border-radius: var(--radius); text-decoration: none; box-shadow: var(--shadow-sm);
-    transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1.1rem 1.15rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    text-decoration: none;
+    box-shadow: var(--shadow-sm);
+    transition: border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out), transform 140ms var(--ease-out);
   }
-  .sit-card:hover { border-color: var(--accent); box-shadow: var(--shadow); }
-  @media (prefers-reduced-motion: no-preference) { .sit-card:hover { transform: translateY(-2px); } }
-  .sit-card h3 { margin: 0; font-size: 1.12rem; color: var(--text); }
-  .sit-card p { margin: 0; font-size: 0.92rem; color: var(--text-muted); line-height: 1.5; }
+  .sit-card h3 {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 1.12rem;
+    color: var(--text);
+  }
+  .sit-arrow { color: var(--link); }
+  .sit-card p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .dir-link:hover { border-color: var(--accent); color: var(--accent); }
+    .more-link:hover { text-decoration: underline; }
+    .sit-card:hover { border-color: var(--accent); box-shadow: var(--shadow); }
+  }
 </style>
