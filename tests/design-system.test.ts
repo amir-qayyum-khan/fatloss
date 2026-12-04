@@ -37,3 +37,32 @@ describe('Design System: Self-hosted fonts & Nordic tokens', () => {
     expect(tokensCss).not.toMatch(/transition\s*:\s*all\b/i);
   });
 });
+
+describe('Design System: Authored SVG Icons & Nordic Shell', () => {
+  it('provides all 15 single-weight SVG icon variants in Icon.astro', () => {
+    const iconPath = path.join(root, 'src/components/Icon.astro');
+    expect(existsSync(iconPath)).toBe(true);
+
+    const iconSrc = readRel('src/components/Icon.astro');
+    expect(iconSrc).toContain('stroke-width="1.75"');
+    const names = [
+      'check', 'alert', 'x', 'dot', 'sun', 'moon', 'search',
+      'arrow-right', 'arrow-left', 'arrow-up-right',
+      'thumbs-up', 'thumbs-down', 'sliders', 'lock', 'chevron-down',
+    ];
+    for (const name of names) {
+      expect(iconSrc, `Icon.astro missing ${name}`).toContain(`'${name}'`);
+    }
+  });
+
+  it('uses Nordic masthead, viewport-fit=cover, dual theme-color meta tags, and SVG icons in Base.astro', () => {
+    const baseSrc = readRel('src/layouts/Base.astro');
+    expect(baseSrc).toContain("import '../styles/fonts.css'");
+    expect(baseSrc).toContain('viewport-fit=cover');
+    expect(baseSrc).toContain('name="theme-color"');
+    expect(baseSrc).toContain('#16322B');
+    expect(baseSrc).toContain('#0A1713');
+    expect(baseSrc).not.toMatch(/[◐☀☾✓]/);
+    expect(baseSrc).not.toMatch(/transition\s*:\s*all\b/i);
+  });
+});

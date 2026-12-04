@@ -1,0 +1,88 @@
+---
+export type IconName =
+  | 'check'
+  | 'alert'
+  | 'x'
+  | 'dot'
+  | 'sun'
+  | 'moon'
+  | 'search'
+  | 'arrow-right'
+  | 'arrow-left'
+  | 'arrow-up-right'
+  | 'thumbs-up'
+  | 'thumbs-down'
+  | 'sliders'
+  | 'lock'
+  | 'chevron-down';
+
+interface Props {
+  name: IconName;
+  size?: number;
+  class?: string;
+}
+
+const { name, size = 18, class: className } = Astro.props;
+---
+<svg
+  class={className ? `icon ${className}` : 'icon'}
+  width={size}
+  height={size}
+  viewBox="0 0 20 20"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  {name === 'check' && <path d="M4.5 10.5 8.2 14.2 15.5 6.2" />}
+  {name === 'alert' && (
+    <>
+      <path d="M10 3.2 17.4 16.2a.9.9 0 0 1-.78 1.3H3.38a.9.9 0 0 1-.78-1.3L10 3.2Z" />
+      <path d="M10 8.2v3.8" />
+      <circle cx="10" cy="14.6" r="0.6" fill="currentColor" stroke="none" />
+    </>
+  )}
+  {name === 'x' && <path d="M5.5 5.5 14.5 14.5M14.5 5.5 5.5 14.5" />}
+  {name === 'dot' && <circle cx="10" cy="10" r="3.5" fill="currentColor" stroke="none" />}
+  {name === 'sun' && (
+    <>
+      <circle cx="10" cy="10" r="3.5" />
+      <path d="M10 2.5v1.6M10 15.9v1.6M2.5 10h1.6M15.9 10h1.6M4.7 4.7l1.1 1.1M14.2 14.2l1.1 1.1M15.3 4.7l-1.1 1.1M5.8 14.2l-1.1 1.1" />
+    </>
+  )}
+  {name === 'moon' && <path d="M15.6 12.6A6.5 6.5 0 0 1 7.4 4.4a6.5 6.5 0 1 0 8.2 8.2Z" />}
+  {name === 'search' && (
+    <>
+      <circle cx="8.8" cy="8.8" r="5.3" />
+      <path d="m12.8 12.8 4.2 4.2" />
+    </>
+  )}
+  {name === 'arrow-right' && <path d="M4 10h12M11.5 5.5 16 10l-4.5 4.5" />}
+  {name === 'arrow-left' && <path d="M16 10H4M8.5 5.5 4 10l4.5 4.5" />}
+  {name === 'arrow-up-right' && <path d="M6 14 14 6M7.5 6H14v6.5" />}
+  {name === 'thumbs-up' && (
+    <path d="M6.2 9.2V16H3.8a.8.8 0 0 1-.8-.8V10a.8.8 0 0 1 .8-.8h2.4Zm0 0 2.8-5.4a1.4 1.4 0 0 1 2.6.66V8h3.7a1.5 1.5 0 0 1 1.46 1.84l-1.1 4.8A1.6 1.6 0 0 1 14.1 16H6.2" />
+  )}
+  {name === 'thumbs-down' && (
+    <path d="M6.2 10.8V4H3.8a.8.8 0 0 0-.8.8V10a.8.8 0 0 0 .8.8h2.4Zm0 0 2.8 5.4a1.4 1.4 0 0 0 2.6-.66V12h3.7a1.5 1.5 0 0 0 1.46-1.84l-1.1-4.8A1.6 1.6 0 0 0 14.1 4H6.2" />
+  )}
+  {name === 'sliders' && (
+    <path d="M3.5 5.5h13M3.5 10h13M3.5 14.5h13M7.5 3.8v3.4M13 8.3v3.4M8.8 12.8v3.4" />
+  )}
+  {name === 'lock' && (
+    <>
+      <rect x="4.5" y="9" width="11" height="7.5" rx="2" />
+      <path d="M7 9V6.5a3 3 0 0 1 6 0V9" />
+    </>
+  )}
+  {name === 'chevron-down' && <path d="m5.5 7.5 4.5 4.8 4.5-4.8" />}
+</svg>
+<style>
+  .icon {
+    display: inline-block;
+    flex-shrink: 0;
+    vertical-align: -0.15em;
+  }
+</style>

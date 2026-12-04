@@ -1,16 +1,30 @@
-<footer>
+<footer class="site-footer">
   <div class="footer-inner">
-    <p class="disclaimer">For education only. Check with your doctor before starting any method.</p>
-    <p class="links"><a href="/terms/">Terms of Service</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/methods/">All methods</a></p>
+    <div class="footer-note">
+      <p class="disclaimer">For education only. Check with your doctor before starting any method.</p>
+      <p class="privacy-note">Personal Guide answers stay on your device — zero cookies, zero tracking.</p>
+    </div>
+    <p class="links">
+      <a href="/terms/">Terms of Service</a>
+      <span class="sep" aria-hidden="true">·</span>
+      <a href="/privacy/">Privacy Policy</a>
+      <span class="sep" aria-hidden="true">·</span>
+      <a href="/methods/">All methods</a>
+    </p>
   </div>
 </footer>
 <style>
-  footer {
+  .site-footer {
     border-top: 1px solid var(--border);
     background: var(--surface);
-    padding: 1.75rem 1.25rem;
+    padding: 1.75rem max(1rem, env(safe-area-inset-left)) max(1.75rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-right));
     color: var(--text-muted);
-    font-size: 0.94rem;
+    font-size: 0.92rem;
+  }
+  @media (min-width: 52rem) {
+    .site-footer {
+      padding-inline: clamp(1rem, 3vw, 1.5rem);
+    }
   }
   .footer-inner {
     max-width: var(--maxw);
@@ -18,9 +32,30 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    align-items: center;
-    gap: 0.5rem 1.5rem;
+    align-items: baseline;
+    gap: 0.85rem 2rem;
   }
-  footer p { margin: 0; }
-  .disclaimer { font-weight: 500; color: var(--text); }
+  .footer-note {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+  .site-footer p { margin: 0; }
+  .disclaimer {
+    font-weight: 600;
+    color: var(--text);
+  }
+  .privacy-note {
+    font-size: 0.86rem;
+    color: var(--text-muted);
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .sep {
+    color: var(--border);
+  }
 </style>
