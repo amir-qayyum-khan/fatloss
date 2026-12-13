@@ -5,6 +5,7 @@ import MethodCard from '../../components/MethodCard.astro';
 import Icon from '../../components/Icon.astro';
 import { CATEGORY_LABELS, statusLabel } from '../../lib/format';
 import { priceBand } from '../../lib/guide';
+import { breadcrumbJsonLd, collectionPageJsonLd } from '../../lib/seo';
 
 const methods = (await getCollection('methods')).sort((a, b) => a.data.name.localeCompare(b.data.name));
 const conditions = (await getCollection('conditions')).sort((a, b) => a.data.name.localeCompare(b.data.name));
@@ -26,8 +27,14 @@ const groups: { name: string; legend: string; hint?: string; type?: 'radio'; opt
     options: [['Approved', 'Approved'], ['In trials', 'In trials'], ['Experimental', 'Experimental'], ['Not approved', 'Not approved'], ['N/A', 'No approval needed']],
   },
 ];
+const pageTitle = 'All weight-loss methods';
+const pageDesc = 'Compare weight-loss methods by results, safety, cost and approval. Filter by who you are and your health conditions.';
+const pageJsonLd = [
+  collectionPageJsonLd({ title: pageTitle, description: pageDesc, path: '/methods/' }),
+  breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Methods', path: '/methods/' }]),
+];
 ---
-<Base title="All weight-loss methods" description="Compare weight-loss methods by results, safety, cost and approval. Filter by who you are and your health conditions.">
+<Base title={pageTitle} description={pageDesc} jsonLd={pageJsonLd}>
   <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
   <div class="page-head">
     <h1>All methods</h1>

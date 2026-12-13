@@ -3,10 +3,17 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import FitGroups from '../components/FitGroups.astro';
 import { audienceGroups } from '../lib/audience';
+import { breadcrumbJsonLd, collectionPageJsonLd } from '../lib/seo';
 
 const groups = audienceGroups(await getCollection('methods'), 'women');
+const pageTitle = 'Weight loss for women';
+const pageDesc = 'Weight-loss methods for women, including PCOS, pregnancy, menopause and GLP-1 drugs with fertility.';
+const pageJsonLd = [
+  collectionPageJsonLd({ title: pageTitle, description: pageDesc, path: '/women/' }),
+  breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Women', path: '/women/' }]),
+];
 ---
-<Base title="Weight loss for women" description="Weight-loss methods for women, including PCOS, pregnancy, menopause and GLP-1 drugs with fertility.">
+<Base title={pageTitle} description={pageDesc} jsonLd={pageJsonLd}>
   <div class="page-head">
     <h1>For women</h1>
     <p class="intro">Weight loss looks different at different stages of life. Talk to your doctor before starting anything new, especially if you could become pregnant.</p>

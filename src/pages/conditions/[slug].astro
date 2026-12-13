@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import FitGroups from '../../components/FitGroups.astro';
 import type { FitGroup } from '../../components/FitGroups.astro';
 import Icon from '../../components/Icon.astro';
+import { breadcrumbJsonLd, medicalPageJsonLd } from '../../lib/seo';
 
 export async function getStaticPaths() {
   const methods = await getCollection('methods');
@@ -20,8 +21,22 @@ const groups: FitGroup[] = [
   { title: 'Careful', fit: 'careful' },
   { title: 'Avoid', fit: 'avoid' },
 ].map((g) => ({ ...g, fit: g.fit as FitGroup['fit'], items: rows.filter((r) => r.fit === g.fit) }));
+const pageTitle = `${c.data.name} and weight loss`;
+const pageJsonLd = [
+  medicalPageJsonLd({
+    title: pageTitle,
+    description: c.data.summary,
+    path: Astro.url.pathname,
+    aboutName: c.data.name,
+  }),
+  breadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'Conditions', path: '/conditions/' },
+    { name: c.data.name, path: Astro.url.pathname },
+  ]),
+];
 ---
-<Base title={`${c.data.name} and weight loss`} description={c.data.summary}>
+<Base title={pageTitle} description={c.data.summary} ogType="article" jsonLd={pageJsonLd}>
   <nav class="crumbs" aria-label="Breadcrumb">
     <a href="/conditions/">
       <Icon name="arrow-left" size={15} />

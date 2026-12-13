@@ -2,10 +2,17 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
+import { breadcrumbJsonLd, collectionPageJsonLd } from '../../lib/seo';
 
 const items = (await getCollection('conditions')).sort((a, b) => a.data.name.localeCompare(b.data.name));
+const pageTitle = 'Weight loss by health condition';
+const pageDesc = 'How weight-loss methods fit with common health conditions, from PCOS to heart disease.';
+const pageJsonLd = [
+  collectionPageJsonLd({ title: pageTitle, description: pageDesc, path: '/conditions/' }),
+  breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Conditions', path: '/conditions/' }]),
+];
 ---
-<Base title="Weight loss by health condition" description="How weight-loss methods fit with common health conditions, from PCOS to heart disease.">
+<Base title={pageTitle} description={pageDesc} jsonLd={pageJsonLd}>
   <div class="page-head">
     <h1>By health condition</h1>
     <p class="intro">Pick a condition to see which methods may help, which need extra care, and which to avoid.</p>

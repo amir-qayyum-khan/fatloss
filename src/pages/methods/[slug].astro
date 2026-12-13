@@ -8,6 +8,7 @@ import FitTable, { type FitRow } from '../../components/FitTable.astro';
 import Icon from '../../components/Icon.astro';
 import { CATEGORY_LABELS, formatPrice, monthLabel } from '../../lib/format';
 import { priceBand } from '../../lib/guide';
+import { breadcrumbJsonLd, medicalPageJsonLd } from '../../lib/seo';
 
 export async function getStaticPaths() {
   const methods = await getCollection('methods');
@@ -32,8 +33,23 @@ const conditionRows: FitRow[] = Object.entries(m.conditions)
   .sort((a, b) => order[a.fit] - order[b.fit] || a.label.localeCompare(b.label));
 const compare = m.compare.filter((slug) => methods.has(slug));
 const sentiment = { positive: 'Mostly positive', mixed: 'Mixed', negative: 'Mostly negative' }[m.reviews.sentiment];
+const pageTitle = `${m.name}: how it works, results, cost and risks`;
+const pageJsonLd = [
+  medicalPageJsonLd({
+    title: pageTitle,
+    description: m.summary,
+    path: Astro.url.pathname,
+    aboutName: m.name,
+    dateModified: m.lastChecked,
+  }),
+  breadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'Methods', path: '/methods/' },
+    { name: m.name, path: Astro.url.pathname },
+  ]),
+];
 ---
-<Base title={`${m.name}: how it works, results, cost and risks`} description={m.summary} image={m.media.image?.src}>
+<Base title={pageTitle} description={m.summary} image={m.media.image?.src} ogType="article" jsonLd={pageJsonLd}>
   <article class="detail" data-pagefind-body>
     <nav class="crumbs" aria-label="Breadcrumb" data-pagefind-ignore>
       <a href="/methods/">

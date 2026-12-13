@@ -3,10 +3,17 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import FitGroups from '../components/FitGroups.astro';
 import { audienceGroups } from '../lib/audience';
+import { breadcrumbJsonLd, collectionPageJsonLd } from '../lib/seo';
 
 const groups = audienceGroups(await getCollection('methods'), 'kids');
+const pageTitle = 'Weight and health for children and teens';
+const pageDesc = "Family-based, doctor-led guidance on children's weight, with the AAP 2023 guideline explained simply.";
+const pageJsonLd = [
+  collectionPageJsonLd({ title: pageTitle, description: pageDesc, path: '/kids/' }),
+  breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Kids & teens', path: '/kids/' }]),
+];
 ---
-<Base title="Weight and health for children and teens" description="Family-based, doctor-led guidance on children's weight, with the AAP 2023 guideline explained simply.">
+<Base title={pageTitle} description={pageDesc} jsonLd={pageJsonLd}>
   <div class="page-head">
     <h1>For kids &amp; teens</h1>
     <p class="intro">Children are still growing. Weight is a family matter and a doctor-led one. This page gives no diet or drug promotion for children.</p>

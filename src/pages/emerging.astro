@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import MethodCard from '../components/MethodCard.astro';
+import { breadcrumbJsonLd, collectionPageJsonLd } from '../lib/seo';
 
 const items = (await getCollection('methods')).filter((m) => m.data.isNew)
   .sort((a, b) => a.data.name.localeCompare(b.data.name));
@@ -9,8 +10,14 @@ const label = (c: string) => ({ medication: 'Drugs', surgery: 'Surgery', 'endosc
 const groups = ['Drugs', 'Surgery', 'Endoscopic & devices', 'Other']
   .map((g) => [g, items.filter((m) => label(m.data.category) === g)] as const)
   .filter(([, ms]) => ms.length > 0);
+const pageTitle = 'New and emerging weight-loss methods';
+const pageDesc = 'Recently approved and still-experimental weight-loss drugs, surgeries and devices, with their approval status.';
+const pageJsonLd = [
+  collectionPageJsonLd({ title: pageTitle, description: pageDesc, path: '/emerging/' }),
+  breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'New & Emerging', path: '/emerging/' }]),
+];
 ---
-<Base title="New and emerging weight-loss methods" description="Recently approved and still-experimental weight-loss drugs, surgeries and devices, with their approval status.">
+<Base title={pageTitle} description={pageDesc} jsonLd={pageJsonLd}>
   <div class="page-head">
     <h1>New &amp; Emerging</h1>
     <p class="intro">Recent and upcoming weight-loss drugs, surgical updates, and endoscopic devices, with current US (FDA) and European (EMA) approval status.</p>

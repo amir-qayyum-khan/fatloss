@@ -5,6 +5,7 @@ import GuideForm from '../components/GuideForm.astro';
 import NewsList from '../components/NewsList.astro';
 import MethodCard from '../components/MethodCard.astro';
 import Icon from '../components/Icon.astro';
+import { websiteJsonLd } from '../lib/seo';
 
 const allMethods = await getCollection('methods');
 const emerging = allMethods
@@ -22,7 +23,7 @@ const situations = [
   ['Health conditions', '/conditions/', 'Filter 11 common conditions from diabetes to hernia.'],
 ] as const;
 ---
-<Base title="Fat Loss Guide" description="A plain-language guide to weight-loss methods. Answer four quick questions to see what fits you.">
+<Base title="Fat Loss Guide" description="A plain-language guide to weight-loss methods. Answer four quick questions to see what fits you." jsonLd={websiteJsonLd()}>
   <section class="intro">
     <h1>Find weight-loss methods that fit you</h1>
     <p class="subtitle">

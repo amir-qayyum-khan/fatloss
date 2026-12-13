@@ -3,10 +3,17 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import FitGroups from '../components/FitGroups.astro';
 import { audienceGroups } from '../lib/audience';
+import { breadcrumbJsonLd, collectionPageJsonLd } from '../lib/seo';
 
 const groups = audienceGroups(await getCollection('methods'), 'men');
+const pageTitle = 'Weight loss for men';
+const pageDesc = 'Weight-loss methods for men, with waist size and health risks explained plainly.';
+const pageJsonLd = [
+  collectionPageJsonLd({ title: pageTitle, description: pageDesc, path: '/men/' }),
+  breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Men', path: '/men/' }]),
+];
 ---
-<Base title="Weight loss for men" description="Weight-loss methods for men, with waist size and health risks explained plainly.">
+<Base title={pageTitle} description={pageDesc} jsonLd={pageJsonLd}>
   <div class="page-head">
     <h1>For men</h1>
     <p class="intro">Belly fat matters most for health. Talk to your doctor before you start anything new.</p>
